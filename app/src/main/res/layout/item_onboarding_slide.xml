@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingHorizontal="24dp"
+    android:paddingVertical="12dp">
+
+    <FrameLayout
+        android:id="@+id/slideArtBox"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@drawable/bg_onboarding_art"
+        android:padding="18dp">
+
+        <!-- Visual 1: Scanner Drum Frame + Sweeping Laser -->
+        <FrameLayout
+            android:id="@+id/artScan"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_scanner_frame_cyan"
+            android:padding="12dp"
+            android:visibility="gone">
+
+            <uz.urinboydev.elektronhisoblagich.ui.common.DrumCounterView
+                android:id="@+id/drumSlideScan"
+                android:layout_width="190dp"
+                android:layout_height="56dp" />
+
+            <View
+                android:id="@+id/laserSweepLine"
+                android:layout_width="190dp"
+                android:layout_height="2.5dp"
+                android:layout_gravity="top|center_horizontal"
+                android:background="@color/scanner_cyan" />
+        </FrameLayout>
+
+        <!-- Visual 2: Sample Bill Card with Animated Bars -->
+        <LinearLayout
+            android:id="@+id/artBill"
+            android:layout_width="224dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_card"
+            android:backgroundTint="#FFFFFF"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="18dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/onest_regular"
+                android:text="@string/slide2_sample_label"
+                android:textColor="#5D6779"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/tvSlideBillAmount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="@font/martian_mono_bold"
+                android:textColor="#101828"
+                android:textSize="22sp" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="64dp"
+                android:layout_marginTop="12dp"
+                android:gravity="bottom|center_horizontal"
+                android:orientation="horizontal">
+
+                <View
+                    android:id="@+id/billBar0"
+                    android:layout_width="22dp"
+                    android:layout_height="32dp"
+                    android:layout_marginHorizontal="4dp"
+                    android:background="#3B48E0" />
+
+                <View
+                    android:id="@+id/billBar1"
+                    android:layout_width="22dp"
+                    android:layout_height="48dp"
+                    android:layout_marginHorizontal="4dp"
+                    android:background="#3B48E0" />
+
+                <View
+                    android:id="@+id/billBar2"
+                    android:layout_width="22dp"
+                    android:layout_height="58dp"
+                    android:layout_marginHorizontal="4dp"
+                    android:background="#3B48E0" />
+
+                <View
+                    android:id="@+id/billBar3"
+                    android:layout_width="22dp"
+                    android:layout_height="40dp"
+                    android:layout_marginHorizontal="4dp"
+                    android:background="#3B48E0" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Visual 3: Floating Offline Phone -->
+        <ImageView
+            android:id="@+id/artOffline"
+            android:layout_width="130dp"
+            android:layout_height="130dp"
+            android:layout_gravity="center"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_phone_offline"
+            android:visibility="gone"
+            app:tint="@color/white" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/tvSlideTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:fontFamily="@font/onest_bold"
+        android:gravity="center"
+        android:textColor="@color/app_ink"
+        android:textSize="24sp" />
+
+    <TextView
+        android:id="@+id/tvSlideDesc"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:fontFamily="@font/onest_regular"
+        android:gravity="center"
+        android:textColor="@color/app_muted"
+        android:textSize="15sp" />
+
+</LinearLayout>

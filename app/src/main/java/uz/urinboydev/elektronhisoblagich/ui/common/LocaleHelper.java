@@ -1,0 +1,42 @@
+package uz.urinboydev.elektronhisoblagich.ui.common;
+
+import android.content.Context;
+import android.content.res.Configuration;
+
+import androidx.annotation.NonNull;
+
+import java.util.Locale;
+
+import uz.urinboydev.elektronhisoblagich.R;
+import uz.urinboydev.elektronhisoblagich.data.AppPreferences;
+import uz.urinboydev.elektronhisoblagich.data.db.MeterEntity;
+
+public final class LocaleHelper {
+
+    private LocaleHelper() {
+    }
+
+    @NonNull
+    public static Context wrap(@NonNull Context context) {
+        String lang = new AppPreferences(context).getLanguage();
+        Locale locale = new Locale(lang);
+        Locale.setDefault(locale);
+        Configuration config = new Configuration(context.getResources().getConfiguration());
+        config.setLocale(locale);
+        return context.createConfigurationContext(config);
+    }
+
+    @NonNull
+    public static String getDisplayMeterName(@NonNull Context context, @NonNull MeterEntity meter) {
+        if (meter.isSample) {
+            if ("sample_el".equals(meter.sampleKey)) {
+                return context.getString(R.string.sample_el);
+            } else if ("sample_gas".equals(meter.sampleKey)) {
+                return context.getString(R.string.sample_gas);
+            } else if ("sample_water".equals(meter.sampleKey)) {
+                return context.getString(R.string.sample_water);
+            }
+        }
+        return meter.name;
+    }
+}
