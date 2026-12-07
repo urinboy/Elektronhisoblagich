@@ -5,6 +5,8 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.RectF;
 import android.os.Bundle;
+import android.view.Display;
+import android.view.Surface;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ProgressBar;
@@ -20,6 +22,8 @@ import androidx.camera.core.CameraSelector;
 import androidx.camera.core.ImageCapture;
 import androidx.camera.core.ImageCaptureException;
 import androidx.camera.core.Preview;
+import androidx.camera.core.UseCaseGroup;
+import androidx.camera.core.ViewPort;
 import androidx.camera.lifecycle.ProcessCameraProvider;
 import androidx.camera.view.PreviewView;
 import androidx.core.content.ContextCompat;
@@ -112,7 +116,9 @@ public class ScannerActivity extends BaseActivity {
     }
 
     private void configureNarrowWidth() {
-        if (!getResources().getBoolean(R.bool.is_tablet)) {
+        if (!getResources().getBoolean(R.bool.is_tablet)
+                || getResources().getConfiguration().orientation
+                == android.content.res.Configuration.ORIENTATION_LANDSCAPE) {
             return;
         }
         View container = findViewById(R.id.narrowContainer);
@@ -186,34 +192,74 @@ public class ScannerActivity extends BaseActivity {
     }
 
     private void startCamera() {
+        previewView.setScaleType(PreviewView.ScaleType.FILL_CENTER);
         ListenableFuture<ProcessCameraProvider> providerFuture = ProcessCameraProvider.getInstance(this);
         providerFuture.addListener(() -> {
             try {
                 ProcessCameraProvider cameraProvider = providerFuture.get();
-                Preview preview = new Preview.Builder().build();
-                preview.setSurfaceProvider(previewView.getSurfaceProvider());
-
-                imageCapture = new ImageCapture.Builder()
-                        .setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY)
-                        .build();
-
-                cameraProvider.unbindAll();
-                camera = cameraProvider.bindToLifecycle(
-                        this,
-                        CameraSelector.DEFAULT_BACK_CAMERA,
-                        preview,
-                        imageCapture
-                );
-
-                boolean hasFlash = camera.getCameraInfo().hasFlashUnit();
-                btnTorch.setEnabled(hasFlash);
-                btnCapture.setEnabled(true);
+                if (previewView.getWidth() > 0 && previewView.getHeight() > 0) {
+                    bindCameraUseCases(cameraProvider);
+                } else {
+                    previewView.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+                        @Override
+                        public void onLayoutChange(View v, int left, int top, int right, int bottom,
+                                                   int oldLeft, int oldTop, int oldRight, int oldBottom) {
+                            if (right - left > 0 && bottom - top > 0) {
+                                previewView.removeOnLayoutChangeListener(this);
+                                bindCameraUseCases(cameraProvider);
+                            }
+                        }
+                    });
+                }
             } catch (ExecutionException | InterruptedException | IllegalArgumentException e) {
                 layoutPermissionFallback.setVisibility(View.VISIBLE);
                 btnCapture.setEnabled(false);
                 btnTorch.setEnabled(false);
             }
         }, ContextCompat.getMainExecutor(this));
+    }
+
+    private void bindCameraUseCases(@NonNull ProcessCameraProvider cameraProvider) {
+        if (isFinishing() || isDestroyed()) {
+            return;
+        }
+        try {
+            Display display = previewView.getDisplay();
+            int rotation = display != null ? display.getRotation() : Surface.ROTATION_0;
+
+            Preview preview = new Preview.Builder()
+                    .setTargetRotation(rotation)
+                    .build();
+            preview.setSurfaceProvider(previewView.getSurfaceProvider());
+
+            imageCapture = new ImageCapture.Builder()
+                    .setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY)
+                    .setTargetRotation(rotation)
+                    .build();
+
+            ViewPort viewPort = previewView.getViewPort(rotation);
+            UseCaseGroup.Builder groupBuilder = new UseCaseGroup.Builder()
+                    .addUseCase(preview)
+                    .addUseCase(imageCapture);
+            if (viewPort != null) {
+                groupBuilder.setViewPort(viewPort);
+            }
+
+            cameraProvider.unbindAll();
+            camera = cameraProvider.bindToLifecycle(
+                    this,
+                    CameraSelector.DEFAULT_BACK_CAMERA,
+                    groupBuilder.build()
+            );
+
+            boolean hasFlash = camera.getCameraInfo().hasFlashUnit();
+            btnTorch.setEnabled(hasFlash);
+            btnCapture.setEnabled(true);
+        } catch (IllegalArgumentException e) {
+            layoutPermissionFallback.setVisibility(View.VISIBLE);
+            btnCapture.setEnabled(false);
+            btnTorch.setEnabled(false);
+        }
     }
 
     private void toggleTorch() {
