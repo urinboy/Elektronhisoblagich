@@ -325,6 +325,10 @@ public class ScannerActivity extends BaseActivity {
 
                     @Override
                     public void onError(@NonNull ImageCaptureException exception) {
+                        if (tempFile.exists()) {
+                            //noinspection ResultOfMethodCallIgnored
+                            tempFile.delete();
+                        }
                         capturing = false;
                         btnCapture.setEnabled(true);
                         progressCapture.setVisibility(View.GONE);
@@ -356,6 +360,17 @@ public class ScannerActivity extends BaseActivity {
 
     @Override
     protected void onDestroy() {
+        if (isFinishing()) {
+            File[] cached = getCacheDir().listFiles();
+            if (cached != null) {
+                for (File f : cached) {
+                    if (f.isFile() && f.getName().startsWith("capture_") && f.getName().endsWith(".jpg")) {
+                        //noinspection ResultOfMethodCallIgnored
+                        f.delete();
+                    }
+                }
+            }
+        }
         if (ocrProcessor != null) {
             ocrProcessor.close();
         }

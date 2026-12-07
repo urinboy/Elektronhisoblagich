@@ -21,6 +21,12 @@ public interface ReadingDao {
     @Insert
     long insert(ReadingEntity reading);
 
+    @Query("SELECT photoPath FROM readings WHERE meterId = :meterId AND photoPath IS NOT NULL")
+    List<String> getPhotoPathsForMeterSync(long meterId);
+
+    @Query("SELECT photoPath FROM readings WHERE photoPath IS NOT NULL")
+    List<String> getAllPhotoPathsSync();
+
     @Query("DELETE FROM readings WHERE meterId = :meterId")
     void deleteForMeter(long meterId);
 

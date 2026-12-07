@@ -59,6 +59,7 @@ public class ConfirmReadingActivity extends BaseActivity {
     private TextView tvPreviewPayment;
     private TextView tvFirstReadingNote;
     private MaterialButton btnSave;
+    private boolean saved = false;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -77,6 +78,7 @@ public class ConfirmReadingActivity extends BaseActivity {
         ocrMethod = getIntent().getStringExtra(EXTRA_OCR_METHOD);
 
         if (meterId <= 0L) {
+            deletePhotoQuietly(photoPath);
             finish();
             return;
         }
@@ -234,6 +236,7 @@ public class ConfirmReadingActivity extends BaseActivity {
                 isManual ? null : ocrMethod,
                 success -> {
                     if (success) {
+                        saved = true;
                         Toast.makeText(this, R.string.toast_reading_saved, Toast.LENGTH_SHORT).show();
                         setResult(RESULT_OK);
                         finish();
@@ -243,5 +246,24 @@ public class ConfirmReadingActivity extends BaseActivity {
                     }
                 }
         );
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (isFinishing() && !saved) {
+            deletePhotoQuietly(photoPath);
+        }
+        super.onDestroy();
+    }
+
+    private void deletePhotoQuietly(@Nullable String path) {
+        if (path == null || path.isEmpty()) {
+            return;
+        }
+        File file = new File(path);
+        if (file.exists()) {
+            //noinspection ResultOfMethodCallIgnored
+            file.delete();
+        }
     }
 }

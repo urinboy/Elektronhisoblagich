@@ -188,7 +188,9 @@ public class MeterRepository {
 
     public void deleteMeter(long meterId, @NonNull Callback<Void> callback) {
         executor.execute(() -> {
+            List<String> photoPaths = readingDao.getPhotoPathsForMeterSync(meterId);
             meterDao.deleteById(meterId);
+            deletePhotoFiles(photoPaths);
             mainHandler.post(() -> callback.onResult(null));
         });
     }
@@ -272,6 +274,7 @@ public class MeterRepository {
 
     public void resetToSampleData(@NonNull Callback<Void> callback) {
         executor.execute(() -> {
+            List<String> photoPaths = readingDao.getAllPhotoPathsSync();
             db.runInTransaction(() -> {
                 readingDao.deleteAll();
                 meterDao.deleteAll();
@@ -280,8 +283,43 @@ public class MeterRepository {
                 seedSampleMetersSync();
                 prefs.setDbSeeded(true);
             });
+            deletePhotoFiles(photoPaths);
+            clearMeterPhotosDirectory();
             mainHandler.post(() -> callback.onResult(null));
         });
+    }
+
+    private void deletePhotoFiles(@Nullable List<String> paths) {
+        if (paths == null) {
+            return;
+        }
+        for (String path : paths) {
+            if (path == null || path.isEmpty()) {
+                continue;
+            }
+            File f = new File(path);
+            if (f.exists()) {
+                //noinspection ResultOfMethodCallIgnored
+                f.delete();
+            }
+        }
+    }
+
+    private void clearMeterPhotosDirectory() {
+        File dir = new File(appContext.getFilesDir(), "meter_photos");
+        if (!dir.exists() || !dir.isDirectory()) {
+            return;
+        }
+        File[] files = dir.listFiles();
+        if (files == null) {
+            return;
+        }
+        for (File file : files) {
+            if (file.isFile()) {
+                //noinspection ResultOfMethodCallIgnored
+                file.delete();
+            }
+        }
     }
 
     // --- Experiment Mode (Section 5, completely isolated from meters & readings) ---
