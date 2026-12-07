@@ -13,6 +13,8 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -64,15 +66,21 @@ public class TariffFragment extends Fragment {
                 startActivity(new Intent(requireContext(), ExperimentActivity.class)));
 
         view.findViewById(R.id.btnResetSample).setOnClickListener(v ->
-                repository.resetToSampleData(unused -> {
-                    if (!isAdded()) {
-                        return;
-                    }
-                    Toast.makeText(requireContext(), R.string.toast_sample_restored, Toast.LENGTH_SHORT).show();
-                    if (navigator != null) {
-                        navigator.openHome();
-                    }
-                })
+                new MaterialAlertDialogBuilder(requireContext())
+                        .setTitle(R.string.reset_confirm_title)
+                        .setMessage(R.string.reset_confirm_message)
+                        .setPositiveButton(R.string.btn_confirm_reset, (dialog, which) ->
+                                repository.resetToSampleData(unused -> {
+                                    if (!isAdded()) {
+                                        return;
+                                    }
+                                    Toast.makeText(requireContext(), R.string.toast_sample_restored, Toast.LENGTH_SHORT).show();
+                                    if (navigator != null) {
+                                        navigator.openHome();
+                                    }
+                                }))
+                        .setNegativeButton(R.string.btn_cancel, null)
+                        .show()
         );
     }
 

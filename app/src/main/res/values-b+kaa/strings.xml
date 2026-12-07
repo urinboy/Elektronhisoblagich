@@ -162,4 +162,7 @@
     <string name="toast_no_experiment_data">Eksport ushın ele maǵlıwmat joq</string>
     <string name="experiment_delete_title">Jazıwdı óshiriw</string>
     <string name="experiment_delete_message">\"%s\" hám onıń túp súwreti óshiriledi.</string>
+    <string name="reset_confirm_title">Úlgi maǵlıwmattı tiklew</string>
+    <string name="reset_confirm_message">Házirgi barlıq esaplaǵıshlar, kórsetkishler hám súwretler óshiriledi hám úlgi maǵlıwmatlar tiklenedi.</string>
+    <string name="btn_confirm_reset">Awa, tiklew</string>
 </resources>

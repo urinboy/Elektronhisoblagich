@@ -162,4 +162,7 @@
     <string name="toast_no_experiment_data">Eksport uchun hali ma\'lumot yo\'q</string>
     <string name="experiment_delete_title">Yozuvni o\'chirish</string>
     <string name="experiment_delete_message">\"%s\" va uning asl surati o\'chiriladi.</string>
+    <string name="reset_confirm_title">Namuna ma\'lumotni tiklash</string>
+    <string name="reset_confirm_message">Hozirgi barcha hisoblagichlar, ko\'rsatkichlar va suratlar o\'chiriladi hamda namuna ma\'lumotlar tiklanadi.</string>
+    <string name="btn_confirm_reset">Ha, tiklash</string>
 </resources>

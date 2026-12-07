@@ -162,4 +162,7 @@
     <string name="toast_no_experiment_data">Пока нет данных для экспорта</string>
     <string name="experiment_delete_title">Удалить запись</string>
     <string name="experiment_delete_message">«%s» и исходное фото будут удалены.</string>
+    <string name="reset_confirm_title">Восстановить пример</string>
+    <string name="reset_confirm_message">Все текущие счётчики, показания и фото будут удалены, а демонстрационные данные восстановлены.</string>
+    <string name="btn_confirm_reset">Да, восстановить</string>
 </resources>
