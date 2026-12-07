@@ -152,10 +152,13 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:fontFamily="@font/onest_regular"
+                    android:background="@drawable/bg_warn_box"
+                    android:fontFamily="@font/onest_medium"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="10dp"
                     android:text="@string/scanner_hint"
-                    android:textColor="@color/app_muted"
-                    android:textSize="13sp" />
+                    android:textColor="@color/warn_text"
+                    android:textSize="12.5sp" />
 
                 <LinearLayout
                     android:layout_width="match_parent"

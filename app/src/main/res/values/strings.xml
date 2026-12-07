@@ -78,7 +78,7 @@
     <string name="toast_meter_added">Hisoblagich qo\'shildi</string>
 
     <!-- Scanner & Confirm -->
-    <string name="scanner_hint">Raqamlarni ramka ichiga joylang.</string>
+    <string name="scanner_hint">Ramkaga faqat butun qism raqamlari tushsin, qizil kasr raqamlar ramkadan tashqarida qolsin.</string>
     <string name="btn_torch_on">Chiroqni yoqish</string>
     <string name="btn_torch_off">Chiroqni o\'chirish</string>
     <string name="btn_take_photo">Suratga olish</string>

@@ -159,10 +159,13 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/onest_regular"
+                    android:background="@drawable/bg_warn_box"
+                    android:fontFamily="@font/onest_medium"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="9dp"
                     android:text="@string/scanner_hint"
-                    android:textColor="@color/app_muted"
-                    android:textSize="13sp" />
+                    android:textColor="@color/warn_text"
+                    android:textSize="12sp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnCapture"

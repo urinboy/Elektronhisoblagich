@@ -78,7 +78,7 @@
     <string name="toast_meter_added">Esaplaǵısh qosıldı</string>
 
     <!-- Scanner & Confirm -->
-    <string name="scanner_hint">Sanlardı ramka ishine jaylastırıń.</string>
+    <string name="scanner_hint">Ramkaǵa tek pútin bólim sanları tússin, qızıl bólshek sanlar ramkadan tısqarıda qalsın.</string>
     <string name="btn_torch_on">Shıraqtı jaǵıw</string>
     <string name="btn_torch_off">Shıraqtı óshiriw</string>
     <string name="btn_take_photo">Súwretke alıw</string>

@@ -78,7 +78,7 @@
     <string name="toast_meter_added">Счётчик добавлен</string>
 
     <!-- Scanner & Confirm -->
-    <string name="scanner_hint">Поместите цифры в рамку.</string>
+    <string name="scanner_hint">Поместите в рамку только целую часть показания, красные дробные цифры оставьте снаружи.</string>
     <string name="btn_torch_on">Включить фонарик</string>
     <string name="btn_torch_off">Выключить фонарик</string>
     <string name="btn_take_photo">Сфотографировать</string>
