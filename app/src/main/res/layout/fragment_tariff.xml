@@ -28,11 +28,23 @@
             android:textSize="12.5sp" />
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnResetSample"
+            android:id="@+id/btnOpenExperiment"
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="wrap_content"
             android:layout_height="46dp"
             android:layout_marginTop="12dp"
+            android:fontFamily="@font/onest_semibold"
+            android:text="@string/btn_open_experiment"
+            android:textColor="@color/app_accent"
+            app:cornerRadius="@dimen/btn_radius"
+            app:strokeColor="@color/app_line" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnResetSample"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="46dp"
+            android:layout_marginTop="8dp"
             android:fontFamily="@font/onest_semibold"
             android:text="@string/btn_reset_sample"
             android:textColor="@color/warn_text"

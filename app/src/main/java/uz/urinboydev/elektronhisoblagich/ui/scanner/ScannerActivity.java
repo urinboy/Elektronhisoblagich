@@ -37,12 +37,15 @@ import uz.urinboydev.elektronhisoblagich.ocr.MeterOcrProcessor;
 import uz.urinboydev.elektronhisoblagich.ui.common.BaseActivity;
 import uz.urinboydev.elektronhisoblagich.ui.common.LocaleHelper;
 import uz.urinboydev.elektronhisoblagich.ui.common.ScannerOverlayView;
+import uz.urinboydev.elektronhisoblagich.ui.experiment.ExperimentConfirmActivity;
 
 public class ScannerActivity extends BaseActivity {
 
     public static final String EXTRA_METER_ID = "extra_meter_id";
+    public static final String EXTRA_EXPERIMENT_MODE = "extra_experiment_mode";
 
     private long meterId;
+    private boolean experimentMode;
     private PreviewView previewView;
     private ScannerOverlayView scannerOverlay;
     private View viewFlash;
@@ -91,7 +94,8 @@ public class ScannerActivity extends BaseActivity {
         applySystemBarInsets(findViewById(R.id.scannerRoot));
 
         meterId = getIntent().getLongExtra(EXTRA_METER_ID, -1L);
-        if (meterId <= 0L) {
+        experimentMode = getIntent().getBooleanExtra(EXTRA_EXPERIMENT_MODE, false);
+        if (!experimentMode && meterId <= 0L) {
             finish();
             return;
         }
@@ -99,7 +103,11 @@ public class ScannerActivity extends BaseActivity {
         ocrProcessor = new MeterOcrProcessor(this);
         configureNarrowWidth();
         bindViews();
-        loadMeterHeader();
+        if (!experimentMode) {
+            loadMeterHeader();
+        } else {
+            tvMeterHeader.setText(R.string.title_experiment);
+        }
         checkPermissionAndStartCamera();
     }
 
@@ -129,17 +137,27 @@ public class ScannerActivity extends BaseActivity {
                 v -> cameraPermissionLauncher.launch(Manifest.permission.CAMERA));
 
         updateOcrMethodChip();
-        chipOcrMethod.setOnClickListener(v -> {
-            String next = AppPreferences.OCR_METHOD_B.equals(appPreferences.getOcrMethod())
-                    ? AppPreferences.OCR_METHOD_A
-                    : AppPreferences.OCR_METHOD_B;
-            appPreferences.setOcrMethod(next);
-            updateOcrMethodChip();
-        });
+        if (experimentMode) {
+            chipOcrMethod.setText(R.string.experiment_badge_ab);
+            chipOcrMethod.setClickable(false);
+        } else {
+            chipOcrMethod.setOnClickListener(v -> {
+                String next = AppPreferences.OCR_METHOD_B.equals(appPreferences.getOcrMethod())
+                        ? AppPreferences.OCR_METHOD_A
+                        : AppPreferences.OCR_METHOD_B;
+                appPreferences.setOcrMethod(next);
+                updateOcrMethodChip();
+            });
+        }
 
         btnTorch.setOnClickListener(v -> toggleTorch());
         btnCapture.setOnClickListener(v -> captureAndRecognize());
-        findViewById(R.id.btnManualInput).setOnClickListener(v -> openConfirm(null, "", true, 0L, ""));
+        View btnManual = findViewById(R.id.btnManualInput);
+        if (experimentMode) {
+            btnManual.setVisibility(View.GONE);
+        } else {
+            btnManual.setOnClickListener(v -> openConfirm(null, "", true, 0L, ""));
+        }
     }
 
     private void loadMeterHeader() {
@@ -229,18 +247,34 @@ public class ScannerActivity extends BaseActivity {
                 new ImageCapture.OnImageSavedCallback() {
                     @Override
                     public void onImageSaved(@NonNull ImageCapture.OutputFileResults outputFileResults) {
-                        ocrProcessor.processCapturedFile(tempFile, cropRect, method, result -> {
-                            capturing = false;
-                            btnCapture.setEnabled(true);
-                            progressCapture.setVisibility(View.GONE);
-                            openConfirm(
-                                    result.photoPath,
-                                    result.recognizedDigits,
-                                    false,
-                                    result.processingTimeMs,
-                                    result.method
-                            );
-                        });
+                        if (experimentMode) {
+                            ocrProcessor.processExperimentFile(tempFile, cropRect, result -> {
+                                capturing = false;
+                                btnCapture.setEnabled(true);
+                                progressCapture.setVisibility(View.GONE);
+                                Intent intent = new Intent(ScannerActivity.this, ExperimentConfirmActivity.class);
+                                intent.putExtra(ExperimentConfirmActivity.EXTRA_PHOTO_PATH, result.originalPhotoPath);
+                                intent.putExtra(ExperimentConfirmActivity.EXTRA_PHOTO_NAME, result.photoName);
+                                intent.putExtra(ExperimentConfirmActivity.EXTRA_RESULT_A, result.resultA);
+                                intent.putExtra(ExperimentConfirmActivity.EXTRA_RESULT_B, result.resultB);
+                                intent.putExtra(ExperimentConfirmActivity.EXTRA_TIME_A_MS, result.timeAMs);
+                                intent.putExtra(ExperimentConfirmActivity.EXTRA_TIME_B_MS, result.timeBMs);
+                                confirmLauncher.launch(intent);
+                            });
+                        } else {
+                            ocrProcessor.processCapturedFile(tempFile, cropRect, method, result -> {
+                                capturing = false;
+                                btnCapture.setEnabled(true);
+                                progressCapture.setVisibility(View.GONE);
+                                openConfirm(
+                                        result.photoPath,
+                                        result.recognizedDigits,
+                                        false,
+                                        result.processingTimeMs,
+                                        result.method
+                                );
+                            });
+                        }
                     }
 
                     @Override

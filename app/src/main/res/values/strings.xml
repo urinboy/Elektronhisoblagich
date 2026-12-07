@@ -119,4 +119,47 @@
     <string name="btn_reset_sample">Namuna ma\'lumotni tiklash</string>
     <string name="toast_sample_restored">Namuna tiklandi</string>
     <string name="footer_note">Barcha hisob-kitob va suratlar faqat telefonda oflayn saqlanadi.</string>
+
+    <!-- Experiment Mode (Section 5) -->
+    <string name="title_experiment">Tajriba rejimi (A/B)</string>
+    <string name="experiment_card_subtitle">40 ta suratda A va B usullarni solishtirish · %d / 40</string>
+    <string name="btn_open_experiment">Tajriba rejimi (A/B)</string>
+    <string name="experiment_progress">%d / 40 surat</string>
+    <string name="experiment_summary_title">A va B usul solishtirmasi</string>
+    <string name="experiment_metric_exact">To\'liq o\'qish: A %1$.1f%% · B %2$.1f%%</string>
+    <string name="experiment_metric_digits">Raqam aniqligi: A %1$.1f%% · B %2$.1f%%</string>
+    <string name="experiment_metric_time">O\'rtacha vaqt: A %1$.0f ms · B %2$.0f ms</string>
+    <string name="experiment_metric_manual">Qo\'lda tuzatish: A %1$.1f%% · B %2$.1f%%</string>
+    <string name="btn_experiment_capture">Tajriba uchun suratga olish</string>
+    <string name="btn_export_csv">CSV saqlash</string>
+    <string name="btn_export_zip">Suratlar + CSV (ZIP)</string>
+    <string name="btn_share_experiment">Ulashish</string>
+    <string name="share_choose_format">Nimani ulashamiz?</string>
+    <string name="share_csv_only">Faqat CSV jadval</string>
+    <string name="share_zip_all">Suratlar va CSV (ZIP)</string>
+    <string name="experiment_empty">Hali tajriba surati olinmagan. Yuqoridagi tugma orqali boshlang.</string>
+    <string name="experiment_badge_ab">Tajriba · A + B</string>
+    <string name="experiment_confirm_title">Tajriba natijasini saqlash</string>
+    <string name="experiment_original_photo">Asl surat (saqlanadi)</string>
+    <string name="experiment_actual_label">Haqiqiy ko\'rsatkich (qo\'lda kiriting)</string>
+    <string name="experiment_actual_hint">Masalan: 03410</string>
+    <string name="experiment_kind_label">Hisoblagich turi</string>
+    <string name="kind_mechanical">Mexanik</string>
+    <string name="kind_electronic">Elektron</string>
+    <string name="experiment_lighting_label">Yorug\'lik</string>
+    <string name="light_bright">Yorug\'</string>
+    <string name="light_dim">Xira</string>
+    <string name="experiment_method_a_title">Usul A</string>
+    <string name="experiment_method_b_title">Usul B</string>
+    <string name="experiment_none_recognized">(aniqlanmadi)</string>
+    <string name="experiment_match_ok">To\'g\'ri</string>
+    <string name="experiment_match_fix">Tuzatish kerak</string>
+    <string name="experiment_row_meta">%1$s · %2$s · Haqiqiy: %3$s</string>
+    <string name="experiment_row_result">A: %1$s (%2$.0f%%, %3$d ms)  |  B: %4$s (%5$.0f%%, %6$d ms)</string>
+    <string name="toast_experiment_saved">Tajriba yozuvi saqlandi</string>
+    <string name="toast_export_success">Eksport muvaffaqiyatli saqlandi</string>
+    <string name="toast_export_failed">Eksport qilishda xatolik</string>
+    <string name="toast_no_experiment_data">Eksport uchun hali ma\'lumot yo\'q</string>
+    <string name="experiment_delete_title">Yozuvni o\'chirish</string>
+    <string name="experiment_delete_message">\"%s\" va uning asl surati o\'chiriladi.</string>
 </resources>

@@ -11,20 +11,24 @@ import android.graphics.Paint;
 import android.graphics.RectF;
 import android.os.Handler;
 import android.os.Looper;
-import android.os.SystemClock;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.exifinterface.media.ExifInterface;
 
 import com.google.mlkit.vision.common.InputImage;
+import com.google.mlkit.vision.text.Text;
 import com.google.mlkit.vision.text.TextRecognition;
 import com.google.mlkit.vision.text.TextRecognizer;
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions;
 
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -34,6 +38,10 @@ public class MeterOcrProcessor {
 
     public interface Callback {
         void onComplete(@NonNull OcrResult result);
+    }
+
+    public interface ExperimentCallback {
+        void onComplete(@NonNull ExperimentOcrResult result);
     }
 
     private final Context appContext;
@@ -50,49 +58,171 @@ public class MeterOcrProcessor {
                                     @NonNull RectF normalizedCropRect,
                                     @NonNull String method,
                                     @NonNull Callback callback) {
-        long startTime = SystemClock.elapsedRealtime();
         executor.execute(() -> {
             Bitmap oriented = decodeWithExifRotation(rawPhotoFile);
             if (oriented == null) {
-                long elapsed = SystemClock.elapsedRealtime() - startTime;
                 mainHandler.post(() -> callback.onComplete(
-                        new OcrResult("", "", rawPhotoFile.getAbsolutePath(), elapsed, method)));
+                        new OcrResult("", "", rawPhotoFile.getAbsolutePath(), 0L, method)));
                 return;
             }
 
-            Bitmap cropped = cropNormalized(oriented, normalizedCropRect);
-            String savedCropPath = saveBitmapToAppStorage(cropped, "crop_" + System.currentTimeMillis() + ".jpg");
+            Bitmap croppedForPreview = cropNormalized(oriented, normalizedCropRect);
+            String savedCropPath = saveBitmapToAppStorage(croppedForPreview, "crop_" + System.currentTimeMillis() + ".jpg");
+            if (savedCropPath != null && rawPhotoFile.exists()) {
+                //noinspection ResultOfMethodCallIgnored
+                rawPhotoFile.delete();
+            }
 
+            long startNs = System.nanoTime();
             Bitmap targetForMlKit;
+            Bitmap preprocessed = null;
             if (AppPreferences.OCR_METHOD_A.equals(method)) {
                 targetForMlKit = oriented;
             } else {
-                targetForMlKit = preprocessForOcr(cropped);
+                Bitmap cropped = cropNormalized(oriented, normalizedCropRect);
+                preprocessed = preprocessForOcr(cropped);
+                if (cropped != preprocessed) {
+                    cropped.recycle();
+                }
+                targetForMlKit = preprocessed;
             }
 
+            final Bitmap toRecyclePre = preprocessed;
             InputImage inputImage = InputImage.fromBitmap(targetForMlKit, 0);
             recognizer.process(inputImage)
-                    .addOnSuccessListener(visionText -> {
-                        long elapsed = SystemClock.elapsedRealtime() - startTime;
-                        String rawText = visionText.getText();
-                        String digits = AppPreferences.OCR_METHOD_A.equals(method)
-                                ? MeterDigitFilter.extractRawDigits(rawText)
-                                : MeterDigitFilter.extractBestReading(rawText);
+                    .addOnCompleteListener(executor, task -> {
+                        String rawText = "";
+                        String digits = "";
+                        if (task.isSuccessful() && task.getResult() != null) {
+                            Text visionText = task.getResult();
+                            rawText = visionText.getText();
+                            digits = AppPreferences.OCR_METHOD_A.equals(method)
+                                    ? MeterDigitFilter.extractRawDigits(rawText)
+                                    : MeterDigitFilter.extractBestReading(rawText);
+                        }
+                        long elapsedMs = Math.round((System.nanoTime() - startNs) / 1_000_000.0);
+
+                        if (toRecyclePre != null && !toRecyclePre.isRecycled()) {
+                            toRecyclePre.recycle();
+                        }
+                        if (!croppedForPreview.isRecycled()) {
+                            croppedForPreview.recycle();
+                        }
+                        if (!oriented.isRecycled()) {
+                            oriented.recycle();
+                        }
 
                         String finalPath = savedCropPath != null ? savedCropPath : rawPhotoFile.getAbsolutePath();
-                        if (savedCropPath != null && rawPhotoFile.exists()) {
-                            // Remove raw uncropped temporary capture to keep storage tidy
-                            //noinspection ResultOfMethodCallIgnored
-                            rawPhotoFile.delete();
-                        }
-                        callback.onComplete(new OcrResult(digits, rawText, finalPath, elapsed, method));
-                    })
-                    .addOnFailureListener(e -> {
-                        long elapsed = SystemClock.elapsedRealtime() - startTime;
-                        String finalPath = savedCropPath != null ? savedCropPath : rawPhotoFile.getAbsolutePath();
-                        callback.onComplete(new OcrResult("", "", finalPath, elapsed, method));
+                        OcrResult result = new OcrResult(digits, rawText, finalPath, elapsedMs, method);
+                        mainHandler.post(() -> callback.onComplete(result));
                     });
         });
+    }
+
+    /**
+     * Runs Method A and Method B sequentially on the same captured photo for Section 5 experiment.
+     * Preserves the original uncropped photo in filesDir/experiment_photos/ and excludes file I/O
+     * from both Method A and Method B timing measurements.
+     */
+    public void processExperimentFile(@NonNull File rawPhotoFile,
+                                      @NonNull RectF normalizedCropRect,
+                                      @NonNull ExperimentCallback callback) {
+        executor.execute(() -> {
+            String photoName = createExperimentPhotoName();
+            File preservedFile = moveToExperimentStorage(rawPhotoFile, photoName);
+            File sourceToDecode = preservedFile != null ? preservedFile : rawPhotoFile;
+
+            Bitmap oriented = decodeWithExifRotation(sourceToDecode);
+            if (oriented == null) {
+                ExperimentOcrResult empty = new ExperimentOcrResult(
+                        "", "", 0L, "", "", 0L,
+                        sourceToDecode.getAbsolutePath(), photoName);
+                mainHandler.post(() -> callback.onComplete(empty));
+                return;
+            }
+
+            long startANs = System.nanoTime();
+            InputImage inputA = InputImage.fromBitmap(oriented, 0);
+            recognizer.process(inputA).addOnCompleteListener(executor, taskA -> {
+                String rawTextA = "";
+                String digitsA = "";
+                if (taskA.isSuccessful() && taskA.getResult() != null) {
+                    rawTextA = taskA.getResult().getText();
+                    digitsA = MeterDigitFilter.extractRawDigits(rawTextA);
+                }
+                final long timeAMs = Math.round((System.nanoTime() - startANs) / 1_000_000.0);
+                final String finalRawA = rawTextA;
+                final String finalDigitsA = digitsA;
+
+                long startBNs = System.nanoTime();
+                Bitmap cropped = cropNormalized(oriented, normalizedCropRect);
+                Bitmap preprocessed = preprocessForOcr(cropped);
+                if (cropped != preprocessed && !cropped.isRecycled()) {
+                    cropped.recycle();
+                }
+
+                InputImage inputB = InputImage.fromBitmap(preprocessed, 0);
+                recognizer.process(inputB).addOnCompleteListener(executor, taskB -> {
+                    String rawTextB = "";
+                    String digitsB = "";
+                    if (taskB.isSuccessful() && taskB.getResult() != null) {
+                        rawTextB = taskB.getResult().getText();
+                        digitsB = MeterDigitFilter.extractBestReading(rawTextB);
+                    }
+                    long timeBMs = Math.round((System.nanoTime() - startBNs) / 1_000_000.0);
+
+                    if (!preprocessed.isRecycled()) {
+                        preprocessed.recycle();
+                    }
+                    if (!oriented.isRecycled()) {
+                        oriented.recycle();
+                    }
+
+                    ExperimentOcrResult result = new ExperimentOcrResult(
+                            finalDigitsA,
+                            finalRawA,
+                            timeAMs,
+                            digitsB,
+                            rawTextB,
+                            timeBMs,
+                            sourceToDecode.getAbsolutePath(),
+                            photoName
+                    );
+                    mainHandler.post(() -> callback.onComplete(result));
+                });
+            });
+        });
+    }
+
+    @NonNull
+    private String createExperimentPhotoName() {
+        String stamp = new SimpleDateFormat("yyyyMMdd_HHmmss_SSS", Locale.US).format(new Date());
+        return "exp_" + stamp + ".jpg";
+    }
+
+    @Nullable
+    private File moveToExperimentStorage(@NonNull File rawPhotoFile, @NonNull String fileName) {
+        File dir = new File(appContext.getFilesDir(), "experiment_photos");
+        if (!dir.exists() && !dir.mkdirs()) {
+            return null;
+        }
+        File dest = new File(dir, fileName);
+        if (rawPhotoFile.renameTo(dest)) {
+            return dest;
+        }
+        try (FileInputStream in = new FileInputStream(rawPhotoFile);
+             FileOutputStream out = new FileOutputStream(dest)) {
+            byte[] buf = new byte[8192];
+            int len;
+            while ((len = in.read(buf)) > 0) {
+                out.write(buf, 0, len);
+            }
+            //noinspection ResultOfMethodCallIgnored
+            rawPhotoFile.delete();
+            return dest;
+        } catch (IOException e) {
+            return null;
+        }
     }
 
     @Nullable
@@ -167,6 +297,9 @@ public class MeterOcrProcessor {
         Paint paint = new Paint();
         paint.setColorFilter(new ColorMatrixColorFilter(grayscale));
         canvas.drawBitmap(scaled, 0f, 0f, paint);
+        if (scaled != cropped && !scaled.isRecycled()) {
+            scaled.recycle();
+        }
         return processed;
     }
 

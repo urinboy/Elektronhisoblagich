@@ -119,4 +119,47 @@
     <string name="btn_reset_sample">Восстановить пример</string>
     <string name="toast_sample_restored">Пример восстановлен</string>
     <string name="footer_note">Все расчёты и фото хранятся офлайн только на телефоне.</string>
+
+    <!-- Experiment Mode (Section 5) -->
+    <string name="title_experiment">Режим эксперимента (A/B)</string>
+    <string name="experiment_card_subtitle">Сравнение методов A и B на 40 фото · %d / 40</string>
+    <string name="btn_open_experiment">Режим эксперимента (A/B)</string>
+    <string name="experiment_progress">%d / 40 фото</string>
+    <string name="experiment_summary_title">Сравнение методов A и B</string>
+    <string name="experiment_metric_exact">Точное чтение: A %1$.1f%% · B %2$.1f%%</string>
+    <string name="experiment_metric_digits">Точность цифр: A %1$.1f%% · B %2$.1f%%</string>
+    <string name="experiment_metric_time">Среднее время: A %1$.0f мс · B %2$.0f мс</string>
+    <string name="experiment_metric_manual">Ручная правка: A %1$.1f%% · B %2$.1f%%</string>
+    <string name="btn_experiment_capture">Снять фото для эксперимента</string>
+    <string name="btn_export_csv">Сохранить CSV</string>
+    <string name="btn_export_zip">Фото + CSV (ZIP)</string>
+    <string name="btn_share_experiment">Поделиться</string>
+    <string name="share_choose_format">Что отправить?</string>
+    <string name="share_csv_only">Только таблица CSV</string>
+    <string name="share_zip_all">Фото и CSV (ZIP)</string>
+    <string name="experiment_empty">Фото для эксперимента ещё не сняты. Начните кнопкой выше.</string>
+    <string name="experiment_badge_ab">Эксперимент · A + B</string>
+    <string name="experiment_confirm_title">Сохранение результата</string>
+    <string name="experiment_original_photo">Исходное фото (сохраняется)</string>
+    <string name="experiment_actual_label">Реальное показание (введите вручную)</string>
+    <string name="experiment_actual_hint">Например: 03410</string>
+    <string name="experiment_kind_label">Тип счётчика</string>
+    <string name="kind_mechanical">Механический</string>
+    <string name="kind_electronic">Электронный</string>
+    <string name="experiment_lighting_label">Освещение</string>
+    <string name="light_bright">Светло</string>
+    <string name="light_dim">Тускло</string>
+    <string name="experiment_method_a_title">Метод A</string>
+    <string name="experiment_method_b_title">Метод B</string>
+    <string name="experiment_none_recognized">(не распознано)</string>
+    <string name="experiment_match_ok">Верно</string>
+    <string name="experiment_match_fix">Нужна правка</string>
+    <string name="experiment_row_meta">%1$s · %2$s · Факт: %3$s</string>
+    <string name="experiment_row_result">A: %1$s (%2$.0f%%, %3$d мс)  |  B: %4$s (%5$.0f%%, %6$d мс)</string>
+    <string name="toast_experiment_saved">Запись эксперимента сохранена</string>
+    <string name="toast_export_success">Экспорт успешно сохранён</string>
+    <string name="toast_export_failed">Ошибка при экспорте</string>
+    <string name="toast_no_experiment_data">Пока нет данных для экспорта</string>
+    <string name="experiment_delete_title">Удалить запись</string>
+    <string name="experiment_delete_message">«%s» и исходное фото будут удалены.</string>
 </resources>

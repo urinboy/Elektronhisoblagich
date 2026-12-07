@@ -18,10 +18,13 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
+import android.content.Intent;
+
 import uz.urinboydev.elektronhisoblagich.R;
 import uz.urinboydev.elektronhisoblagich.data.MeterRepository;
 import uz.urinboydev.elektronhisoblagich.data.db.TariffEntity;
 import uz.urinboydev.elektronhisoblagich.model.MeterType;
+import uz.urinboydev.elektronhisoblagich.ui.experiment.ExperimentActivity;
 
 public class TariffFragment extends Fragment {
 
@@ -56,6 +59,9 @@ public class TariffFragment extends Fragment {
         rv.setLayoutManager(new GridLayoutManager(requireContext(), computeSpanCount()));
         adapter = new TariffAdapter(tariff -> repository.updateTariff(tariff));
         rv.setAdapter(adapter);
+
+        view.findViewById(R.id.btnOpenExperiment).setOnClickListener(v ->
+                startActivity(new Intent(requireContext(), ExperimentActivity.class)));
 
         view.findViewById(R.id.btnResetSample).setOnClickListener(v ->
                 repository.resetToSampleData(unused -> {

@@ -119,4 +119,47 @@
     <string name="btn_reset_sample">Úlgi maǵlıwmattı tiklew</string>
     <string name="toast_sample_restored">Úlgi tiklendi</string>
     <string name="footer_note">Barlıq esap-kitap hám súwretler tek telefonda oflayn saqlanadı.</string>
+
+    <!-- Experiment Mode (Section 5) -->
+    <string name="title_experiment">Tájiriybe rejimi (A/B)</string>
+    <string name="experiment_card_subtitle">40 súwrette A hám B usıllardı salıstırıw · %d / 40</string>
+    <string name="btn_open_experiment">Tájiriybe rejimi (A/B)</string>
+    <string name="experiment_progress">%d / 40 súwret</string>
+    <string name="experiment_summary_title">A hám B usıl salıstırması</string>
+    <string name="experiment_metric_exact">Tolıq oqıw: A %1$.1f%% · B %2$.1f%%</string>
+    <string name="experiment_metric_digits">San anıqlıǵı: A %1$.1f%% · B %2$.1f%%</string>
+    <string name="experiment_metric_time">Ortasha waqıt: A %1$.0f ms · B %2$.0f ms</string>
+    <string name="experiment_metric_manual">Qol menen dúzetiw: A %1$.1f%% · B %2$.1f%%</string>
+    <string name="btn_experiment_capture">Tájiriybe ushın súwretke alıw</string>
+    <string name="btn_export_csv">CSV saqlaw</string>
+    <string name="btn_export_zip">Súwretler + CSV (ZIP)</string>
+    <string name="btn_share_experiment">Bólisiw</string>
+    <string name="share_choose_format">Neni bólisemiz?</string>
+    <string name="share_csv_only">Tek CSV keste</string>
+    <string name="share_zip_all">Súwretler hám CSV (ZIP)</string>
+    <string name="experiment_empty">Ele tájiriybe súwreti alınbaǵan. Joqarıdaǵı túyme arqalı baslań.</string>
+    <string name="experiment_badge_ab">Tájiriybe · A + B</string>
+    <string name="experiment_confirm_title">Tájiriybe nátiyjesin saqlaw</string>
+    <string name="experiment_original_photo">Túp súwret (saqlanadı)</string>
+    <string name="experiment_actual_label">Haqıyqıy kórsetkish (qol menen kirgiziń)</string>
+    <string name="experiment_actual_hint">Mısalı: 03410</string>
+    <string name="experiment_kind_label">Esaplaǵısh túri</string>
+    <string name="kind_mechanical">Mexanik</string>
+    <string name="kind_electronic">Elektron</string>
+    <string name="experiment_lighting_label">Jaqtılıq</string>
+    <string name="light_bright">Jaqtı</string>
+    <string name="light_dim">Kúńgirt</string>
+    <string name="experiment_method_a_title">Usıl A</string>
+    <string name="experiment_method_b_title">Usıl B</string>
+    <string name="experiment_none_recognized">(anıqlanbadı)</string>
+    <string name="experiment_match_ok">Durıs</string>
+    <string name="experiment_match_fix">Dúzetiw kerek</string>
+    <string name="experiment_row_meta">%1$s · %2$s · Haqıyqıy: %3$s</string>
+    <string name="experiment_row_result">A: %1$s (%2$.0f%%, %3$d ms)  |  B: %4$s (%5$.0f%%, %6$d ms)</string>
+    <string name="toast_experiment_saved">Tájiriybe jazıwı saqlandı</string>
+    <string name="toast_export_success">Eksport tabıslı saqlandı</string>
+    <string name="toast_export_failed">Eksport qılıwda qátelik</string>
+    <string name="toast_no_experiment_data">Eksport ushın ele maǵlıwmat joq</string>
+    <string name="experiment_delete_title">Jazıwdı óshiriw</string>
+    <string name="experiment_delete_message">\"%s\" hám onıń túp súwreti óshiriledi.</string>
 </resources>

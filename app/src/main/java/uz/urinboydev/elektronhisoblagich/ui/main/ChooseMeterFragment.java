@@ -24,12 +24,14 @@ import uz.urinboydev.elektronhisoblagich.data.MeterRepository;
 import uz.urinboydev.elektronhisoblagich.model.MeterType;
 import uz.urinboydev.elektronhisoblagich.model.MeterWithLastReading;
 import uz.urinboydev.elektronhisoblagich.ui.common.LocaleHelper;
+import uz.urinboydev.elektronhisoblagich.ui.experiment.ExperimentActivity;
 
 public class ChooseMeterFragment extends Fragment {
 
     private MeterRepository repository;
     private ChooseAdapter adapter;
     private TextView tvEmpty;
+    private TextView tvExperimentCardSub;
 
     @Nullable
     private MainNavigator navigator;
@@ -63,6 +65,10 @@ public class ChooseMeterFragment extends Fragment {
         }
 
         tvEmpty = view.findViewById(R.id.tvEmptyChoose);
+        tvExperimentCardSub = view.findViewById(R.id.tvExperimentCardSub);
+        view.findViewById(R.id.cardExperimentEntry).setOnClickListener(v ->
+                startActivity(new android.content.Intent(requireContext(), ExperimentActivity.class)));
+
         RecyclerView rv = view.findViewById(R.id.rvChooseMeters);
         rv.setLayoutManager(new LinearLayoutManager(requireContext()));
         adapter = new ChooseAdapter(meterId -> {
@@ -85,6 +91,12 @@ public class ChooseMeterFragment extends Fragment {
             }
             adapter.submitList(data.meters);
             tvEmpty.setVisibility(data.meters.isEmpty() ? View.VISIBLE : View.GONE);
+        });
+        repository.loadExperimentCount(count -> {
+            if (!isAdded()) {
+                return;
+            }
+            tvExperimentCardSub.setText(getString(R.string.experiment_card_subtitle, count));
         });
     }
 
