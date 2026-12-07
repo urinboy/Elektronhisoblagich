@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="6dp"
+    app:cardBackgroundColor="@color/app_card"
+    app:cardCornerRadius="@dimen/card_radius"
+    app:cardElevation="0dp"
+    app:strokeColor="@color/app_line"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:id="@+id/badgeContainer"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:background="@drawable/bg_badge_rounded">
+
+                <ImageView
+                    android:id="@+id/ivTariffIcon"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tvTariffTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:fontFamily="@font/onest_bold"
+                android:textColor="@color/app_ink"
+                android:textSize="17sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvLabelPrice1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:fontFamily="@font/onest_medium"
+            android:textColor="@color/app_muted"
+            android:textSize="13sp" />
+
+        <EditText
+            android:id="@+id/etPrice1"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_input_box"
+            android:fontFamily="@font/onest_medium"
+            android:importantForAutofill="no"
+            android:inputType="number"
+            android:paddingHorizontal="14dp"
+            android:textColor="@color/app_ink"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/tvLabelLimit1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:fontFamily="@font/onest_medium"
+            android:textColor="@color/app_muted"
+            android:textSize="13sp" />
+
+        <EditText
+            android:id="@+id/etLimit1"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_input_box"
+            android:fontFamily="@font/onest_medium"
+            android:importantForAutofill="no"
+            android:inputType="number"
+            android:paddingHorizontal="14dp"
+            android:textColor="@color/app_ink"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/tvLabelPrice2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:fontFamily="@font/onest_medium"
+            android:textColor="@color/app_muted"
+            android:textSize="13sp" />
+
+        <EditText
+            android:id="@+id/etPrice2"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_input_box"
+            android:fontFamily="@font/onest_medium"
+            android:importantForAutofill="no"
+            android:inputType="number"
+            android:paddingHorizontal="14dp"
+            android:textColor="@color/app_ink"
+            android:textSize="15sp" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
