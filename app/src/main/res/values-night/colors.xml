@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="app_bg">#0A0D16</color>
+    <color name="app_card">#131826</color>
+    <color name="app_soft">#1A2033</color>
+    <color name="app_ink">#EEF1F8</color>
+    <color name="app_muted">#98A2B8</color>
+    <color name="app_line">#262E45</color>
+
+    <color name="app_accent">#8B96FF</color>
+    <color name="app_on_accent">#0B0F2E</color>
+    <color name="app_hero">#1C2450</color>
+    <color name="app_hero_ring">#14FFFFFF</color>
+    <color name="app_hero_pill">#24FFFFFF</color>
+
+    <color name="drum_bg">#05070D</color>
+    <color name="drum_cell_edge">#000000</color>
+    <color name="drum_cell_center">#22283A</color>
+    <color name="drum_ink">#F6F7FB</color>
+
+    <color name="meter_el">#FFB547</color>
+    <color name="meter_el_bg">#26FFB547</color>
+    <color name="meter_gas">#BB95FF</color>
+    <color name="meter_gas_bg">#26BB95FF</color>
+    <color name="meter_water">#4FD0F5</color>
+    <color name="meter_water_bg">#264FD0F5</color>
+
+    <color name="warn_text">#FFCD80</color>
+    <color name="warn_bg">#3D2B0C</color>
+</resources>

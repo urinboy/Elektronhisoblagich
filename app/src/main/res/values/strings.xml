@@ -1,0 +1,122 @@
+<resources>
+    <string name="app_name">Elektron hisoblagich</string>
+    <string name="brand_short">Hisoblagich</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_home">Bosh sahifa</string>
+    <string name="nav_scan">Skaner</string>
+    <string name="nav_tariff">Tarif</string>
+    <string name="offline_badge">Oflayn</string>
+    <string name="cd_back">Orqaga</string>
+    <string name="cd_theme">Yorug\' va qorong\'i rejim</string>
+    <string name="cd_language">Til</string>
+
+    <!-- Titles -->
+    <string name="title_meters">Hisoblagichlar</string>
+    <string name="title_tariff">Tarif</string>
+    <string name="title_add_meter">Yangi hisoblagich</string>
+    <string name="title_choose_meter">Qaysi hisoblagich?</string>
+    <string name="title_scanner">Skaner</string>
+    <string name="title_confirm">Tasdiqlash</string>
+
+    <!-- Splash & Onboarding -->
+    <string name="splash_subtitle">Bir surat bilan to\'lovni biling</string>
+    <string name="choose_language_title">Tilni tanlang</string>
+    <string name="btn_continue">Davom etish</string>
+    <string name="btn_next">Keyingi</string>
+    <string name="btn_skip">O\'tkazib yuborish</string>
+    <string name="btn_back">Orqaga</string>
+    <string name="btn_start">Boshlash</string>
+
+    <string name="slide1_title">Suratga oling</string>
+    <string name="slide1_desc">Hisoblagich raqamini ramkaga joylang. Ilova uni o\'zi o\'qiydi, xato bo\'lsa tuzatasiz.</string>
+    <string name="slide2_title">To\'lovni biling</string>
+    <string name="slide2_desc">Tarifingizni kiriting. Sarf va to\'lov summasi darhol hisoblanadi.</string>
+    <string name="slide2_sample_label">Namuna summa</string>
+    <string name="slide3_title">Internetsiz ishlaydi</string>
+    <string name="slide3_desc">Suratlar va ma\'lumotlar telefoningizda qoladi. Ro\'yxatdan o\'tish shart emas.</string>
+
+    <string name="onboarding_done_title">Siz tayyorsiz</string>
+    <string name="onboarding_done_desc">Birinchi hisoblagichingizni qo\'shing.</string>
+    <string name="btn_open_app">Ilovani ochish</string>
+    <string name="btn_watch_again">Qayta ko\'rish</string>
+
+    <!-- Meter Types & Units -->
+    <string name="type_electricity">Elektr</string>
+    <string name="type_gas">Gaz</string>
+    <string name="type_water">Suv</string>
+    <string name="unit_kwh">kVt·soat</string>
+    <string name="unit_m3">m³</string>
+    <string name="currency_som">so\'m</string>
+
+    <!-- Sample Names -->
+    <string name="sample_el">Uy elektri</string>
+    <string name="sample_gas">Uy gazi</string>
+    <string name="sample_water">Sovuq suv</string>
+
+    <!-- Home -->
+    <string name="hero_total_label">Oxirgi hisob-kitoblar bo\'yicha jami</string>
+    <string name="hero_meter_count">Hisoblagichlar soni: %d</string>
+    <string name="hero_pending_count">Bu oy ko\'rsatkich olinmagan: %d</string>
+    <string name="hero_all_taken">Bu oy hammasi olingan</string>
+    <string name="status_pending">Kutilmoqda</string>
+    <string name="status_taken">Olingan</string>
+    <string name="status_not_taken_month">Bu oy olinmagan</string>
+    <string name="status_taken_month">Bu oy olingan</string>
+    <string name="label_usage">Sarf</string>
+    <string name="usage_none_yet">Sarf hali yo\'q</string>
+    <string name="btn_scan">Skanerlash</string>
+    <string name="btn_history">Tarix</string>
+    <string name="btn_add_meter">+ Hisoblagich qo\'shish</string>
+    <string name="add_meter_first">Avval hisoblagich qo\'shing.</string>
+
+    <!-- Add Meter -->
+    <string name="label_meter_name">Nomi</string>
+    <string name="hint_meter_name">Masalan, ijaradagi xonadon</string>
+    <string name="error_meter_name">Nomini yozing.</string>
+    <string name="btn_save">Saqlash</string>
+    <string name="toast_meter_added">Hisoblagich qo\'shildi</string>
+
+    <!-- Scanner & Confirm -->
+    <string name="scanner_hint">Raqamlarni ramka ichiga joylang.</string>
+    <string name="btn_torch_on">Chiroqni yoqish</string>
+    <string name="btn_torch_off">Chiroqni o\'chirish</string>
+    <string name="btn_take_photo">Suratga olish</string>
+    <string name="btn_manual_input">Qo\'lda kiritish</string>
+    <string name="scanner_permission_denied">Kamera ruxsati berilmadi. Qo\'lda kiritishingiz yoki ruxsat berishingiz mumkin.</string>
+    <string name="btn_grant_camera">Kamera ruxsatini berish</string>
+    <string name="ocr_method_b">Usul B (Kesish + Filtr)</string>
+    <string name="ocr_method_a">Usul A (To\'liq surat)</string>
+    <string name="cropped_photo_label">Kesilgan surat</string>
+    <string name="ocr_meta_format">%1$s · %2$d ms</string>
+    <string name="confirm_label_manual">Ko\'rsatkichni kiriting</string>
+    <string name="confirm_label_ocr">Tanilgan raqam. Xato bo\'lsa tuzating.</string>
+    <string name="btn_confirm_save">Tasdiqlab saqlash</string>
+    <string name="error_digits_only">Faqat raqam kiriting.</string>
+    <string name="error_smaller_than_prev">Bu qiymat oldingisidan (%s) kichik. Raqamni tekshiring.</string>
+    <string name="label_payment">To\'lov</string>
+    <string name="first_reading_note">Bu birinchi ko\'rsatkich. To\'lov keyingisidan hisoblanadi.</string>
+    <string name="toast_reading_saved">Ko\'rsatkich saqlandi</string>
+
+    <!-- History -->
+    <string name="btn_take_new_reading">Yangi ko\'rsatkich olish</string>
+    <string name="monthly_usage_title">Oylik sarf, %s</string>
+    <string name="chart_need_two">Grafik uchun kamida ikkita ko\'rsatkich kerak.</string>
+    <string name="reading_initial">Boshlang\'ich</string>
+    <string name="history_empty">Hali ko\'rsatkich yo\'q.</string>
+    <string name="delete_confirm_message">\"%s\" va uning tarixi o\'chiriladi.</string>
+    <string name="btn_confirm_delete">Ha, o\'chirish</string>
+    <string name="btn_cancel">Bekor qilish</string>
+    <string name="btn_delete_meter">Hisoblagichni o\'chirish</string>
+    <string name="toast_deleted">O\'chirildi</string>
+    <string name="photo_dialog_title">Olingan surat</string>
+
+    <!-- Tariff -->
+    <string name="tariff_tier1_price">1-bosqich narxi, %1$s / %2$s</string>
+    <string name="tariff_tier1_limit">1-bosqich chegarasi, %s</string>
+    <string name="tariff_tier2_price">2-bosqich narxi, %1$s / %2$s</string>
+    <string name="tariff_autosave_note">O\'zgarish o\'zi saqlanadi. Eski to\'lovlar o\'zgarmaydi.</string>
+    <string name="btn_reset_sample">Namuna ma\'lumotni tiklash</string>
+    <string name="toast_sample_restored">Namuna tiklandi</string>
+    <string name="footer_note">Barcha hisob-kitob va suratlar faqat telefonda oflayn saqlanadi.</string>
+</resources>

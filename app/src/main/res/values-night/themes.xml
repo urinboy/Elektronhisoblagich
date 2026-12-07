@@ -1,0 +1,19 @@
+<resources>
+    <style name="Base.Theme.ElektronHisoblagich" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/app_accent</item>
+        <item name="colorOnPrimary">@color/app_on_accent</item>
+        <item name="colorPrimaryContainer">@color/app_soft</item>
+        <item name="colorOnPrimaryContainer">@color/app_accent</item>
+        <item name="colorSecondary">@color/app_accent</item>
+        <item name="colorSurface">@color/app_card</item>
+        <item name="colorOnSurface">@color/app_ink</item>
+        <item name="colorSurfaceVariant">@color/app_soft</item>
+        <item name="colorOnSurfaceVariant">@color/app_muted</item>
+        <item name="colorOutline">@color/app_line</item>
+        <item name="android:colorBackground">@color/app_bg</item>
+        <item name="android:windowBackground">@color/app_bg</item>
+        <item name="android:fontFamily">@font/onest</item>
+        <item name="fontFamily">@font/onest</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

@@ -1,0 +1,122 @@
+<resources>
+    <string name="app_name">Elektron esaplaǵısh</string>
+    <string name="brand_short">Esaplaǵısh</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_home">Bas bet</string>
+    <string name="nav_scan">Skaner</string>
+    <string name="nav_tariff">Tarif</string>
+    <string name="offline_badge">Oflayn</string>
+    <string name="cd_back">Artqa</string>
+    <string name="cd_theme">Jaqtı hám qarańǵı rejim</string>
+    <string name="cd_language">Til</string>
+
+    <!-- Titles -->
+    <string name="title_meters">Esaplaǵıshlar</string>
+    <string name="title_tariff">Tarif</string>
+    <string name="title_add_meter">Jańa esaplaǵısh</string>
+    <string name="title_choose_meter">Qaysı esaplaǵısh?</string>
+    <string name="title_scanner">Skaner</string>
+    <string name="title_confirm">Tastıyıqlaw</string>
+
+    <!-- Splash & Onboarding -->
+    <string name="splash_subtitle">Bir súwret penen tólemdi biliń</string>
+    <string name="choose_language_title">Tildi tańlań</string>
+    <string name="btn_continue">Dawam etiw</string>
+    <string name="btn_next">Keyingi</string>
+    <string name="btn_skip">Ótkerip jiberiw</string>
+    <string name="btn_back">Artqa</string>
+    <string name="btn_start">Baslaw</string>
+
+    <string name="slide1_title">Súwretke alıń</string>
+    <string name="slide1_desc">Esaplaǵısh sanların ramkaǵa jaylastırıń. Qosımsha onı ózi oqıydı, qáte bolsa dúzetesiz.</string>
+    <string name="slide2_title">Tólemdi biliń</string>
+    <string name="slide2_desc">Tarifińizdi kirgiziń. Sarp hám tólem summası dárhal esaplanadı.</string>
+    <string name="slide2_sample_label">Úlgi summa</string>
+    <string name="slide3_title">Internetsiz isleydi</string>
+    <string name="slide3_desc">Súwretler hám maǵlıwmatlar telefonıńızda qaladı. Dizimnen ótiw shárt emes.</string>
+
+    <string name="onboarding_done_title">Siz tayarsız</string>
+    <string name="onboarding_done_desc">Birinshi esaplaǵıshıńızdı qosıń.</string>
+    <string name="btn_open_app">Qosımshanı ashıw</string>
+    <string name="btn_watch_again">Qayta kóriw</string>
+
+    <!-- Meter Types & Units -->
+    <string name="type_electricity">Elektr</string>
+    <string name="type_gas">Gaz</string>
+    <string name="type_water">Suw</string>
+    <string name="unit_kwh">kVt·saat</string>
+    <string name="unit_m3">m³</string>
+    <string name="currency_som">sum</string>
+
+    <!-- Sample Names -->
+    <string name="sample_el">Úy elektri</string>
+    <string name="sample_gas">Úy gazi</string>
+    <string name="sample_water">Suwıq suw</string>
+
+    <!-- Home -->
+    <string name="hero_total_label">Sońǵı esap-kitaplar boyınsha jámi</string>
+    <string name="hero_meter_count">Esaplaǵıshlar sanı: %d</string>
+    <string name="hero_pending_count">Bul ayda kórsetkish alınbaǵan: %d</string>
+    <string name="hero_all_taken">Bul ayda hámmesi alınǵan</string>
+    <string name="status_pending">Kútilmekte</string>
+    <string name="status_taken">Alınǵan</string>
+    <string name="status_not_taken_month">Bul ayda alınbaǵan</string>
+    <string name="status_taken_month">Bul ayda alınǵan</string>
+    <string name="label_usage">Sarp</string>
+    <string name="usage_none_yet">Sarp ele joq</string>
+    <string name="btn_scan">Skanerlew</string>
+    <string name="btn_history">Tariyx</string>
+    <string name="btn_add_meter">+ Esaplaǵısh qosıw</string>
+    <string name="add_meter_first">Aldı menen esaplaǵısh qosıń.</string>
+
+    <!-- Add Meter -->
+    <string name="label_meter_name">Atı</string>
+    <string name="hint_meter_name">Mısalı, ijaradaǵı úy</string>
+    <string name="error_meter_name">Atın jazıń.</string>
+    <string name="btn_save">Saqlaw</string>
+    <string name="toast_meter_added">Esaplaǵısh qosıldı</string>
+
+    <!-- Scanner & Confirm -->
+    <string name="scanner_hint">Sanlardı ramka ishine jaylastırıń.</string>
+    <string name="btn_torch_on">Shıraqtı jaǵıw</string>
+    <string name="btn_torch_off">Shıraqtı óshiriw</string>
+    <string name="btn_take_photo">Súwretke alıw</string>
+    <string name="btn_manual_input">Qol menen kirgiziw</string>
+    <string name="scanner_permission_denied">Kamera ruxsatı berilmedi. Qol menen kirgiziwińiz yamasa ruxsat beriwińiz múmkin.</string>
+    <string name="btn_grant_camera">Kamera ruxsatın beriw</string>
+    <string name="ocr_method_b">Usıl B (Kesip alıw + Filtr)</string>
+    <string name="ocr_method_a">Usıl A (Tolıq súwret)</string>
+    <string name="cropped_photo_label">Kesilgen súwret</string>
+    <string name="ocr_meta_format">%1$s · %2$d ms</string>
+    <string name="confirm_label_manual">Kórsetkishti kirgiziń</string>
+    <string name="confirm_label_ocr">Anıqlanǵan san. Qáte bolsa dúzetiń.</string>
+    <string name="btn_confirm_save">Tastıyıqlap saqlaw</string>
+    <string name="error_digits_only">Tek san kirgiziń.</string>
+    <string name="error_smaller_than_prev">Bul mánis aldınǵısınan (%s) kishi. Sandı tekseriń.</string>
+    <string name="label_payment">Tólem</string>
+    <string name="first_reading_note">Bul birinshi kórsetkish. Tólem keyingisinen esaplanadı.</string>
+    <string name="toast_reading_saved">Kórsetkish saqlandı</string>
+
+    <!-- History -->
+    <string name="btn_take_new_reading">Jańa kórsetkish alıw</string>
+    <string name="monthly_usage_title">Aylıq sarp, %s</string>
+    <string name="chart_need_two">Grafik ushın keminde eki kórsetkish kerek.</string>
+    <string name="reading_initial">Baslanǵısh</string>
+    <string name="history_empty">Ele kórsetkish joq.</string>
+    <string name="delete_confirm_message">\"%s\" hám onıń tariyxı óshiriledi.</string>
+    <string name="btn_confirm_delete">Awa, óshiriw</string>
+    <string name="btn_cancel">Biykarlaw</string>
+    <string name="btn_delete_meter">Esaplaǵıshtı óshiriw</string>
+    <string name="toast_deleted">Óshirildi</string>
+    <string name="photo_dialog_title">Alınǵan súwret</string>
+
+    <!-- Tariff -->
+    <string name="tariff_tier1_price">1-basqısh bahası, %1$s / %2$s</string>
+    <string name="tariff_tier1_limit">1-basqısh shegarası, %s</string>
+    <string name="tariff_tier2_price">2-basqısh bahası, %1$s / %2$s</string>
+    <string name="tariff_autosave_note">Ózgeris ózi saqlanadı. Eski tólemler ózgermeydi.</string>
+    <string name="btn_reset_sample">Úlgi maǵlıwmattı tiklew</string>
+    <string name="toast_sample_restored">Úlgi tiklendi</string>
+    <string name="footer_note">Barlıq esap-kitap hám súwretler tek telefonda oflayn saqlanadı.</string>
+</resources>
