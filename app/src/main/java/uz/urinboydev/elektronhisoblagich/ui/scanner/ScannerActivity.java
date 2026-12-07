@@ -1,0 +1,284 @@
+package uz.urinboydev.elektronhisoblagich.ui.scanner;
+
+import android.Manifest;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.graphics.RectF;
+import android.os.Bundle;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.camera.core.Camera;
+import androidx.camera.core.CameraSelector;
+import androidx.camera.core.ImageCapture;
+import androidx.camera.core.ImageCaptureException;
+import androidx.camera.core.Preview;
+import androidx.camera.lifecycle.ProcessCameraProvider;
+import androidx.camera.view.PreviewView;
+import androidx.core.content.ContextCompat;
+
+import com.google.android.material.button.MaterialButton;
+import com.google.common.util.concurrent.ListenableFuture;
+
+import java.io.File;
+import java.util.concurrent.ExecutionException;
+
+import uz.urinboydev.elektronhisoblagich.R;
+import uz.urinboydev.elektronhisoblagich.data.AppPreferences;
+import uz.urinboydev.elektronhisoblagich.data.MeterRepository;
+import uz.urinboydev.elektronhisoblagich.ocr.MeterOcrProcessor;
+import uz.urinboydev.elektronhisoblagich.ui.common.BaseActivity;
+import uz.urinboydev.elektronhisoblagich.ui.common.LocaleHelper;
+import uz.urinboydev.elektronhisoblagich.ui.common.ScannerOverlayView;
+
+public class ScannerActivity extends BaseActivity {
+
+    public static final String EXTRA_METER_ID = "extra_meter_id";
+
+    private long meterId;
+    private PreviewView previewView;
+    private ScannerOverlayView scannerOverlay;
+    private View viewFlash;
+    private View layoutPermissionFallback;
+    private ProgressBar progressCapture;
+    private MaterialButton btnTorch;
+    private MaterialButton btnCapture;
+    private TextView chipOcrMethod;
+    private TextView tvMeterHeader;
+
+    @Nullable
+    private ImageCapture imageCapture;
+    @Nullable
+    private Camera camera;
+    private boolean torchOn = false;
+    private boolean capturing = false;
+
+    private MeterOcrProcessor ocrProcessor;
+
+    private final ActivityResultLauncher<String> cameraPermissionLauncher =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
+                if (granted) {
+                    layoutPermissionFallback.setVisibility(View.GONE);
+                    startCamera();
+                } else {
+                    layoutPermissionFallback.setVisibility(View.VISIBLE);
+                    btnTorch.setEnabled(false);
+                    btnCapture.setEnabled(false);
+                }
+            });
+
+    private final ActivityResultLauncher<Intent> confirmLauncher =
+            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+                if (result.getResultCode() == RESULT_OK) {
+                    Intent data = new Intent();
+                    data.putExtra(EXTRA_METER_ID, meterId);
+                    setResult(RESULT_OK, data);
+                    finish();
+                }
+            });
+
+    @Override
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_scanner);
+        applySystemBarInsets(findViewById(R.id.scannerRoot));
+
+        meterId = getIntent().getLongExtra(EXTRA_METER_ID, -1L);
+        if (meterId <= 0L) {
+            finish();
+            return;
+        }
+
+        ocrProcessor = new MeterOcrProcessor(this);
+        configureNarrowWidth();
+        bindViews();
+        loadMeterHeader();
+        checkPermissionAndStartCamera();
+    }
+
+    private void configureNarrowWidth() {
+        if (!getResources().getBoolean(R.bool.is_tablet)) {
+            return;
+        }
+        View container = findViewById(R.id.narrowContainer);
+        ViewGroup.LayoutParams lp = container.getLayoutParams();
+        lp.width = getResources().getDimensionPixelSize(R.dimen.max_narrow_width);
+        container.setLayoutParams(lp);
+    }
+
+    private void bindViews() {
+        previewView = findViewById(R.id.previewView);
+        scannerOverlay = findViewById(R.id.scannerOverlay);
+        viewFlash = findViewById(R.id.viewFlash);
+        layoutPermissionFallback = findViewById(R.id.layoutPermissionFallback);
+        progressCapture = findViewById(R.id.progressCapture);
+        btnTorch = findViewById(R.id.btnTorch);
+        btnCapture = findViewById(R.id.btnCapture);
+        chipOcrMethod = findViewById(R.id.chipOcrMethod);
+        tvMeterHeader = findViewById(R.id.tvMeterHeader);
+
+        findViewById(R.id.btnBack).setOnClickListener(v -> finish());
+        findViewById(R.id.btnGrantCamera).setOnClickListener(
+                v -> cameraPermissionLauncher.launch(Manifest.permission.CAMERA));
+
+        updateOcrMethodChip();
+        chipOcrMethod.setOnClickListener(v -> {
+            String next = AppPreferences.OCR_METHOD_B.equals(appPreferences.getOcrMethod())
+                    ? AppPreferences.OCR_METHOD_A
+                    : AppPreferences.OCR_METHOD_B;
+            appPreferences.setOcrMethod(next);
+            updateOcrMethodChip();
+        });
+
+        btnTorch.setOnClickListener(v -> toggleTorch());
+        btnCapture.setOnClickListener(v -> captureAndRecognize());
+        findViewById(R.id.btnManualInput).setOnClickListener(v -> openConfirm(null, "", true, 0L, ""));
+    }
+
+    private void loadMeterHeader() {
+        new MeterRepository(this).loadMeterAndTariff(meterId, data -> {
+            if (data.meter != null) {
+                tvMeterHeader.setText(LocaleHelper.getDisplayMeterName(this, data.meter));
+            }
+        });
+    }
+
+    private void updateOcrMethodChip() {
+        String method = appPreferences.getOcrMethod();
+        chipOcrMethod.setText(AppPreferences.OCR_METHOD_A.equals(method)
+                ? R.string.ocr_method_a
+                : R.string.ocr_method_b);
+    }
+
+    private void checkPermissionAndStartCamera() {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
+                == PackageManager.PERMISSION_GRANTED) {
+            layoutPermissionFallback.setVisibility(View.GONE);
+            startCamera();
+        } else {
+            cameraPermissionLauncher.launch(Manifest.permission.CAMERA);
+        }
+    }
+
+    private void startCamera() {
+        ListenableFuture<ProcessCameraProvider> providerFuture = ProcessCameraProvider.getInstance(this);
+        providerFuture.addListener(() -> {
+            try {
+                ProcessCameraProvider cameraProvider = providerFuture.get();
+                Preview preview = new Preview.Builder().build();
+                preview.setSurfaceProvider(previewView.getSurfaceProvider());
+
+                imageCapture = new ImageCapture.Builder()
+                        .setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY)
+                        .build();
+
+                cameraProvider.unbindAll();
+                camera = cameraProvider.bindToLifecycle(
+                        this,
+                        CameraSelector.DEFAULT_BACK_CAMERA,
+                        preview,
+                        imageCapture
+                );
+
+                boolean hasFlash = camera.getCameraInfo().hasFlashUnit();
+                btnTorch.setEnabled(hasFlash);
+                btnCapture.setEnabled(true);
+            } catch (ExecutionException | InterruptedException | IllegalArgumentException e) {
+                layoutPermissionFallback.setVisibility(View.VISIBLE);
+                btnCapture.setEnabled(false);
+                btnTorch.setEnabled(false);
+            }
+        }, ContextCompat.getMainExecutor(this));
+    }
+
+    private void toggleTorch() {
+        if (camera == null || !camera.getCameraInfo().hasFlashUnit()) {
+            return;
+        }
+        torchOn = !torchOn;
+        camera.getCameraControl().enableTorch(torchOn);
+        btnTorch.setText(torchOn ? R.string.btn_torch_off : R.string.btn_torch_on);
+    }
+
+    private void captureAndRecognize() {
+        if (imageCapture == null || capturing) {
+            return;
+        }
+        capturing = true;
+        btnCapture.setEnabled(false);
+        progressCapture.setVisibility(View.VISIBLE);
+        triggerFlashEffect();
+
+        File tempFile = new File(getCacheDir(), "capture_" + System.currentTimeMillis() + ".jpg");
+        ImageCapture.OutputFileOptions outputOptions =
+                new ImageCapture.OutputFileOptions.Builder(tempFile).build();
+
+        RectF cropRect = scannerOverlay.getNormalizedCropRect();
+        String method = appPreferences.getOcrMethod();
+
+        imageCapture.takePicture(
+                outputOptions,
+                ContextCompat.getMainExecutor(this),
+                new ImageCapture.OnImageSavedCallback() {
+                    @Override
+                    public void onImageSaved(@NonNull ImageCapture.OutputFileResults outputFileResults) {
+                        ocrProcessor.processCapturedFile(tempFile, cropRect, method, result -> {
+                            capturing = false;
+                            btnCapture.setEnabled(true);
+                            progressCapture.setVisibility(View.GONE);
+                            openConfirm(
+                                    result.photoPath,
+                                    result.recognizedDigits,
+                                    false,
+                                    result.processingTimeMs,
+                                    result.method
+                            );
+                        });
+                    }
+
+                    @Override
+                    public void onError(@NonNull ImageCaptureException exception) {
+                        capturing = false;
+                        btnCapture.setEnabled(true);
+                        progressCapture.setVisibility(View.GONE);
+                        Toast.makeText(ScannerActivity.this, exception.getMessage(), Toast.LENGTH_SHORT).show();
+                    }
+                }
+        );
+    }
+
+    private void triggerFlashEffect() {
+        viewFlash.setAlpha(0.75f);
+        viewFlash.animate().alpha(0f).setDuration(300L).start();
+    }
+
+    private void openConfirm(@Nullable String photoPath,
+                             @NonNull String recognizedDigits,
+                             boolean manual,
+                             long processingTimeMs,
+                             @NonNull String ocrMethod) {
+        Intent intent = new Intent(this, ConfirmReadingActivity.class);
+        intent.putExtra(ConfirmReadingActivity.EXTRA_METER_ID, meterId);
+        intent.putExtra(ConfirmReadingActivity.EXTRA_PHOTO_PATH, photoPath);
+        intent.putExtra(ConfirmReadingActivity.EXTRA_RECOGNIZED_DIGITS, recognizedDigits);
+        intent.putExtra(ConfirmReadingActivity.EXTRA_IS_MANUAL, manual);
+        intent.putExtra(ConfirmReadingActivity.EXTRA_PROCESSING_MS, processingTimeMs);
+        intent.putExtra(ConfirmReadingActivity.EXTRA_OCR_METHOD, ocrMethod);
+        confirmLauncher.launch(intent);
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (ocrProcessor != null) {
+            ocrProcessor.close();
+        }
+        super.onDestroy();
+    }
+}
