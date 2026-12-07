@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elektron hisoblagich prototipi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@500;700&family=Onest:wght@400;500;600;700&display=swap">
+<style>
+/* Reja: belgi element - aylanuvchi barabanli hisoblagich raqamlari. Telefonda pastki menyu, 768px dan yon menyu. */
+:root{--bg:#eef1f7;--card:#ffffff;--soft:#f4f6fb;--ink:#101828;--muted:#5d6779;--line:#e0e5ef;
+--accent:#3b48e0;--on:#fff;--el:#c77800;--gas:#7a46d6;--water:#007fa8;--warn:#8f4b00;--warnbg:#fff0d6;
+--hero:#141a38;--drum:#11151f;--drumink:#f6f7fb;--shadow:0 1px 2px rgba(16,24,40,.05),0 10px 28px -14px rgba(16,24,40,.18);
+--body:"Onest",system-ui,sans-serif;--digit:"Martian Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0a0d16;--card:#131826;--soft:#1a2033;--ink:#eef1f8;--muted:#98a2b8;--line:#262e45;--accent:#8b96ff;--on:#0b0f2e;--el:#ffb547;--gas:#bb95ff;--water:#4fd0f5;--warn:#ffcd80;--warnbg:#3d2b0c;--hero:#1c2450;--drum:#05070d;--shadow:none}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0a0d16;--card:#131826;--soft:#1a2033;--ink:#eef1f8;--muted:#98a2b8;--line:#262e45;--accent:#8b96ff;--on:#0b0f2e;--el:#ffb547;--gas:#bb95ff;--water:#4fd0f5;--warn:#ffcd80;--warnbg:#3d2b0c;--hero:#1c2450;--drum:#05070d;--shadow:none}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--body);min-height:100vh}
+h1,h2,h3,p{margin:0}h1{font-size:22px;letter-spacing:-.02em}h2{font-size:17px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#lang{width:68px;flex:none;min-height:44px;padding:0 6px;font-weight:700;background:var(--card)}
+.top .off{display:none}@media (min-width:640px){.top .off{display:inline}}
+@media (max-width:639px){h1{font-size:19px}}
+</style>
+</head>
+<body>
+<style>
+.app{display:flex;flex-direction:column;min-height:100vh}
+.side{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:8px 12px;background:var(--card);border-top:1px solid var(--line)}
+.brand,.side .foot{display:none}
+.nav{min-height:52px;border:0;background:none;border-radius:14px;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:600}
+.nav svg{width:22px;height:22px}
+.nav[aria-current="true"]{color:var(--accent);background:var(--soft)}
+.nav.scan{background:var(--accent);color:var(--on)}
+.content{width:100%;max-width:1120px;margin:0 auto;padding:16px 16px 110px;display:flex;flex-direction:column;gap:16px}
+.top{display:flex;align-items:center;gap:10px}.top h1{flex:1;min-width:0;overflow-wrap:anywhere}
+.icon{width:44px;height:44px;flex:none;border-radius:14px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
+.icon svg{width:20px;height:20px}
+.chip{font-size:12px;font-weight:600;border-radius:99px;padding:4px 10px;background:var(--soft);color:var(--muted);white-space:nowrap}
+.note{font-size:12.5px;color:var(--muted)}
+@media (min-width:640px){.content{padding:24px 24px 120px}}
+@media (min-width:768px){
+ .app{display:grid;grid-template-columns:220px minmax(0,1fr)}
+ .side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:20px 14px;border-top:0;border-right:1px solid var(--line)}
+ .brand{display:block;font-weight:700;font-size:18px;padding:4px 10px 18px}
+ .nav{flex-direction:row;justify-content:flex-start;gap:12px;padding:0 14px;font-size:14.5px}
+ .side .foot{display:block;margin-top:auto;padding:0 10px}
+ .content{padding:28px 28px 48px}}
+</style>
+<style>
+.hero{background:var(--hero);color:#fff;border-radius:24px;padding:20px;display:grid;gap:16px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;border:34px solid rgba(255,255,255,.06);right:-90px;top:-110px}
+.hero small{opacity:.75;font-size:13px}
+.total{font:700 clamp(26px,8vw,40px)/1.2 var(--digit);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.stats{display:flex;flex-wrap:wrap;gap:8px}.stats span{background:rgba(255,255,255,.12);border-radius:99px;padding:5px 12px;font-size:13px}
+.grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1280px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;min-width:0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.badge{width:42px;height:42px;flex:none;border-radius:14px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent)}
+.badge svg{width:22px;height:22px}
+.name{flex:1;min-width:0}.name b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.name span{font-size:12.5px;color:var(--muted)}
+.drums{display:flex;gap:4px;justify-content:center;background:color-mix(in srgb,var(--drum) 92%,var(--c,#3b48e0));padding:8px;border-radius:14px}
+.drum{flex:1;max-width:44px;height:46px;overflow:hidden;border-radius:7px;background:linear-gradient(#000 0,#2a3142 45%,#2a3142 55%,#000 100%);color:var(--drumink)}
+.reel{display:flex;flex-direction:column;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.reel i{height:46px;flex:none;display:grid;place-items:center;font:700 22px var(--digit);font-style:normal}
+.money{font:700 18px var(--digit);letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.btn{min-height:46px;border:1px solid transparent;border-radius:14px;padding:0 18px;font-weight:600;background:var(--accent);color:var(--on);flex:1;min-width:0;transition:transform .12s}
+@media (max-width:639px){.btn{padding:0 8px;font-size:14px}}
+.btn:active{transform:scale(.97)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.alt{background:var(--soft);color:var(--ink);border-color:var(--line)}
+.btn.danger{background:transparent;color:var(--warn);border-color:var(--line);flex:none;align-self:flex-start}
+.add{min-height:150px;border:2px dashed var(--line);background:none;border-radius:22px;color:var(--muted);font-weight:600}
+</style>
+<style>
+.narrow{width:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.cam{height:320px;border-radius:24px;background:radial-gradient(circle at 50% 40%,#4a5266,#161a24);display:grid;place-items:center;position:relative;overflow:hidden}
+.cam .face{width:84%;max-width:340px;background:#dcdad1;color:#24262b;border-radius:18px;padding:18px 12px;text-align:center;font-size:12px;font-weight:600;filter:brightness(.6);transition:filter .3s}
+.cam.lit .face{filter:none}
+.target{position:relative;margin:10px 0;padding:6px;border-radius:16px;outline:2px solid #6ee7ff;outline-offset:2px}
+.target::after{content:"";position:absolute;left:4px;right:4px;height:2px;background:#6ee7ff;box-shadow:0 0 12px #6ee7ff;top:8px;animation:sweep 1.8s ease-in-out infinite alternate}
+@keyframes sweep{to{top:calc(100% - 10px)}}
+.flash{animation:flash .35s}@keyframes flash{30%{filter:brightness(3)}}
+label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted);font-weight:500}
+input,select{width:100%;min-height:48px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:0 14px;color:var(--ink)}
+input.big{min-height:68px;font:700 28px var(--digit);text-align:center;letter-spacing:.12em}
+.warn{background:var(--warnbg);color:var(--warn);border-radius:14px;padding:12px 14px;font-weight:500}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{min-height:76px;border:1px solid var(--line);background:var(--soft);border-radius:16px;font-weight:600}
+.seg button[aria-pressed="true"]{border:2px solid var(--accent);color:var(--accent)}
+.pick{min-height:68px;display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:10px 14px}
+.cols{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media (min-width:1024px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.stack{display:flex;flex-direction:column;gap:12px;min-width:0}
+.bars{display:flex;align-items:flex-end;gap:10px;height:150px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;font-size:11.5px;color:var(--muted)}
+.bar i{width:100%;max-width:44px;border-radius:8px 8px 3px 3px;background:var(--c)}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;background:var(--ink);color:var(--bg);border-radius:99px;padding:10px 18px;font-weight:600;z-index:9;white-space:nowrap}
+@media (min-width:768px){.toast{bottom:28px}}
+</style>
+<div class="app">
+ <nav class="side" aria-label="Asosiy menyu">
+  <div class="brand" id="brand"></div>
+  <button class="nav" data-a="home" id="n-home"></button>
+  <button class="nav scan" data-a="choose" id="n-scan"></button>
+  <button class="nav" data-a="tariff" id="n-tariff"></button>
+  
+ </nav>
+ <main class="content">
+  <div class="top"><button class="icon" data-a="back" id="back" aria-label="Orqaga" hidden></button><h1 id="title">Hisoblagichlar</h1><span class="chip off" id="offline"></span><select id="lang" aria-label="Til / Язык"><option value="uz">UZ</option><option value="kaa">QQ</option><option value="ru">RU</option></select><button class="icon" data-a="theme" id="theme" aria-label="Yorug' va qorong'i rejim"></button></div>
+  <div id="view" class="stack"></div>
+  <p class="note" id="disclaimer"></p>
+ </main>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+const D={"Hisoblagichlar": ["Esaplaǵıshlar", "Счётчики"], "Tarif": ["Tarif", "Тариф"], "Yangi hisoblagich": ["Jańa esaplaǵısh", "Новый счётчик"], "Qaysi hisoblagich?": ["Qaysı esaplaǵısh?", "Какой счётчик?"], "Skaner": ["Skaner", "Сканер"], "Tasdiqlash": ["Tastıyıqlaw", "Подтверждение"], "Bosh sahifa": ["Bas bet", "Главная"], "Orqaga": ["Artqa", "Назад"], "Oflayn": ["Oflayn", "Офлайн"], "Oxirgi hisob-kitoblar bo'yicha jami": ["Sońǵı esap-kitaplar boyınsha jámi", "Итого по последним расчётам"], "Hisoblagichlar soni: {n}": ["Esaplaǵıshlar sanı: {n}", "Счётчиков: {n}"], "Bu oy ko'rsatkich olinmagan: {n}": ["Bul ayda kórsetkish alınbaǵan: {n}", "Без показаний в этом месяце: {n}"], "Bu oy hammasi olingan": ["Bul ayda hámmesi alınǵan", "Показания за этот месяц сняты"], "Kutilmoqda": ["Kútilmekte", "Ожидается"], "Olingan": ["Alınǵan", "Снято"], "Sarf": ["Sarp", "Расход"], "Sarf hali yo'q": ["Sarp ele joq", "Расхода пока нет"], "Skanerlash": ["Skanerlew", "Сканировать"], "Tarix": ["Tariyx", "История"], "Hisoblagich qo'shish": ["Esaplaǵısh qosıw", "Добавить счётчик"], "Avval hisoblagich qo'shing.": ["Aldı menen esaplaǵısh qosıń.", "Сначала добавьте счётчик."], "Bu oy olinmagan": ["Bul ayda alınbaǵan", "В этом месяце не снято"], "Bu oy olingan": ["Bul ayda alınǵan", "В этом месяце снято"], "Nomi": ["Atı", "Название"], "Masalan, ijaradagi xonadon": ["Mısalı, ijaradaǵı úy", "Например, съёмная квартира"], "Nomini yozing.": ["Atın jazıń.", "Введите название."], "Saqlash": ["Saqlaw", "Сохранить"], "Raqamlarni ramka ichiga joylang.": ["Sanlardı ramka ishine jaylastırıń.", "Поместите цифры в рамку."], "Chiroqni yoqish": ["Shıraqtı jaǵıw", "Включить фонарик"], "Chiroqni o'chirish": ["Shıraqtı óshiriw", "Выключить фонарик"], "Suratga olish": ["Súwretke alıw", "Сфотографировать"], "Qo'lda kiritish": ["Qol menen kirgiziw", "Ввести вручную"], "Kesilgan surat": ["Kesilgen súwret", "Обрезанное фото"], "Ko'rsatkichni kiriting": ["Kórsetkishti kirgiziń", "Введите показание"], "Tanilgan raqam. Xato bo'lsa tuzating.": ["Anıqlanǵan san. Qáte bolsa dúzetiń.", "Распознанное число. Исправьте, если неверно."], "Tasdiqlab saqlash": ["Tastıyıqlap saqlaw", "Подтвердить и сохранить"], "Faqat raqam kiriting.": ["Tek san kirgiziń.", "Введите только цифры."], "Bu qiymat oldingisidan ({v}) kichik. Raqamni tekshiring.": ["Bul mánis aldınǵısınan ({v}) kishi. Sandı tekseriń.", "Значение меньше предыдущего ({v}). Проверьте число."], "To'lov": ["Tólem", "К оплате"], "Bu birinchi ko'rsatkich. To'lov keyingisidan hisoblanadi.": ["Bul birinshi kórsetkish. Tólem keyingisinen esaplanadı.", "Это первое показание. Оплата считается со следующего."], "Yangi ko'rsatkich olish": ["Jańa kórsetkish alıw", "Снять новое показание"], "Oylik sarf": ["Aylıq sarp", "Расход по месяцам"], "Vaqt qolsa": ["Waqıt qalsa", "Если успеем"], "Grafik uchun kamida ikkita ko'rsatkich kerak.": ["Grafik ushın keminde eki kórsetkish kerek.", "Для графика нужно хотя бы два показания."], "Boshlang'ich": ["Baslanǵısh", "Начальное"], "Hali ko'rsatkich yo'q.": ["Ele kórsetkish joq.", "Показаний пока нет."], "\"{v}\" va uning tarixi o'chiriladi.": ["\"{v}\" hám onıń tariyxı óshiriledi.", "«{v}» и его история будут удалены."], "Ha, o'chirish": ["Awa, óshiriw", "Да, удалить"], "Bekor qilish": ["Biykarlaw", "Отмена"], "Hisoblagichni o'chirish": ["Esaplaǵıshtı óshiriw", "Удалить счётчик"], "1-bosqich narxi": ["1-basqısh bahası", "Цена 1-й ступени"], "1-bosqich chegarasi": ["1-basqısh shegarası", "Лимит 1-й ступени"], "2-bosqich narxi": ["2-basqısh bahası", "Цена 2-й ступени"], "O'zgarish o'zi saqlanadi. Eski to'lovlar o'zgarmaydi.": ["Ózgeris ózi saqlanadı. Eski tólemler ózgermeydi.", "Изменения сохраняются сами. Старые суммы не меняются."], "Namuna ma'lumotni tiklash": ["Úlgi maǵlıwmattı tiklew", "Восстановить пример"], "Hisoblagich qo'shildi": ["Esaplaǵısh qosıldı", "Счётчик добавлен"], "Ko'rsatkich saqlandi": ["Kórsetkish saqlandı", "Показание сохранено"], "O'chirildi": ["Óshirildi", "Удалено"], "Namuna tiklandi": ["Úlgi tiklendi", "Пример восстановлен"], "Elektr": ["Elektr", "Электричество"], "Gaz": ["Gaz", "Газ"], "Suv": ["Suw", "Вода"], "Namuna prototip: kamera taqlid qilingan, narxlar haqiqiy tarif emas.": ["Úlgi prototip: kamera imitaciya etilgen, bahalar haqıyqıy tarif emes.", "Прототип: камера имитируется, цены не являются настоящим тарифом."], "so'm": ["sum", "сум"], "Hisoblagich": ["Esaplaǵısh", "Счётчик"], "Ko'rsatkich": ["Kórsetkish", "Показание"], "kVt·soat": ["kVt·saat", "кВт·ч"], "Uy elektri": ["Úy elektri", "Электричество дома"], "Uy gazi": ["Úy gazi", "Газ дома"], "Sovuq suv": ["Suwıq suw", "Холодная вода"], "Til": ["Til", "Язык"]};
+let lang="uz";try{lang=localStorage.getItem("hp-lang")||"uz"}catch(e){}
+const t=(k,p)=>{let s=lang!=="uz"&&D[k]?D[k][lang==="kaa"?0:1]:k;for(const x in p||{})s=s.split("{"+x+"}").join(p[x]);return s};
+const unit=k=>t(TYPES[k].u),nm=m=>m.sample?t(m.name):m.name;
+const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const IC={home:svg('<path d="M3 11l9-8 9 8M5 10v10h14V10"/>'),scan:svg('<path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M7 12h10"/>'),
+tariff:svg('<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>'),back:svg('<path d="M15 5l-7 7 7 7"/>'),
+theme:svg('<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 010 16z" fill="currentColor"/>'),
+el:svg('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'),gas:svg('<path d="M12 3c1 4 6 6 6 11a6 6 0 01-12 0c0-3 2-4 3-6 1 2 2 2 3 2 0-2-1-4 0-7z"/>'),water:svg('<path d="M12 3s6 7 6 11a6 6 0 01-12 0c0-4 6-11 6-11z"/>')};
+const TYPES={el:{n:"Elektr",u:"kVt·soat"},gas:{n:"Gaz",u:"m³"},water:{n:"Suv",u:"m³"}};
+const R=(v,d,use,pay)=>({v,d,use,pay});
+const seed=()=>({tariff:{el:{p1:500,limit:200,p2:900},gas:{p1:700,limit:100,p2:1200},water:{p1:1500,limit:20,p2:2500}},next:4,scans:0,meters:[
+{id:1,sample:1,type:"el",name:"Uy elektri",r:[R(11890,"07.07.2026"),R(12035,"07.08.2026",145,72500),R(12253,"07.09.2026",218,116200),R(12480,"07.10.2026",227,124300),R(12655,"07.11.2026",175,87500)]},
+{id:2,sample:1,type:"gas",name:"Uy gazi",r:[R(3290,"07.09.2026"),R(3346,"07.10.2026",56,39200),R(3410,"07.11.2026",64,44800)]},
+{id:3,sample:1,type:"water",name:"Sovuq suv",r:[R(842,"07.10.2026"),R(857,"07.11.2026",15,22500)]}]});
+let S;try{S=JSON.parse(localStorage.getItem("hp3"))}catch(e){}
+if(!S||!S.meters)S=seed();
+const save=()=>{try{localStorage.setItem("hp3",JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g," ");
+const money=n=>num(n)+" "+t("so'm");
+const pad=v=>String(v).padStart(5,"0");
+const calc=(u,t)=>Math.min(u,t.limit)*t.p1+Math.max(u-t.limit,0)*t.p2;
+const meter=id=>S.meters.find(m=>m.id===id);
+const last=m=>m.r[m.r.length-1];
+const two=n=>String(n).padStart(2,"0");
+const today=()=>{const d=new Date();return `${two(d.getDate())}.${two(d.getMonth()+1)}.${d.getFullYear()}`};
+const due=m=>!last(m)||last(m).d.slice(3)!==today().slice(3);
+const vars=m=>`style="--c:var(--${m.type})"`;
+const drums=v=>`<div class="drums" role="img" aria-label="${t("Ko'rsatkich")} ${pad(v)}">${[...pad(v)].map(d=>`<span class="drum"><span class="reel" data-d="${d}">${"0123456789".split("").map(x=>`<i>${x}</i>`).join("")}</span></span>`).join("")}</div>`;
+const head=(m,extra="")=>`<div class="row"><span class="badge">${IC[m.type]}</span><span class="name"><b>${esc(nm(m))}</b><span>${t(TYPES[m.type].n)}${last(m)?" · "+last(m).d:""}</span></span>${extra}</div>`;
+let page={n:"home"},timer;
+const go=(n,x={})=>{page={n,...x};render();scrollTo(0,0)};
+function toast(t){$("toast").textContent=t;$("toast").hidden=false;clearTimeout(timer);timer=setTimeout(()=>$("toast").hidden=true,2200)}
+
+function labels(){
+ document.documentElement.lang=lang;$("brand").textContent=t("Hisoblagich");$("offline").textContent=t("Oflayn");
+ $("disclaimer").textContent=t("Namuna prototip: kamera taqlid qilingan, narxlar haqiqiy tarif emas.");
+ $("back").setAttribute("aria-label",t("Orqaga"));
+ for(const [id,ic,k] of [["n-home","home","Bosh sahifa"],["n-scan","scan","Skaner"],["n-tariff","tariff","Tarif"]])$(id).innerHTML=IC[ic]+"<span>"+t(k)+"</span>";
+}
+function render(){
+ labels();
+ const v=$("view"),n=page.n,m=page.id&&meter(page.id);
+ $("back").hidden=n==="home"||n==="tariff";
+ $("title").textContent={home:t("Hisoblagichlar"),tariff:t("Tarif"),add:t("Yangi hisoblagich"),choose:t("Qaysi hisoblagich?"),scan:t("Skaner"),confirm:t("Tasdiqlash"),history:m?nm(m):""}[n];
+ $("n-home").setAttribute("aria-current",n==="home"||n==="history"||n==="add");
+ $("n-tariff").setAttribute("aria-current",n==="tariff");
+ if(n==="home"){
+  const total=S.meters.reduce((s,m)=>s+((last(m)||{}).pay||0),0),wait=S.meters.filter(due).length;
+  v.innerHTML=`<section class="hero"><div><small>${t("Oxirgi hisob-kitoblar bo'yicha jami")}</small><div class="total">${money(total)}</div></div>
+  <div class="stats"><span>${t("Hisoblagichlar soni: {n}",{n:S.meters.length})}</span><span>${wait?t("Bu oy ko'rsatkich olinmagan: {n}",{n:wait}):t("Bu oy hammasi olingan")}</span></div></section>
+  <div class="grid">${S.meters.map(m=>{const l=last(m);return `<article class="card" ${vars(m)}>${head(m,due(m)?`<span class="chip">${t("Kutilmoqda")}</span>`:`<span class="chip">${t("Olingan")}</span>`)}
+   ${drums(l?l.v:0)}
+   <div class="row"><span class="note">${l&&l.use!=null?`${t("Sarf")} ${l.use} ${unit(m.type)}`:t("Sarf hali yo'q")}</span><span class="money">${l&&l.pay!=null?money(l.pay):""}</span></div>
+   <div class="row"><button class="btn" data-a="scan" data-id="${m.id}">${t("Skanerlash")}</button><button class="btn alt" data-a="history" data-id="${m.id}">${t("Tarix")}</button></div></article>`}).join("")}
+  <button class="add" data-a="add">+ ${t("Hisoblagich qo'shish")}</button></div>`;
+ }
+ if(n==="choose"){
+  v.innerHTML=`<div class="narrow">${S.meters.map(m=>`<button class="pick" data-a="scan" data-id="${m.id}" ${vars(m)}><span class="badge">${IC[m.type]}</span><span class="name"><b>${esc(nm(m))}</b><span>${due(m)?t("Bu oy olinmagan"):t("Bu oy olingan")}</span></span></button>`).join("")||`<p class="note">${t("Avval hisoblagich qo'shing.")}</p>`}</div>`;
+ }
+ if(n==="add"){
+  page.type=page.type||"el";
+  v.innerHTML=`<div class="narrow card"><div class="seg">${Object.keys(TYPES).map(k=>`<button data-a="type" data-type="${k}" aria-pressed="${k===page.type}">${t(TYPES[k].n)}</button>`).join("")}</div>
+  <label>${t("Nomi")}<input id="a-name" maxlength="30" placeholder="${t("Masalan, ijaradagi xonadon")}"></label>
+  <p class="warn" id="a-err" hidden>${t("Nomini yozing.")}</p><button class="btn" data-a="create" style="flex:none">${t("Saqlash")}</button></div>`;
+ }
+ if(n==="scan"){
+  v.innerHTML=`<div class="narrow" ${vars(m)}><div class="cam" id="cam"><div class="face">${esc(nm(m))}<div class="target">${drums(page.truth)}</div>${unit(m.type)}</div></div>
+  <p class="note">${t("Raqamlarni ramka ichiga joylang.")}</p>
+  <div class="row"><button class="btn alt" data-a="light" aria-pressed="false" id="light">${t("Chiroqni yoqish")}</button><button class="btn" data-a="shot">${t("Suratga olish")}</button></div>
+  <button class="btn alt" data-a="manual" style="flex:none">${t("Qo'lda kiritish")}</button></div>`;
+ }
+ if(n==="confirm"){
+  v.innerHTML=`<div class="narrow" ${vars(m)}>${page.manual?"":`<div class="card"><span class="note">${t("Kesilgan surat")}</span>${drums(page.truth)}</div>`}
+  <label>${page.manual?t("Ko'rsatkichni kiriting"):t("Tanilgan raqam. Xato bo'lsa tuzating.")}<input id="val" class="big" inputmode="numeric" maxlength="8" value="${page.read}"></label>
+  <div id="preview"></div><button class="btn" data-a="save" id="save" style="flex:none">${t("Tasdiqlab saqlash")}</button></div>`;
+  $("val").oninput=preview;preview();
+ }
+ if(n==="history"){
+  const used=m.r.filter(r=>r.use!=null).slice(-6),max=Math.max(1,...used.map(r=>r.use));
+  v.innerHTML=`<div class="cols" ${vars(m)}><div class="stack"><div class="card">${head(m)}${drums(last(m)?last(m).v:0)}<button class="btn" data-a="scan" data-id="${m.id}" style="flex:none">${t("Yangi ko'rsatkich olish")}</button></div>
+  <div class="card"><div class="row"><h2>${t("Oylik sarf")}, ${unit(m.type)}</h2><span class="chip">${t("Vaqt qolsa")}</span></div>${used.length?`<div class="bars">${used.map(r=>`<div class="bar"><b>${r.use}</b><i style="height:${Math.round(r.use/max*100)}px"></i>${r.d.slice(0,5)}</div>`).join("")}</div>`:`<p class="note">${t("Grafik uchun kamida ikkita ko'rsatkich kerak.")}</p>`}</div></div>
+  <div class="stack"><div class="card"><h2>${t("Tarix")}</h2><div>${[...m.r].reverse().map(r=>`<div class="item"><b>${pad(r.v)}</b><span class="money">${r.pay!=null?money(r.pay):""}</span><span class="note">${r.d}</span><span class="note">${r.use!=null?`${r.use} ${unit(m.type)}`:t("Boshlang'ich")}</span></div>`).join("")||`<p class="note">${t("Hali ko'rsatkich yo'q.")}</p>`}</div></div>
+  ${page.del?`<p class="warn">${t('"{v}" va uning tarixi o\'chiriladi.',{v:esc(nm(m))})}</p><div class="row"><button class="btn" data-a="remove">${t("Ha, o'chirish")}</button><button class="btn alt" data-a="keep">${t("Bekor qilish")}</button></div>`:`<button class="btn danger" data-a="ask">${t("Hisoblagichni o'chirish")}</button>`}</div></div>`;
+ }
+ if(n==="tariff"){
+  v.innerHTML=`<div class="grid">${Object.keys(TYPES).map(k=>{const f=(key,label)=>`<label>${label}<input data-t="${k}" data-k="${key}" id="t-${k}-${key}" inputmode="numeric" value="${S.tariff[k][key]}"></label>`;
+  return `<div class="card" style="--c:var(--${k})"><div class="row"><span class="badge">${IC[k]}</span><h2 class="name">${t(TYPES[k].n)}</h2></div>${f("p1",`${t("1-bosqich narxi")}, ${t("so'm")} / ${unit(k)}`)}${f("limit",`${t("1-bosqich chegarasi")}, ${unit(k)}`)}${f("p2",`${t("2-bosqich narxi")}, ${t("so'm")} / ${unit(k)}`)}</div>`}).join("")}</div>
+  <p class="note">${t("O'zgarish o'zi saqlanadi. Eski to'lovlar o'zgarmaydi.")}</p>
+  <button class="btn danger" data-a="reset">${t("Namuna ma'lumotni tiklash")}</button>`;
+  v.querySelectorAll("input").forEach(i=>i.oninput=()=>{S.tariff[i.dataset.t][i.dataset.k]=Math.max(0,Number(i.value)||0);save()});
+ }
+ v.querySelectorAll(".reel").forEach(r=>{r.getBoundingClientRect();r.style.transform=`translateY(-${r.dataset.d*46}px)`});
+}
+function preview(){
+ const m=meter(page.id),l=last(m),raw=$("val").value.trim(),x=Number(raw),ok=/^\d+$/.test(raw),bad=ok&&l&&x<l.v;
+ $("save").disabled=!ok||bad;
+ $("preview").innerHTML=!ok?`<p class="warn">${t("Faqat raqam kiriting.")}</p>`:bad?`<p class="warn">${t("Bu qiymat oldingisidan ({v}) kichik. Raqamni tekshiring.",{v:pad(l.v)})}</p>`
+ :l?`<div class="card"><div class="row"><span>${t("Sarf")}</span><b>${x-l.v} ${unit(m.type)}</b></div><div class="row"><span>${t("To'lov")}</span><span class="money">${money(calc(x-l.v,S.tariff[m.type]))}</span></div></div>`
+ :`<p class="note">${t("Bu birinchi ko'rsatkich. To'lov keyingisidan hisoblanadi.")}</p>`;
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button[data-a]");if(!b)return;
+ const a=b.dataset.a,id=Number(b.dataset.id)||page.id,m=id&&meter(id);
+ if(a==="home"||a==="tariff"||a==="choose"||a==="add")go(a);
+ if(a==="back")page.n==="confirm"?go("scan",{id:page.id,truth:page.truth}):go("home");
+ if(a==="theme"){const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=dark?"light":"dark"}
+ if(a==="type"){page.type=b.dataset.type;b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))}
+ if(a==="create"){const name=$("a-name").value.trim();if(!name){$("a-err").hidden=false;return}
+  S.meters.push({id:S.next++,type:page.type,name,r:[]});save();go("home");toast(t("Hisoblagich qo'shildi"))}
+ if(a==="scan"){const l=last(m);go("scan",{id,truth:(l?l.v:1000)+(m.type==="water"?8:m.type==="gas"?45:150)+Math.floor(Math.random()*12)})}
+ if(a==="light"){const on=$("cam").classList.toggle("lit");b.textContent=on?t("Chiroqni o'chirish"):t("Chiroqni yoqish");b.setAttribute("aria-pressed",on)}
+ if(a==="manual")go("confirm",{id,truth:page.truth,read:"",manual:true});
+ if(a==="shot"){let read=pad(page.truth);if(S.scans++%2===1)read=read.slice(0,-1)+(Number(read.slice(-1))+5)%10;
+  save();$("cam").classList.add("flash");b.disabled=true;const p=page;setTimeout(()=>{if(page===p)go("confirm",{id,truth:p.truth,read})},350)}
+ if(a==="save"){const x=Number($("val").value),l=last(m),r={v:x,d:today()};if(l){r.use=x-l.v;r.pay=calc(r.use,S.tariff[m.type])}
+  m.r.push(r);save();go("history",{id});toast(t("Ko'rsatkich saqlandi"))}
+ if(a==="history")go("history",{id});
+ if(a==="ask"){page.del=true;render()}
+ if(a==="keep"){page.del=false;render()}
+ if(a==="remove"){S.meters=S.meters.filter(x=>x.id!==id);save();go("home");toast(t("O'chirildi"))}
+ if(a==="reset"){S=seed();save();go("home");toast(t("Namuna tiklandi"))}
+});
+$("back").innerHTML=IC.back;$("theme").innerHTML=IC.theme;
+$("lang").value=lang;
+$("lang").onchange=e=>{lang=e.target.value;try{localStorage.setItem("hp-lang",lang)}catch(x){}$("toast").hidden=true;render()};
+render();
+</script>
+</body>
+</html>

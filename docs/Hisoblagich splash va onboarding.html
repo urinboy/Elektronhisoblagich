@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hisoblagich splash va onboarding</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@500;700&family=Onest:wght@400;500;600;700&display=swap">
+<style>
+/* Reja: prototip bilan bir xil ranglar; belgi element - aylanuvchi baraban raqamlar */
+:root{--bg:#eef1f7;--card:#fff;--soft:#f4f6fb;--ink:#101828;--muted:#5d6779;--line:#e0e5ef;--accent:#3b48e0;--on:#fff;--hero:#141a38;
+--body:"Onest",system-ui,sans-serif;--digit:"Martian Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0a0d16;--card:#131826;--soft:#1a2033;--ink:#eef1f8;--muted:#98a2b8;--line:#262e45;--accent:#8b96ff;--on:#0b0f2e;--hero:#1c2450}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0a0d16;--card:#131826;--soft:#1a2033;--ink:#eef1f8;--muted:#98a2b8;--line:#262e45;--accent:#8b96ff;--on:#0b0f2e;--hero:#1c2450}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);display:grid;place-items:center}
+h1,h2,p{margin:0;text-wrap:balance}
+button,a.btn{font:600 16px var(--body);cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.screen{width:100%;height:100%;display:flex;flex-direction:column;background:var(--card);overflow:hidden;position:relative}
+@media (min-width:640px){.screen{width:420px;height:min(800px,calc(100% - 48px));border-radius:32px;border:1px solid var(--line);box-shadow:0 30px 70px -30px rgba(16,24,40,.35)}}
+.view{flex:1;min-height:0;display:flex;flex-direction:column}
+.splash{background:var(--hero);color:#fff;align-items:center;justify-content:center;gap:22px;text-align:center;padding:24px;border:0;width:100%}
+.splash h1{font-size:34px;letter-spacing:-.03em;animation:up .6s .5s both}
+.splash p{opacity:.75;animation:up .6s .7s both}
+.drums{display:flex;gap:6px;justify-content:center}
+.drum{width:42px;height:54px;overflow:hidden;border-radius:9px;background:linear-gradient(#000,#2a3142 45%,#2a3142 55%,#000);color:#fff;display:block}
+.reel{display:flex;flex-direction:column;animation:roll 1.3s cubic-bezier(.2,.8,.2,1) both}
+.reel i{height:54px;flex:none;display:grid;place-items:center;font:700 24px var(--digit);font-style:normal}
+@keyframes roll{from{transform:translateY(0)}to{transform:translateY(calc(var(--d) * -54px))}}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.load{width:120px;height:4px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden}
+.load i{display:block;height:100%;background:#8b96ff;animation:load 2.4s linear both}
+@keyframes load{from{width:0}to{width:100%}}
+</style>
+<style>
+.pad{padding:24px;display:flex;flex-direction:column;gap:14px}
+.grow{flex:1;justify-content:center;overflow-y:auto}
+.lang{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:18px;padding:0 18px;text-align:left}
+.lang b{font:700 13px var(--digit);color:var(--muted)}
+.lang[aria-pressed="true"]{border:2px solid var(--accent)}.lang[aria-pressed="true"] b{color:var(--accent)}
+.btn{min-height:52px;border:0;border-radius:16px;background:var(--accent);color:var(--on);padding:0 20px;display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+.text{min-height:44px;background:none;border:0;color:var(--muted);padding:0 12px}
+.bar{display:flex;justify-content:space-between;padding:10px 12px 0}
+.track{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:12px 24px;text-align:center}
+.art{flex:1;min-height:210px;border-radius:26px;background:var(--hero);color:#fff;display:grid;place-items:center;padding:18px}
+.slide h2{font-size:26px;letter-spacing:-.02em}.slide p{color:var(--muted)}
+.frame{position:relative;padding:12px;border:2px solid #6ee7ff;border-radius:18px}
+.frame::after{content:"";position:absolute;left:8px;right:8px;height:2px;background:#6ee7ff;box-shadow:0 0 12px #6ee7ff;top:10px;animation:sweep 1.8s ease-in-out infinite alternate}
+@keyframes sweep{to{top:calc(100% - 12px)}}
+.frame .drum{width:34px}
+.bill{background:#fff;color:#101828;border-radius:20px;padding:18px 24px;display:flex;flex-direction:column;gap:6px;min-width:210px}
+.bill strong{font:700 26px var(--digit);letter-spacing:-.04em}.bill small{color:#5d6779}
+.bars{display:flex;gap:8px;align-items:flex-end;justify-content:center;height:60px}.bars i{width:22px;border-radius:6px 6px 2px 2px;background:#3b48e0}
+.art svg{width:130px;height:130px}
+.dots{display:flex;gap:8px;justify-content:center;padding:6px}.dots i{width:8px;height:8px;border-radius:9px;background:var(--line);transition:width .25s}.dots i.on{width:26px;background:var(--accent)}
+.check{width:92px;height:92px;border-radius:50%;background:var(--soft);color:var(--accent);display:grid;place-items:center;align-self:center}
+</style>
+<div class="screen">
+ <button class="view splash" id="splash" aria-label="Davom etish">
+  <span class="drums" id="d-splash"></span>
+  <h1 data-t="Hisoblagich">Hisoblagich</h1>
+  <p data-t="Bir surat bilan to'lovni biling">Bir surat bilan to'lovni biling</p>
+  <span class="load"><i></i></span>
+ </button>
+
+ <section class="view" id="language" hidden>
+  <div class="pad grow">
+   <h1 data-t="Tilni tanlang"></h1>
+   <button class="lang" data-l="uz">O'zbekcha<b>UZ</b></button>
+   <button class="lang" data-l="kaa">Qaraqalpaqsha<b>QQ</b></button>
+   <button class="lang" data-l="ru">Русский<b>RU</b></button>
+  </div>
+  <div class="pad"><button class="btn" id="go-slides" data-t="Davom etish"></button></div>
+ </section>
+
+ <section class="view" id="slides" hidden>
+  <div class="bar"><button class="text" id="prev" data-t="Orqaga"></button><button class="text" id="skip" data-t="O'tkazib yuborish"></button></div>
+  <div class="track" id="track">
+   <article class="slide"><div class="art"><div class="frame"><span class="drums" id="d-scan"></span></div></div>
+    <h2 data-t="Suratga oling"></h2><p data-t="Hisoblagich raqamini ramkaga joylang. Ilova uni o'zi o'qiydi, xato bo'lsa tuzatasiz."></p></article>
+   <article class="slide"><div class="art"><div class="bill"><small data-t="Namuna summa"></small><strong id="sum"></strong><div class="bars"><i style="height:50%"></i><i style="height:78%"></i><i style="height:92%"></i><i style="height:64%"></i></div></div></div>
+    <h2 data-t="To'lovni biling"></h2><p data-t="Tarifingizni kiriting. Sarf va to'lov summasi darhol hisoblanadi."></p></article>
+   <article class="slide"><div class="art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10 11V9.5a2 2 0 014 0V11M11 19h2"/></svg></div>
+    <h2 data-t="Internetsiz ishlaydi"></h2><p data-t="Suratlar va ma'lumotlar telefoningizda qoladi. Ro'yxatdan o'tish shart emas."></p></article>
+  </div>
+  <div class="dots" id="dots"><i></i><i></i><i></i></div>
+  <div class="pad"><button class="btn" id="next"></button></div>
+ </section>
+
+ <section class="view" id="done" hidden>
+  <div class="pad grow" style="text-align:center">
+   <span class="check"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></span>
+   <h1 data-t="Siz tayyorsiz"></h1><p data-t="Birinchi hisoblagichingizni qo'shing."></p>
+  </div>
+  <div class="pad">
+   <a class="btn" href="https://claude.ai/artifact/2LgF1vKiLZRKty8PZzejRW" target="_blank" rel="noopener" data-t="Ilovani ochish"></a>
+   <button class="text" id="again" data-t="Qayta ko'rish"></button>
+  </div>
+ </section>
+</div>
+<script>
+const D={
+"Hisoblagich":["Esaplaǵısh","Счётчик"],
+"Bir surat bilan to'lovni biling":["Bir súwret penen tólemdi biliń","Узнайте сумму по одному фото"],
+"Tilni tanlang":["Tildi tańlań","Выберите язык"],
+"Davom etish":["Dawam etiw","Продолжить"],
+"Keyingi":["Keyingi","Далее"],
+"O'tkazib yuborish":["Ótkerip jiberiw","Пропустить"],
+"Orqaga":["Artqa","Назад"],
+"Boshlash":["Baslaw","Начать"],
+"Suratga oling":["Súwretke alıń","Сфотографируйте"],
+"Hisoblagich raqamini ramkaga joylang. Ilova uni o'zi o'qiydi, xato bo'lsa tuzatasiz.":["Esaplaǵısh sanların ramkaǵa jaylastırıń. Qosımsha onı ózi oqıydı, qáte bolsa dúzetesiz.","Поместите цифры счётчика в рамку. Приложение прочитает их само, ошибку можно исправить."],
+"To'lovni biling":["Tólemdi biliń","Узнайте сумму"],
+"Tarifingizni kiriting. Sarf va to'lov summasi darhol hisoblanadi.":["Tarifińizdi kirgiziń. Sarp hám tólem summası dárhal esaplanadı.","Введите свой тариф. Расход и сумма к оплате считаются сразу."],
+"Internetsiz ishlaydi":["Internetsiz isleydi","Работает без интернета"],
+"Suratlar va ma'lumotlar telefoningizda qoladi. Ro'yxatdan o'tish shart emas.":["Súwretler hám maǵlıwmatlar telefonıńızda qaladı. Dizimnen ótiw shárt emes.","Фото и данные остаются в телефоне. Регистрация не нужна."],
+"Siz tayyorsiz":["Siz tayarsız","Всё готово"],
+"Birinchi hisoblagichingizni qo'shing.":["Birinshi esaplaǵıshıńızdı qosıń.","Добавьте первый счётчик."],
+"Ilovani ochish":["Qosımshanı ashıw","Открыть приложение"],
+"Qayta ko'rish":["Qayta kóriw","Посмотреть заново"],
+"Namuna summa":["Úlgi summa","Пример суммы"]};
+const $=id=>document.getElementById(id);
+let lang="uz",slide=0,timer;
+const t=k=>lang!=="uz"&&D[k]?D[k][lang==="kaa"?0:1]:k;
+const drums=v=>[...v].map((d,i)=>`<span class="drum"><span class="reel" style="--d:${d};animation-delay:${i*90}ms">${[..."0123456789"].map(x=>`<i>${x}</i>`).join("")}</span></span>`).join("");
+function apply(){
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+ document.querySelectorAll(".lang").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
+ $("sum").textContent="87 500 "+(lang==="ru"?"сум":lang==="kaa"?"sum":"so'm");
+ $("next").textContent=t(slide===2?"Boshlash":"Keyingi");
+ $("splash").setAttribute("aria-label",t("Davom etish"));
+}
+function show(id){
+ clearTimeout(timer);
+ for(const s of ["splash","language","slides","done"])$(s).hidden=s!==id;
+ if(id==="splash"){$("d-splash").innerHTML=drums("12655");timer=setTimeout(()=>show("language"),2600)}
+ if(id==="slides"){$("d-scan").innerHTML=drums("03410");$("track").scrollLeft=0;mark(0)}
+}
+function mark(i){slide=i;[...$("dots").children].forEach((d,n)=>d.classList.toggle("on",n===i));$("prev").style.visibility=i?"visible":"hidden";apply()}
+const move=i=>$("track").scrollTo({left:i*$("track").clientWidth,behavior:"smooth"});
+$("track").addEventListener("scroll",()=>{const i=Math.round($("track").scrollLeft/$("track").clientWidth);if(i!==slide)mark(i)},{passive:true});
+$("splash").onclick=()=>show("language");
+document.querySelectorAll(".lang").forEach(b=>b.onclick=()=>{lang=b.dataset.l;apply()});
+$("go-slides").onclick=()=>show("slides");
+$("next").onclick=()=>slide===2?show("done"):move(slide+1);
+$("prev").onclick=()=>move(slide-1);
+$("skip").onclick=()=>show("done");
+$("again").onclick=()=>show("splash");
+document.addEventListener("keydown",e=>{if($("slides").hidden)return;if(e.key==="ArrowRight"&&slide<2)move(slide+1);if(e.key==="ArrowLeft"&&slide>0)move(slide-1)});
+apply();show("splash");
+</script>
+</body>
+</html>
