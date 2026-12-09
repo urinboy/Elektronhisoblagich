@@ -128,6 +128,7 @@
     <string name="btn_confirm_delete">Да, удалить</string>
     <string name="btn_cancel">Отмена</string>
     <string name="btn_delete_meter">Удалить счётчик</string>
+    <string name="delete_meter_subtitle">Удалить счётчик и все сохранённые показания</string>
     <string name="toast_deleted">Удалено</string>
     <string name="photo_dialog_title">Снятое фото</string>
     <string name="btn_close">Закрыть</string>
