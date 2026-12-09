@@ -7,15 +7,21 @@ Elektr, gaz va suv hisoblagichi ko'rsatkichini kamera orqali o'qib, sarf va to'l
 
 ## Imkoniyatlar
 
-- Hisoblagich qo'shish va o'chirish (elektr, gaz, suv)
+- Hisoblagich qo'shish va o'chirish (elektr, gaz, suv), uylar bo'yicha guruhlash va hisob raqamini yashirish/ko'rsatish
 - Kamera ramkasi orqali ko'rsatkichni suratga olish va raqamni tanish (chiroq bilan)
 - Tanilgan raqamni tasdiqlash yoki qo'lda kiritish; oldingisidan kichik qiymat saqlanmaydi
+- Split-Flap mexanik tablo + qizil kasr ko'rinishidagi ko'rsatkich kartalari
 - Bir yoki ikki bosqichli tarif bo'yicha sarf va to'lov hisobi
 - Ko'rsatkichlar tarixi, suratlar va oylik sarf grafigi
+- Muallif va topshiriq ma'lumotlari bo'limi
 - Uch til: o'zbek, qoraqalpoq, rus
 - Yorug' va qorong'i rejim
-- Birinchi ishga tushirishda til tanlash va tanishtiruv
+- Birinchi ishga tushirishda til tanlash va zamonaviy tanishtiruv
 - Raqam tanishning ikki usulini solishtiradigan tajriba rejimi
+
+## Versiya
+
+Joriy versiya: **1.3.0** (`versionCode = 4`). Batafsil o'zgarishlar tarixi uchun [CHANGELOG.md](CHANGELOG.md) fayliga qarang.
 
 ## Texnologiyalar
 

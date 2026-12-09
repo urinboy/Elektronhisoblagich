@@ -215,7 +215,7 @@
     <string name="author_label_group">Topar</string>
     <string name="author_label_deadline">Tapsırıw múddeti</string>
     <string name="author_about_title">Qosımsha haqqında</string>
-    <string name="author_version_badge">Versiya 1.0 (prototip)</string>
+    <string name="author_version_badge">Versiya %s</string>
     <string name="author_bullet_1">Internetsiz isleydi</string>
     <string name="author_bullet_2">Maǵlıwmat hám súwretler tek telefonda saqlanadı</string>
     <string name="author_bullet_3">Sandı tanıw qurılma ishinde orınlanadı</string>

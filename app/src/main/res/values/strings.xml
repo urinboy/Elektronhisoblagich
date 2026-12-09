@@ -220,7 +220,7 @@
     <string name="author_label_deadline">Topshirish muddati</string>
     <string name="author_value_deadline" translatable="false">20.12.2026</string>
     <string name="author_about_title">Ilova haqida</string>
-    <string name="author_version_badge">Versiya 1.0 (prototip)</string>
+    <string name="author_version_badge">Versiya %s</string>
     <string name="author_bullet_1">Internetsiz ishlaydi</string>
     <string name="author_bullet_2">Ma\'lumot va suratlar faqat telefonda saqlanadi</string>
     <string name="author_bullet_3">Raqamni tanish qurilma ichida bajariladi</string>

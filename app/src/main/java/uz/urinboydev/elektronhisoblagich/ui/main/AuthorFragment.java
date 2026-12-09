@@ -1,10 +1,14 @@
 package uz.urinboydev.elektronhisoblagich.ui.main;
 
 import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -42,6 +46,11 @@ public class AuthorFragment extends Fragment {
             heroCard.setClipToOutline(true);
         }
 
+        TextView tvVersion = view.findViewById(R.id.tvAuthorVersion);
+        if (tvVersion != null) {
+            tvVersion.setText(getString(R.string.author_version_badge, getAppVersionName(requireContext())));
+        }
+
         if (getResources().getBoolean(R.bool.is_tablet)) {
             View narrow = view.findViewById(R.id.narrowContainer);
             if (narrow != null) {
@@ -50,6 +59,22 @@ public class AuthorFragment extends Fragment {
                 narrow.setLayoutParams(lp);
             }
         }
+    }
+
+    @NonNull
+    private String getAppVersionName(@NonNull Context context) {
+        try {
+            PackageManager pm = context.getPackageManager();
+            String packageName = context.getPackageName();
+            PackageInfo info = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                    ? pm.getPackageInfo(packageName, PackageManager.PackageInfoFlags.of(0))
+                    : pm.getPackageInfo(packageName, 0);
+            if (info.versionName != null && !info.versionName.isEmpty()) {
+                return info.versionName;
+            }
+        } catch (PackageManager.NameNotFoundException ignored) {
+        }
+        return "1.0.0";
     }
 
     @Override
