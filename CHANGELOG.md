@@ -5,7 +5,7 @@ Loyiha [Semantic Versioning (SemVer)](https://semver.org/) tamoyili asosida vers
 ## [Kutilmoqda / Unreleased]
 
 ### Qo'shildi
-- **Sozlamalar (`SettingsFragment`) bo'limi:** suzuvchi pastki navigatsiya paneli hamda planshet yon paneliga 5-bo'lim sifatida (`Bosh sahifa · Tariflar · Skaner · Muallif · Sozlamalar`) qo'shildi; simmetrik `ic_nav_settings` / `ic_nav_settings_filled` ikonkasi chizildi.
+- **Sozlamalar (`SettingsFragment`) bo'limi:** suzuvchi pastki navigatsiya paneli hamda planshet yon paneliga 5-bo'lim sifatida (`Asosiy · Tariflar · Skaner · Muallif · Sozlamalar`) qo'shildi; simmetrik `ic_nav_settings` / `ic_nav_settings_filled` ikonkasi chizildi.
 - **Ko'rinish, skaner va ma'lumotlar boshqaruvi:** til tanlash, 3 bosqichli mavzu (`Tizim` / `Yorug'` / `Qorong'i`), sukut bo'yicha OCR usuli (`Usul B` / `Usul A`), hisob raqamlarini avtomatik yashirish tugmasi, oflayn JSON zaxira eksport/import (`MeterBackupHelper`), saqlangan ko'rsatkich suratlarini tozalash va tanishtiruvni (`OnboardingActivity`) qayta ko'rish qo'shildi.
 
 ### Yangilandi
