@@ -123,7 +123,7 @@
         <uz.urinboydev.elektronhisoblagich.ui.common.DrumCounterView
             android:id="@+id/drumView"
             android:layout_width="match_parent"
-            android:layout_height="62dp"
+            android:layout_height="66dp"
             android:layout_marginTop="12dp" />
 
         <!-- Usage & Payment Row -->
@@ -171,7 +171,12 @@
                 android:insetBottom="0dp"
                 android:text="@string/btn_scan"
                 android:textSize="14sp"
-                app:cornerRadius="@dimen/btn_radius" />
+                app:cornerRadius="@dimen/btn_radius"
+                app:icon="@drawable/ic_nav_scan"
+                app:iconGravity="textStart"
+                app:iconPadding="7dp"
+                app:iconSize="17dp"
+                app:iconTint="@color/app_on_accent" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnHistory"
@@ -188,6 +193,11 @@
                 android:textColor="@color/app_ink"
                 android:textSize="14sp"
                 app:cornerRadius="@dimen/btn_radius"
+                app:icon="@drawable/ic_history"
+                app:iconGravity="textStart"
+                app:iconPadding="7dp"
+                app:iconSize="17dp"
+                app:iconTint="@color/app_ink"
                 app:strokeColor="@color/app_line" />
         </LinearLayout>
     </LinearLayout>

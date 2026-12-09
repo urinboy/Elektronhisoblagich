@@ -213,6 +213,7 @@ public class MetersAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder>
 
         bindAccountRow(vh, item);
 
+        vh.drumView.setUnitText(ctx.getString(type.unitRes));
         vh.drumView.setValue(last != null ? last.value : 0L, true);
 
         if (last != null && last.usage != null) {

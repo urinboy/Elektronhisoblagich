@@ -149,6 +149,11 @@
             android:text="@string/btn_cancel"
             android:textColor="@color/app_ink"
             app:cornerRadius="@dimen/btn_radius"
+            app:icon="@drawable/ic_close"
+            app:iconGravity="textStart"
+            app:iconPadding="8dp"
+            app:iconSize="18dp"
+            app:iconTint="@color/app_ink"
             app:strokeColor="@color/app_line" />
 
         <com.google.android.material.button.MaterialButton
@@ -161,6 +166,11 @@
             android:insetTop="0dp"
             android:insetBottom="0dp"
             android:text="@string/btn_save"
-            app:cornerRadius="@dimen/btn_radius" />
+            app:cornerRadius="@dimen/btn_radius"
+            app:icon="@drawable/ic_check"
+            app:iconGravity="textStart"
+            app:iconPadding="8dp"
+            app:iconSize="18dp"
+            app:iconTint="@color/app_on_accent" />
     </LinearLayout>
 </LinearLayout>

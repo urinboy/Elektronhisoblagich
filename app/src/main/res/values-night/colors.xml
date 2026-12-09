@@ -26,10 +26,20 @@
     <color name="hero_meter_gas">#C09BFF</color>
     <color name="hero_meter_water">#4FD0F5</color>
 
-    <color name="drum_bg">#05070D</color>
-    <color name="drum_cell_edge">#000000</color>
-    <color name="drum_cell_center">#22283A</color>
-    <color name="drum_ink">#F6F7FB</color>
+    <color name="drum_bg">#090D16</color>
+    <color name="drum_border">#283148</color>
+    <color name="drum_cell_edge">#141924</color>
+    <color name="drum_cell_center">#1D2331</color>
+    <color name="drum_flap_stroke">#313B52</color>
+    <color name="drum_flap_seam">#07090E</color>
+    <color name="drum_flap_hinge">#4B5775</color>
+    <color name="drum_ink">#F7F9FF</color>
+    <color name="drum_kasr_bg">#4B1522</color>
+    <color name="drum_kasr_stroke">#B0354D</color>
+    <color name="drum_kasr_seam">#260910</color>
+    <color name="drum_kasr_ink">#FF9EAB</color>
+    <color name="drum_unit_primary">#B8C3EB</color>
+    <color name="drum_unit_secondary">#7B88A8</color>
 
     <color name="meter_el">#FFB547</color>
     <color name="meter_el_bg">#26FFB547</color>

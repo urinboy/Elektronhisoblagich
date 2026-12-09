@@ -131,7 +131,10 @@
                     android:text="@string/btn_experiment_capture"
                     app:cornerRadius="14dp"
                     app:icon="@drawable/ic_nav_scan"
-                    app:iconGravity="textStart" />
+                    app:iconGravity="textStart"
+                    app:iconPadding="8dp"
+                    app:iconSize="18dp"
+                    app:iconTint="@color/app_on_accent" />
 
                 <LinearLayout
                     android:layout_width="match_parent"

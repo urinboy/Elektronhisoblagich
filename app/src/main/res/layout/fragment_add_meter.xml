@@ -337,7 +337,12 @@
                     android:insetTop="0dp"
                     android:insetBottom="0dp"
                     android:text="@string/btn_save"
-                    app:cornerRadius="@dimen/btn_radius" />
+                    app:cornerRadius="@dimen/btn_radius"
+                    app:icon="@drawable/ic_check"
+                    app:iconGravity="textStart"
+                    app:iconPadding="8dp"
+                    app:iconSize="18dp"
+                    app:iconTint="@color/app_on_accent" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
     </FrameLayout>

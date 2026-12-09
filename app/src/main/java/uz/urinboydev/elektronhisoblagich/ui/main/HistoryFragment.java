@@ -191,9 +191,9 @@ public class HistoryFragment extends Fragment {
 
             bindGroupAndAccount(meter);
 
-            drumHistory.setValue(last != null ? last.value : 0L, true);
-
             String unitStr = ctx.getString(type.unitRes);
+            drumHistory.setUnitText(unitStr);
+            drumHistory.setValue(last != null ? last.value : 0L, true);
             tvChartTitle.setText(ctx.getString(R.string.monthly_usage_title, unitStr));
             barChart.setBarColor(tintColor);
 

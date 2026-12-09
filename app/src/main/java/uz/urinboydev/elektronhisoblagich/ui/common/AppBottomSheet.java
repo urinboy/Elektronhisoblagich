@@ -159,6 +159,8 @@ public final class AppBottomSheet {
         ivIcon.setImageTintList(ColorStateList.valueOf(iconTint));
         btnConfirm.setBackgroundTintList(ColorStateList.valueOf(btnBg));
         btnConfirm.setTextColor(btnText);
+        btnConfirm.setIconResource(destructive ? R.drawable.ic_trash : R.drawable.ic_check);
+        btnConfirm.setIconTint(ColorStateList.valueOf(btnText));
 
         btnCancel.setOnClickListener(v -> dialog.dismiss());
         btnConfirm.setOnClickListener(v -> {

@@ -84,6 +84,11 @@
             android:textColor="@color/app_ink"
             android:textSize="14.5sp"
             app:cornerRadius="@dimen/btn_radius"
+            app:icon="@drawable/ic_close"
+            app:iconGravity="textStart"
+            app:iconPadding="8dp"
+            app:iconSize="18dp"
+            app:iconTint="@color/app_ink"
             app:strokeColor="@color/app_line" />
 
         <com.google.android.material.button.MaterialButton
@@ -98,6 +103,11 @@
             android:textSize="14.5sp"
             app:backgroundTint="@color/danger_text"
             app:cornerRadius="@dimen/btn_radius"
+            app:icon="@drawable/ic_trash"
+            app:iconGravity="textStart"
+            app:iconPadding="8dp"
+            app:iconSize="18dp"
+            app:iconTint="@color/white"
             app:rippleColor="#33FFFFFF" />
     </LinearLayout>
 </LinearLayout>

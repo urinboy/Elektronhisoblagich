@@ -318,7 +318,12 @@
                     android:enabled="false"
                     android:fontFamily="@font/onest_semibold"
                     android:text="@string/btn_save"
-                    app:cornerRadius="14dp" />
+                    app:cornerRadius="14dp"
+                    app:icon="@drawable/ic_check"
+                    app:iconGravity="textStart"
+                    app:iconPadding="8dp"
+                    app:iconSize="18dp"
+                    app:iconTint="@color/app_on_accent" />
             </LinearLayout>
         </FrameLayout>
     </ScrollView>

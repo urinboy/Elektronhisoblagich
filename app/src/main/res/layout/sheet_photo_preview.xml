@@ -69,6 +69,11 @@
             android:textSize="14.5sp"
             android:visibility="gone"
             app:cornerRadius="@dimen/btn_radius"
+            app:icon="@drawable/ic_trash"
+            app:iconGravity="textStart"
+            app:iconPadding="8dp"
+            app:iconSize="18dp"
+            app:iconTint="@color/danger_text"
             app:strokeColor="@color/danger_bg" />
 
         <com.google.android.material.button.MaterialButton
@@ -81,6 +86,11 @@
             android:insetBottom="0dp"
             android:text="@string/btn_close"
             android:textSize="14.5sp"
-            app:cornerRadius="@dimen/btn_radius" />
+            app:cornerRadius="@dimen/btn_radius"
+            app:icon="@drawable/ic_close"
+            app:iconGravity="textStart"
+            app:iconPadding="8dp"
+            app:iconSize="18dp"
+            app:iconTint="@color/app_on_accent" />
     </LinearLayout>
 </LinearLayout>

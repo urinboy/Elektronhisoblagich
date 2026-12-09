@@ -87,7 +87,7 @@
                     <uz.urinboydev.elektronhisoblagich.ui.common.DrumCounterView
                         android:id="@+id/drumHistory"
                         android:layout_width="match_parent"
-                        android:layout_height="62dp"
+                        android:layout_height="66dp"
                         android:layout_marginTop="12dp" />
 
                     <com.google.android.material.button.MaterialButton
@@ -97,7 +97,12 @@
                         android:layout_marginTop="12dp"
                         android:fontFamily="@font/onest_semibold"
                         android:text="@string/btn_take_new_reading"
-                        app:cornerRadius="@dimen/btn_radius" />
+                        app:cornerRadius="@dimen/btn_radius"
+                        app:icon="@drawable/ic_nav_scan"
+                        app:iconGravity="textStart"
+                        app:iconPadding="8dp"
+                        app:iconSize="18dp"
+                        app:iconTint="@color/app_on_accent" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
