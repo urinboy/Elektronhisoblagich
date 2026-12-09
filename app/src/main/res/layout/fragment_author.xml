@@ -52,18 +52,24 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:baselineAligned="false"
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
-                        <TextView
-                            android:layout_width="62dp"
-                            android:layout_height="62dp"
+                        <FrameLayout
+                            android:layout_width="68dp"
+                            android:layout_height="68dp"
                             android:background="@drawable/bg_author_avatar"
-                            android:fontFamily="@font/onest_bold"
-                            android:gravity="center"
-                            android:text="@string/author_initials"
-                            android:textColor="@color/white"
-                            android:textSize="22sp" />
+                            android:padding="2.5dp">
+
+                            <ImageView
+                                android:id="@+id/ivAuthorAvatar"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:contentDescription="@string/author_name"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/author_photo" />
+                        </FrameLayout>
 
                         <LinearLayout
                             android:layout_width="0dp"

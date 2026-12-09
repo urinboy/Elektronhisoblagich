@@ -193,7 +193,6 @@
     <string name="btn_confirm_reset">Ha, tiklash</string>
 
     <!-- Author -->
-    <string name="author_initials" translatable="false">UO</string>
     <string name="author_name" translatable="false">Tursunboyev O\'rinboy</string>
     <string name="author_role">Full-stack dasturchi · UrinboyDev</string>
     <string name="author_badge_student">Magistrant</string>
