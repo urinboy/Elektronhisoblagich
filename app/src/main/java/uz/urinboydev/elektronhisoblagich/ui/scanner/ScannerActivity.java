@@ -269,6 +269,7 @@ public class ScannerActivity extends BaseActivity {
         torchOn = !torchOn;
         camera.getCameraControl().enableTorch(torchOn);
         btnTorch.setText(torchOn ? R.string.btn_torch_off : R.string.btn_torch_on);
+        btnTorch.setIconResource(torchOn ? R.drawable.ic_flash_off : R.drawable.ic_flash);
     }
 
     private void captureAndRecognize() {
