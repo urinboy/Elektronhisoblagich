@@ -19,8 +19,6 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
@@ -30,6 +28,7 @@ import uz.urinboydev.elektronhisoblagich.data.MeterRepository;
 import uz.urinboydev.elektronhisoblagich.data.db.MeterEntity;
 import uz.urinboydev.elektronhisoblagich.data.db.ReadingEntity;
 import uz.urinboydev.elektronhisoblagich.model.MeterType;
+import uz.urinboydev.elektronhisoblagich.ui.common.AppBottomSheet;
 import uz.urinboydev.elektronhisoblagich.ui.common.DrumCounterView;
 import uz.urinboydev.elektronhisoblagich.ui.common.LocaleHelper;
 import uz.urinboydev.elektronhisoblagich.ui.common.MonthlyBarChartView;
@@ -59,9 +58,7 @@ public class HistoryFragment extends Fragment {
     private MonthlyBarChartView barChart;
     private TextView tvChartEmpty;
     private TextView tvReadingsEmpty;
-    private View btnAskDelete;
-    private View layoutDeleteConfirm;
-    private TextView tvDeleteWarn;
+    private String currentDisplayName = "";
 
     @Nullable
     private MainNavigator navigator;
@@ -97,9 +94,6 @@ public class HistoryFragment extends Fragment {
         barChart = view.findViewById(R.id.barChart);
         tvChartEmpty = view.findViewById(R.id.tvChartEmpty);
         tvReadingsEmpty = view.findViewById(R.id.tvReadingsEmpty);
-        btnAskDelete = view.findViewById(R.id.btnAskDelete);
-        layoutDeleteConfirm = view.findViewById(R.id.layoutDeleteConfirm);
-        tvDeleteWarn = view.findViewById(R.id.tvDeleteWarn);
 
         RecyclerView rv = view.findViewById(R.id.rvReadings);
         rv.setLayoutManager(new LinearLayoutManager(requireContext()));
@@ -112,25 +106,24 @@ public class HistoryFragment extends Fragment {
             }
         });
 
-        btnAskDelete.setOnClickListener(v -> {
-            btnAskDelete.setVisibility(View.GONE);
-            layoutDeleteConfirm.setVisibility(View.VISIBLE);
-        });
-        view.findViewById(R.id.btnCancelDelete).setOnClickListener(v -> {
-            layoutDeleteConfirm.setVisibility(View.GONE);
-            btnAskDelete.setVisibility(View.VISIBLE);
-        });
-        view.findViewById(R.id.btnConfirmDelete).setOnClickListener(v -> {
-            repository.deleteMeter(meterId, unused -> {
-                if (!isAdded()) {
-                    return;
-                }
-                Toast.makeText(requireContext(), R.string.toast_deleted, Toast.LENGTH_SHORT).show();
-                if (navigator != null) {
-                    navigator.openHome();
-                }
-            });
-        });
+        view.findViewById(R.id.btnAskDelete).setOnClickListener(v ->
+                AppBottomSheet.showConfirm(
+                        requireContext(),
+                        getString(R.string.btn_delete_meter),
+                        getString(R.string.delete_confirm_message, currentDisplayName),
+                        getString(R.string.btn_confirm_delete),
+                        getString(R.string.btn_cancel),
+                        true,
+                        () -> repository.deleteMeter(meterId, unused -> {
+                            if (!isAdded()) {
+                                return;
+                            }
+                            Toast.makeText(requireContext(), R.string.toast_deleted, Toast.LENGTH_SHORT).show();
+                            if (navigator != null) {
+                                navigator.openHome();
+                            }
+                        })
+                ));
     }
 
     @Override
@@ -201,7 +194,7 @@ public class HistoryFragment extends Fragment {
 
             readingsAdapter.submit(data.readingsDesc, type);
             tvReadingsEmpty.setVisibility(data.readingsDesc.isEmpty() ? View.VISIBLE : View.GONE);
-            tvDeleteWarn.setText(ctx.getString(R.string.delete_confirm_message, displayName));
+            currentDisplayName = displayName;
         });
     }
 
@@ -217,15 +210,12 @@ public class HistoryFragment extends Fragment {
         if (bmp == null) {
             return;
         }
-        ImageView imageView = new ImageView(requireContext());
-        imageView.setAdjustViewBounds(true);
-        imageView.setPadding(32, 24, 32, 16);
-        imageView.setImageBitmap(bmp);
-
-        new MaterialAlertDialogBuilder(requireContext())
-                .setTitle(R.string.photo_dialog_title)
-                .setView(imageView)
-                .setPositiveButton(android.R.string.ok, null)
-                .show();
+        AppBottomSheet.showPhotoPreview(
+                requireContext(),
+                getString(R.string.photo_dialog_title),
+                bmp,
+                null,
+                null
+        );
     }
 }

@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/sheetRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_bottom_sheet"
+    android:orientation="vertical"
+    android:paddingHorizontal="20dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="24dp">
+
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/bg_sheet_handle" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="14dp"
+        android:fontFamily="@font/onest_bold"
+        android:text="@string/choose_language_title"
+        android:textColor="@color/app_ink"
+        android:textSize="20sp" />
+
+    <!-- UZ -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/sheetLangUz"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_marginBottom="10dp"
+        android:clickable="true"
+        android:focusable="true"
+        app:cardBackgroundColor="@color/app_soft"
+        app:cardCornerRadius="18dp"
+        app:cardElevation="0dp"
+        app:strokeColor="@color/app_line"
+        app:strokeWidth="1dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp">
+
+            <TextView
+                android:id="@+id/tvCodeUz"
+                android:layout_width="44dp"
+                android:layout_height="28dp"
+                android:background="@drawable/bg_chip"
+                android:fontFamily="@font/martian_mono_bold"
+                android:gravity="center"
+                android:text="UZ"
+                android:textColor="@color/app_muted"
+                android:textSize="11.5sp" />
+
+            <TextView
+                android:id="@+id/tvNameUz"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="12dp"
+                android:layout_weight="1"
+                android:fontFamily="@font/onest_semibold"
+                android:text="O'zbekcha"
+                android:textColor="@color/app_ink"
+                android:textSize="15.5sp" />
+
+            <ImageView
+                android:id="@+id/ivCheckUz"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_check"
+                android:visibility="gone"
+                app:tint="@color/app_accent" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- KAA -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/sheetLangKaa"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_marginBottom="10dp"
+        android:clickable="true"
+        android:focusable="true"
+        app:cardBackgroundColor="@color/app_soft"
+        app:cardCornerRadius="18dp"
+        app:cardElevation="0dp"
+        app:strokeColor="@color/app_line"
+        app:strokeWidth="1dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp">
+
+            <TextView
+                android:id="@+id/tvCodeKaa"
+                android:layout_width="44dp"
+                android:layout_height="28dp"
+                android:background="@drawable/bg_chip"
+                android:fontFamily="@font/martian_mono_bold"
+                android:gravity="center"
+                android:text="KAA"
+                android:textColor="@color/app_muted"
+                android:textSize="11.5sp" />
+
+            <TextView
+                android:id="@+id/tvNameKaa"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="12dp"
+                android:layout_weight="1"
+                android:fontFamily="@font/onest_semibold"
+                android:text="Qaraqalpaqsha"
+                android:textColor="@color/app_ink"
+                android:textSize="15.5sp" />
+
+            <ImageView
+                android:id="@+id/ivCheckKaa"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_check"
+                android:visibility="gone"
+                app:tint="@color/app_accent" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- RU -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/sheetLangRu"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:clickable="true"
+        android:focusable="true"
+        app:cardBackgroundColor="@color/app_soft"
+        app:cardCornerRadius="18dp"
+        app:cardElevation="0dp"
+        app:strokeColor="@color/app_line"
+        app:strokeWidth="1dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp">
+
+            <TextView
+                android:id="@+id/tvCodeRu"
+                android:layout_width="44dp"
+                android:layout_height="28dp"
+                android:background="@drawable/bg_chip"
+                android:fontFamily="@font/martian_mono_bold"
+                android:gravity="center"
+                android:text="RU"
+                android:textColor="@color/app_muted"
+                android:textSize="11.5sp" />
+
+            <TextView
+                android:id="@+id/tvNameRu"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="12dp"
+                android:layout_weight="1"
+                android:fontFamily="@font/onest_semibold"
+                android:text="Русский"
+                android:textColor="@color/app_ink"
+                android:textSize="15.5sp" />
+
+            <ImageView
+                android:id="@+id/ivCheckRu"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_check"
+                android:visibility="gone"
+                app:tint="@color/app_accent" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</LinearLayout>

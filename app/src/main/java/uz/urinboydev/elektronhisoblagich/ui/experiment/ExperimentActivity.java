@@ -7,7 +7,6 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -19,8 +18,6 @@ import androidx.core.content.FileProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
@@ -29,6 +26,7 @@ import uz.urinboydev.elektronhisoblagich.R;
 import uz.urinboydev.elektronhisoblagich.data.MeterRepository;
 import uz.urinboydev.elektronhisoblagich.data.db.ExperimentRecordEntity;
 import uz.urinboydev.elektronhisoblagich.ocr.ExperimentCsvHelper;
+import uz.urinboydev.elektronhisoblagich.ui.common.AppBottomSheet;
 import uz.urinboydev.elektronhisoblagich.ui.common.BaseActivity;
 import uz.urinboydev.elektronhisoblagich.ui.scanner.ScannerActivity;
 
@@ -161,20 +159,20 @@ public class ExperimentActivity extends BaseActivity {
     }
 
     private void showShareDialog() {
-        String[] options = {
-                getString(R.string.share_csv_only),
-                getString(R.string.share_zip_all)
-        };
-        new MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.share_choose_format)
-                .setItems(options, (dialog, which) -> {
-                    if (which == 0) {
-                        repository.prepareShareCsvFile(file -> shareFile(file, "text/csv"));
-                    } else {
-                        repository.prepareShareZipFile(file -> shareFile(file, "application/zip"));
-                    }
-                })
-                .show();
+        AppBottomSheet.showOptions(
+                this,
+                getString(R.string.share_choose_format),
+                new AppBottomSheet.OptionItem(
+                        R.drawable.ic_share,
+                        getString(R.string.share_csv_only),
+                        () -> repository.prepareShareCsvFile(file -> shareFile(file, "text/csv"))
+                ),
+                new AppBottomSheet.OptionItem(
+                        R.drawable.ic_share,
+                        getString(R.string.share_zip_all),
+                        () -> repository.prepareShareZipFile(file -> shareFile(file, "application/zip"))
+                )
+        );
     }
 
     private void shareFile(@Nullable File file, @NonNull String mimeType) {
@@ -195,35 +193,33 @@ public class ExperimentActivity extends BaseActivity {
     }
 
     private void showRecordDialog(@NonNull ExperimentRecordEntity record) {
-        ImageView imageView = new ImageView(this);
-        imageView.setAdjustViewBounds(true);
-        imageView.setPadding(32, 24, 32, 16);
         File file = new File(record.photoPath);
-        if (file.exists()) {
-            Bitmap bmp = BitmapFactory.decodeFile(file.getAbsolutePath());
-            if (bmp != null) {
-                imageView.setImageBitmap(bmp);
-            }
+        Bitmap bmp = file.exists() ? BitmapFactory.decodeFile(file.getAbsolutePath()) : null;
+        if (bmp != null) {
+            AppBottomSheet.showPhotoPreview(
+                    this,
+                    record.photoName,
+                    bmp,
+                    getString(R.string.btn_confirm_delete),
+                    () -> confirmDeleteRecord(record)
+            );
+        } else {
+            confirmDeleteRecord(record);
         }
-
-        new MaterialAlertDialogBuilder(this)
-                .setTitle(record.photoName)
-                .setView(imageView)
-                .setPositiveButton(android.R.string.ok, null)
-                .setNegativeButton(R.string.btn_confirm_delete, (d, w) -> confirmDeleteRecord(record))
-                .show();
     }
 
     private void confirmDeleteRecord(@NonNull ExperimentRecordEntity record) {
-        new MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.experiment_delete_title)
-                .setMessage(getString(R.string.experiment_delete_message, record.photoName))
-                .setPositiveButton(R.string.btn_confirm_delete, (d, w) ->
-                        repository.deleteExperimentRecord(record.id, unused -> {
-                            Toast.makeText(this, R.string.toast_deleted, Toast.LENGTH_SHORT).show();
-                            loadRecords();
-                        }))
-                .setNegativeButton(R.string.btn_cancel, null)
-                .show();
+        AppBottomSheet.showConfirm(
+                this,
+                getString(R.string.experiment_delete_title),
+                getString(R.string.experiment_delete_message, record.photoName),
+                getString(R.string.btn_confirm_delete),
+                getString(R.string.btn_cancel),
+                true,
+                () -> repository.deleteExperimentRecord(record.id, unused -> {
+                    Toast.makeText(this, R.string.toast_deleted, Toast.LENGTH_SHORT).show();
+                    loadRecords();
+                })
+        );
     }
 }

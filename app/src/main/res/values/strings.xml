@@ -110,6 +110,7 @@
     <string name="btn_delete_meter">Hisoblagichni o\'chirish</string>
     <string name="toast_deleted">O\'chirildi</string>
     <string name="photo_dialog_title">Olingan surat</string>
+    <string name="btn_close">Yopish</string>
 
     <!-- Tariff -->
     <string name="tariff_tier1_price">1-bosqich narxi, %1$s / %2$s</string>

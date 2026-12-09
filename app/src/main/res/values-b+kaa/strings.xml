@@ -110,6 +110,7 @@
     <string name="btn_delete_meter">Esaplaǵıshtı óshiriw</string>
     <string name="toast_deleted">Óshirildi</string>
     <string name="photo_dialog_title">Alınǵan súwret</string>
+    <string name="btn_close">Jabıw</string>
 
     <!-- Tariff -->
     <string name="tariff_tier1_price">1-basqısh bahası, %1$s / %2$s</string>

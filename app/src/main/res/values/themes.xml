@@ -23,4 +23,13 @@
         <item name="android:windowBackground">@color/app_hero</item>
         <item name="android:windowLightStatusBar">false</item>
     </style>
+
+    <style name="ThemeOverlay.ElektronHisoblagich.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.ElektronHisoblagich.BottomSheet</item>
+    </style>
+
+    <style name="Widget.ElektronHisoblagich.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="android:background">@android:color/transparent</item>
+        <item name="backgroundTint">@android:color/transparent</item>
+    </style>
 </resources>

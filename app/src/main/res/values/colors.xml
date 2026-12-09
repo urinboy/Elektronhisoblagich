@@ -30,6 +30,8 @@
 
     <color name="warn_text">#8F4B00</color>
     <color name="warn_bg">#FFF0D6</color>
+    <color name="danger_text">#C92A2A</color>
+    <color name="danger_bg">#FFEBEB</color>
     <color name="scanner_cyan">#6EE7FF</color>
 
     <color name="nav_pill_active">#143B48E0</color>

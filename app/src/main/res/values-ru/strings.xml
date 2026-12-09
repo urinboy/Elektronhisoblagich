@@ -110,6 +110,7 @@
     <string name="btn_delete_meter">Удалить счётчик</string>
     <string name="toast_deleted">Удалено</string>
     <string name="photo_dialog_title">Снятое фото</string>
+    <string name="btn_close">Закрыть</string>
 
     <!-- Tariff -->
     <string name="tariff_tier1_price">Цена 1-й ступени, %1$s / %2$s</string>

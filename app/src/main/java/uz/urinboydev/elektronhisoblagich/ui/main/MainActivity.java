@@ -9,7 +9,6 @@ import android.view.ViewGroup;
 import android.view.animation.OvershootInterpolator;
 import android.widget.ImageButton;
 import android.widget.ImageView;
-import android.widget.PopupMenu;
 import android.widget.TextView;
 
 import androidx.activity.OnBackPressedCallback;
@@ -27,6 +26,7 @@ import androidx.fragment.app.FragmentTransaction;
 
 import uz.urinboydev.elektronhisoblagich.R;
 import uz.urinboydev.elektronhisoblagich.data.AppPreferences;
+import uz.urinboydev.elektronhisoblagich.ui.common.AppBottomSheet;
 import uz.urinboydev.elektronhisoblagich.ui.common.BaseActivity;
 import uz.urinboydev.elektronhisoblagich.ui.scanner.ScannerActivity;
 
@@ -127,26 +127,13 @@ public class MainActivity extends BaseActivity implements MainNavigator {
 
     private void setupLanguageButton() {
         updateLanguageLabel();
-        btnLanguage.setOnClickListener(v -> {
-            PopupMenu popup = new PopupMenu(this, btnLanguage);
-            popup.getMenu().add(0, 1, 0, "UZ · O'zbekcha");
-            popup.getMenu().add(0, 2, 1, "KAA · Qaraqalpaqsha");
-            popup.getMenu().add(0, 3, 2, "RU · Русский");
-            popup.setOnMenuItemClickListener(item -> {
-                String newLang = AppPreferences.LANG_UZ;
-                if (item.getItemId() == 2) {
-                    newLang = AppPreferences.LANG_KAA;
-                } else if (item.getItemId() == 3) {
-                    newLang = AppPreferences.LANG_RU;
-                }
-                if (!newLang.equals(appPreferences.getLanguage())) {
-                    appPreferences.setLanguage(newLang);
-                    recreate();
-                }
-                return true;
-            });
-            popup.show();
-        });
+        btnLanguage.setOnClickListener(v ->
+                AppBottomSheet.showLanguagePicker(this, appPreferences.getLanguage(), newLang -> {
+                    if (!newLang.equals(appPreferences.getLanguage())) {
+                        appPreferences.setLanguage(newLang);
+                        recreate();
+                    }
+                }));
     }
 
     private void updateLanguageLabel() {
