@@ -53,7 +53,7 @@
             android:layout_weight="1" />
     </LinearLayout>
 
-    <!-- Floating Pill Tab Bar (5 equal slots; 54dp circular active indicator concentric with 32dp ends) -->
+    <!-- Floating Pill Tab Bar (5 equal 62dp slots; 54dp circular active indicator concentric with 32dp ends) -->
     <LinearLayout
         android:id="@+id/bottomNavBar"
         android:layout_width="wrap_content"
@@ -66,20 +66,19 @@
         android:elevation="12dp"
         android:orientation="horizontal"
         android:outlineProvider="background"
-        android:paddingHorizontal="2dp"
+        android:paddingHorizontal="1dp"
         android:paddingVertical="5dp">
 
         <LinearLayout
             android:id="@+id/navItemHome"
-            android:layout_width="60dp"
+            android:layout_width="62dp"
             android:layout_height="54dp"
             android:layout_marginEnd="2dp"
             android:clickable="true"
             android:contentDescription="@string/nav_home"
             android:focusable="true"
             android:gravity="center"
-            android:orientation="vertical"
-            android:paddingHorizontal="2dp">
+            android:orientation="vertical">
 
             <ImageView
                 android:id="@+id/ivNavHome"
@@ -95,16 +94,17 @@
                 android:id="@+id/tvNavHome"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
+                android:layout_marginTop="1dp"
                 android:fontFamily="@font/onest_medium"
                 android:gravity="center"
                 android:maxLines="1"
-                android:paddingHorizontal="4dp"
+                android:paddingHorizontal="7dp"
+                android:paddingBottom="2dp"
                 android:text="@string/nav_home"
                 android:textColor="@color/app_muted"
                 android:textSize="11sp"
                 android:visibility="gone"
-                app:autoSizeMaxTextSize="11sp"
+                app:autoSizeMaxTextSize="10sp"
                 app:autoSizeMinTextSize="8.5sp"
                 app:autoSizeStepGranularity="0.5sp"
                 app:autoSizeTextType="uniform" />
@@ -112,15 +112,14 @@
 
         <LinearLayout
             android:id="@+id/navItemTariff"
-            android:layout_width="60dp"
+            android:layout_width="62dp"
             android:layout_height="54dp"
             android:layout_marginHorizontal="2dp"
             android:clickable="true"
             android:contentDescription="@string/nav_tariff"
             android:focusable="true"
             android:gravity="center"
-            android:orientation="vertical"
-            android:paddingHorizontal="2dp">
+            android:orientation="vertical">
 
             <ImageView
                 android:id="@+id/ivNavTariff"
@@ -134,30 +133,31 @@
                 android:id="@+id/tvNavTariff"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
+                android:layout_marginTop="1dp"
                 android:fontFamily="@font/onest_medium"
                 android:gravity="center"
                 android:maxLines="1"
+                android:paddingHorizontal="2dp"
+                android:paddingBottom="2dp"
                 android:text="@string/nav_tariff"
                 android:textColor="@color/app_muted"
                 android:textSize="11sp"
-                app:autoSizeMaxTextSize="11sp"
-                app:autoSizeMinTextSize="9sp"
+                app:autoSizeMaxTextSize="10sp"
+                app:autoSizeMinTextSize="8.5sp"
                 app:autoSizeStepGranularity="0.5sp"
                 app:autoSizeTextType="uniform" />
         </LinearLayout>
 
         <LinearLayout
             android:id="@+id/navItemScan"
-            android:layout_width="60dp"
+            android:layout_width="62dp"
             android:layout_height="54dp"
             android:layout_marginHorizontal="2dp"
             android:clickable="true"
             android:contentDescription="@string/nav_scan"
             android:focusable="true"
             android:gravity="center"
-            android:orientation="vertical"
-            android:paddingHorizontal="2dp">
+            android:orientation="vertical">
 
             <ImageView
                 android:id="@+id/ivNavScan"
@@ -171,30 +171,31 @@
                 android:id="@+id/tvNavScan"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
+                android:layout_marginTop="1dp"
                 android:fontFamily="@font/onest_medium"
                 android:gravity="center"
                 android:maxLines="1"
+                android:paddingHorizontal="2dp"
+                android:paddingBottom="2dp"
                 android:text="@string/nav_scan"
                 android:textColor="@color/app_muted"
                 android:textSize="11sp"
-                app:autoSizeMaxTextSize="11sp"
-                app:autoSizeMinTextSize="9sp"
+                app:autoSizeMaxTextSize="10sp"
+                app:autoSizeMinTextSize="8.5sp"
                 app:autoSizeStepGranularity="0.5sp"
                 app:autoSizeTextType="uniform" />
         </LinearLayout>
 
         <LinearLayout
             android:id="@+id/navItemAuthor"
-            android:layout_width="60dp"
+            android:layout_width="62dp"
             android:layout_height="54dp"
             android:layout_marginHorizontal="2dp"
             android:clickable="true"
             android:contentDescription="@string/nav_author"
             android:focusable="true"
             android:gravity="center"
-            android:orientation="vertical"
-            android:paddingHorizontal="2dp">
+            android:orientation="vertical">
 
             <ImageView
                 android:id="@+id/ivNavAuthor"
@@ -208,30 +209,31 @@
                 android:id="@+id/tvNavAuthor"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
+                android:layout_marginTop="1dp"
                 android:fontFamily="@font/onest_medium"
                 android:gravity="center"
                 android:maxLines="1"
+                android:paddingHorizontal="2dp"
+                android:paddingBottom="2dp"
                 android:text="@string/nav_author"
                 android:textColor="@color/app_muted"
                 android:textSize="11sp"
-                app:autoSizeMaxTextSize="11sp"
-                app:autoSizeMinTextSize="9sp"
+                app:autoSizeMaxTextSize="10sp"
+                app:autoSizeMinTextSize="8.5sp"
                 app:autoSizeStepGranularity="0.5sp"
                 app:autoSizeTextType="uniform" />
         </LinearLayout>
 
         <LinearLayout
             android:id="@+id/navItemSettings"
-            android:layout_width="60dp"
+            android:layout_width="62dp"
             android:layout_height="54dp"
             android:layout_marginStart="2dp"
             android:clickable="true"
             android:contentDescription="@string/nav_settings"
             android:focusable="true"
             android:gravity="center"
-            android:orientation="vertical"
-            android:paddingHorizontal="2dp">
+            android:orientation="vertical">
 
             <ImageView
                 android:id="@+id/ivNavSettings"
@@ -245,15 +247,16 @@
                 android:id="@+id/tvNavSettings"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
+                android:layout_marginTop="1dp"
                 android:fontFamily="@font/onest_medium"
                 android:gravity="center"
                 android:maxLines="1"
-                android:paddingHorizontal="4dp"
+                android:paddingHorizontal="7dp"
+                android:paddingBottom="2dp"
                 android:text="@string/nav_settings"
                 android:textColor="@color/app_muted"
                 android:textSize="11sp"
-                app:autoSizeMaxTextSize="11sp"
+                app:autoSizeMaxTextSize="10sp"
                 app:autoSizeMinTextSize="8.5sp"
                 app:autoSizeStepGranularity="0.5sp"
                 app:autoSizeTextType="uniform" />
