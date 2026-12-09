@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elektron hisoblagich — Android ilova (v1.4.0)</title>
+  <meta name="description" content="Elektron hisoblagich v1.4.0 Android ilovasini yuklab oling (APK). Elektr, gaz va suv hisoblagichlarini CameraX + ML Kit OCR orqali o‘qish, 2 bosqichli tarif, grafikli tarix va oflayn JSON zaxira.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8f9fa;
+      --card: #ffffff;
+      --ink: #202124;
+      --muted: #5f6368;
+      --line: #dadce0;
+      --play: #01875f;
+      --play-hover: #01704f;
+      --shadow: 0 1px 3px rgba(0, 0, 0, .08), 0 8px 24px -12px rgba(0, 0, 0, .15);
+      --body: "Onest", system-ui, -apple-system, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #121316;
+        --surface: #1b1d22;
+        --card: #1f2127;
+        --ink: #e8eaed;
+        --muted: #9aa0a6;
+        --line: #33363d;
+        --play: #00a173;
+        --play-hover: #00b884;
+        --shadow: 0 2px 10px rgba(0, 0, 0, .35);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #121316;
+      --surface: #1b1d22;
+      --card: #1f2127;
+      --ink: #e8eaed;
+      --muted: #9aa0a6;
+      --line: #33363d;
+      --play: #00a173;
+      --play-hover: #00b884;
+      --shadow: 0 2px 10px rgba(0, 0, 0, .35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.55 var(--body);
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--play);
+      outline-offset: 2px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Play Store Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 60px;
+    }
+    .store-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 16px;
+      color: var(--muted);
+    }
+    .store-brand svg { width: 24px; height: 24px; color: var(--play); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--card);
+      display: grid;
+      place-items: center;
+    }
+    .icon-btn svg { width: 18px; height: 18px; }
+    .gh-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 99px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .gh-pill:hover { background: var(--surface); }
+    .gh-pill svg { width: 17px; height: 17px; }
+
+    /* App Header (Play Market Hero) */
+    .app-header {
+      padding: 28px 0 22px;
+      display: grid;
+      gap: 24px;
+    }
+    .app-identity {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .app-icon {
+      width: 84px;
+      height: 84px;
+      flex: none;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(110, 231, 255, .24);
+      background: #141a38;
+    }
+    .app-icon svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    @media (min-width: 640px) {
+      .app-icon { width: 96px; height: 96px; border-radius: 24px; }
+    }
+    .app-title-box h1 {
+      font-size: clamp(24px, 4vw, 34px);
+      line-height: 1.15;
+      letter-spacing: -.02em;
+      margin-bottom: 6px;
+    }
+    .dev-name {
+      color: var(--play);
+      font-weight: 600;
+      font-size: 14.5px;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+    .dev-sub {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Play Store Metrics Strip */
+    .metrics {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0;
+      padding: 6px 0;
+    }
+    .metric {
+      padding: 6px 20px 6px 0;
+      margin-right: 20px;
+      border-right: 1px solid var(--line);
+    }
+    .metric:last-child { border-right: 0; margin-right: 0; }
+    .metric strong {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .metric span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Install & GitHub CTA Row */
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn-install {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 46px;
+      min-width: 210px;
+      padding: 0 26px;
+      border-radius: 10px;
+      background: var(--play);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 15px;
+      transition: background-color .15s, transform .1s;
+    }
+    .btn-install:hover { background: var(--play-hover); }
+    .btn-install:active { transform: scale(.98); }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 20px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--play);
+      font-weight: 600;
+      font-size: 14.5px;
+    }
+    .btn-outline:hover { background: var(--surface); }
+    .compat-note {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Section Headings */
+    .sec {
+      padding: 24px 0;
+      border-top: 1px solid var(--line);
+    }
+    .sec-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .sec-title h2 {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -.01em;
+    }
+    .sec-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Real App Screenshots Rail */
+    .screens-rail {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      padding: 6px 2px 16px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
+    }
+    .phone-frame {
+      flex: 0 0 226px;
+      scroll-snap-align: start;
+      background: #14161c;
+      border-radius: 26px;
+      padding: 8px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+      transition: transform .18s ease, border-color .18s ease;
+    }
+    .phone-frame:hover {
+      transform: translateY(-3px);
+      border-color: var(--play);
+    }
+    .phone-screen {
+      background: #0d1220;
+      border-radius: 19px;
+      aspect-ratio: 9 / 20;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+    .phone-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .phone-caption {
+      color: #d1d5db;
+      font-size: 12px;
+      text-align: center;
+      padding: 2px 6px 4px;
+      font-weight: 500;
+    }
+
+    /* Lightbox Modal */
+    dialog.lightbox {
+      border: 0;
+      padding: 0;
+      margin: auto;
+      background: transparent;
+      max-width: min(94vw, 440px);
+      max-height: 94vh;
+      overflow: visible;
+    }
+    dialog.lightbox::backdrop {
+      background: rgba(8, 10, 16, .82);
+      backdrop-filter: blur(6px);
+    }
+    .lb-box {
+      background: #14161c;
+      color: #f3f4f6;
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 24px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .55);
+    }
+    .lb-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 0 4px;
+    }
+    .lb-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .18);
+      background: rgba(255, 255, 255, .08);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+    .lb-close:hover { background: rgba(255, 255, 255, .16); }
+    .lb-img-wrap {
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0b0e17;
+      display: flex;
+      justify-content: center;
+    }
+    .lb-img-wrap img {
+      max-height: 72vh;
+      width: auto;
+      max-width: 100%;
+      display: block;
+    }
+    .lb-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .lb-nav button {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, .18);
+      background: rgba(255, 255, 255, .08);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .lb-nav button:hover { background: rgba(255, 255, 255, .16); }
+    .lb-counter {
+      font-size: 12.5px;
+      color: #9ca3af;
+    }
+
+    /* About & Tags */
+    .about-text {
+      color: var(--muted);
+      max-width: 74ch;
+      margin-bottom: 16px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      padding: 6px 13px;
+      border-radius: 99px;
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    /* Data Safety Box */
+    .safety-box {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      background: var(--card);
+      display: grid;
+      gap: 14px;
+    }
+    .safety-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .safety-item svg {
+      width: 20px;
+      height: 20px;
+      flex: none;
+      color: var(--play);
+      margin-top: 2px;
+    }
+    .safety-item b { display: block; font-size: 14px; }
+    .safety-item span { font-size: 13px; color: var(--muted); }
+
+    /* Info Grid */
+    .info-grid {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @media (min-width: 640px) {
+      .info-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .info-cell {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .info-cell small { display: block; font-size: 12px; color: var(--muted); }
+    .info-cell b { font-size: 14px; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 0 36px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .foot-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .foot-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .foot-links a:hover { color: var(--ink); text-decoration: underline; }
+
+    /* TZ Modal Viewer */
+    .tz-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(10, 13, 22, .62);
+      backdrop-filter: blur(4px);
+    }
+    .tz-modal[data-open="true"] { display: flex; }
+    .tz-dialog {
+      width: 100%;
+      max-width: 860px;
+      max-height: 88vh;
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .32);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .tz-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .tz-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tz-raw-link {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--play);
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--card);
+    }
+    .tz-body {
+      padding: 22px 24px 28px;
+      overflow-y: auto;
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+    .tz-body h1 { font-size: 22px; margin: 0 0 8px; }
+    .tz-body h2 {
+      font-size: 17.5px;
+      margin: 22px 0 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .tz-body h3 { font-size: 15px; margin: 16px 0 8px; }
+    .tz-body p { margin: 0 0 10px; color: var(--ink); }
+    .tz-body ul, .tz-body ol { margin: 0 0 12px; padding-left: 22px; }
+    .tz-body li { margin-bottom: 4px; }
+    .tz-body a { color: var(--play); text-decoration: underline; }
+    .tz-body code {
+      font-family: var(--digit);
+      font-size: 12.5px;
+      background: var(--surface);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .tz-table-wrap { overflow-x: auto; margin: 10px 0 14px; }
+    .tz-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .tz-body th, .tz-body td {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .tz-body th {
+      background: var(--surface);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="wrap navbar-inner">
+      <div class="store-brand">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M3.6 2.3a1.5 1.5 0 0 0-.6 1.2v17a1.5 1.5 0 0 0 .6 1.2l.1.1 9.5-9.5v-.2L3.7 2.2l-.1.1zm12.8 12.9-3.2-3.2v-.2l3.2-3.2.1.1 3.8 2.1c1.1.6 1.1 1.6 0 2.2l-3.8 2.1-.1.1z"/>
+        </svg>
+        <span>Ilovalar · Elektron hisoblagich</span>
+      </div>
+      <div class="nav-actions">
+        <a class="gh-pill" href="https://github.com/urinboy/Elektronhisoblagich" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2A10 10 0 0 0 8.8 21.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.2-.4-1.3.1-2.6 0 0 .9-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.3.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Yorug' va qorong'i rejimni almashtirish" title="Mavzuni almashtirish">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <section class="app-header">
+      <div class="app-identity">
+        <div class="app-icon" aria-hidden="true">
+          <svg viewBox="20 20 68 68" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="iconBg" cx="50%" cy="45%" r="65%">
+                <stop offset="0%" stop-color="#1D2658"/>
+                <stop offset="100%" stop-color="#0E132B"/>
+              </radialGradient>
+            </defs>
+            <rect x="20" y="20" width="68" height="68" fill="url(#iconBg)"/>
+            <path d="M29,41 A12,12 0 0,1 41,29" fill="none" stroke="#6EE7FF" stroke-opacity=".84" stroke-width="2" stroke-linecap="round"/>
+            <path d="M67,29 A12,12 0 0,1 79,41" fill="none" stroke="#6EE7FF" stroke-opacity=".84" stroke-width="2" stroke-linecap="round"/>
+            <path d="M79,67 A12,12 0 0,1 67,79" fill="none" stroke="#6EE7FF" stroke-opacity=".84" stroke-width="2" stroke-linecap="round"/>
+            <path d="M41,79 A12,12 0 0,1 29,67" fill="none" stroke="#6EE7FF" stroke-opacity=".84" stroke-width="2" stroke-linecap="round"/>
+            <rect x="30.2" y="30.2" width="47.6" height="47.6" rx="12.3" fill="#3B48E0" fill-opacity=".25"/>
+            <rect x="32" y="32" width="44" height="44" rx="10.5" fill="#1E2859" stroke="#5A6BFF" stroke-width="1.4"/>
+            <rect x="36.5" y="38" width="35" height="15.5" rx="3.8" fill="#0D1220" stroke="#6EE7FF" stroke-width="1.3"/>
+            <path d="M41.3,43.0 C41.3,41.9 42.2,41.45 43.3,41.45 C44.5,41.45 45.3,42.15 45.3,43.2 C45.3,44.4 44.2,45.4 42.6,47.0 L41.2,49.95 L45.5,49.95" fill="none" stroke="#FFFFFF" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M48.2,43.65 A2.15,2.2 0 0,1 52.5,43.65 L52.5,47.75 A2.15,2.2 0 0,1 48.2,47.75 Z" fill="none" stroke="#FFFFFF" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M55.6,43.0 C55.6,41.9 56.5,41.45 57.6,41.45 C58.8,41.45 59.6,42.15 59.6,43.2 C59.6,44.4 58.5,45.4 56.9,47.0 L55.5,49.95 L59.8,49.95" fill="none" stroke="#FFFFFF" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M62.5,41.45 L67.0,41.45 L63.7,49.95" fill="none" stroke="#FFFFFF" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="42.5" cy="64" r="4" fill="#F59E0B"/>
+            <path d="M43.2,61.8 L41.1,64.2 L42.6,64.2 L41.8,66.2 L43.9,63.8 L42.4,63.8 Z" fill="#FFFFFF"/>
+            <circle cx="54" cy="64" r="4" fill="#A855F7"/>
+            <path d="M54.0,61.6 C54.5,62.9 55.8,63.5 55.8,64.8 A1.8,1.7 0 0,1 52.2,64.8 C52.2,63.9 52.8,63.5 53.1,62.9 C53.4,63.5 53.7,63.5 54.0,63.5 C54.0,62.9 53.7,62.3 54.0,61.6 Z" fill="#FFFFFF"/>
+            <circle cx="65.5" cy="64" r="4" fill="#22D3EE"/>
+            <path d="M65.5,61.7 C65.5,61.7 67.3,63.9 67.3,65.0 A1.8,1.7 0 0,1 63.7,65.0 C63.7,63.9 65.5,61.7 65.5,61.7 Z" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <div class="app-title-box">
+          <h1>Elektron hisoblagich</h1>
+          <a class="dev-name" href="https://github.com/urinboy/Elektronhisoblagich" target="_blank" rel="noopener noreferrer">Tursunboyev O‘rinboy · MM103-TAT-26</a>
+          <div class="dev-sub">v1.4.0 · Reklamasiz · 100% Oflayn · O‘zbek / Qaraqalpaq / Русский</div>
+        </div>
+      </div>
+
+      <div class="metrics">
+        <div class="metric">
+          <strong>v1.4.0</strong>
+          <span>So‘nggi versiya</span>
+        </div>
+        <div class="metric">
+          <strong>52.2 MB</strong>
+          <span>APK fayl hajmi</span>
+        </div>
+        <div class="metric">
+          <strong>API 24+</strong>
+          <span>Android 7.0 va yuqori</span>
+        </div>
+        <div class="metric">
+          <strong>100%</strong>
+          <span>Internetsiz ishlaydi</span>
+        </div>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn-install" href="elektron-hisoblagich.apk" download="elektron-hisoblagich.apk">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+          </svg>
+          <span>O‘rnatish (APK v1.4.0)</span>
+        </a>
+        <a class="btn-outline" href="https://github.com/urinboy/Elektronhisoblagich" target="_blank" rel="noopener noreferrer">
+          <span>GitHub manba kodi</span>
+        </a>
+        <a class="btn-outline" href="TZ%20Elektron%20hisoblagich%20mobil%20ilovasi.md" data-open-tz="true">
+          <span>Texnik topshiriq (TZ)</span>
+        </a>
+      </div>
+
+      <div class="compat-note">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>
+        </svg>
+        <span>APK Android 7.0+ qurilmalarga bevosita o‘rnatiladi. Skrinshotlarni surib ko‘ring yoki kattalashtirish uchun bosing.</span>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-title">
+        <h2>Ilovadan haqiqiy ekranlar</h2>
+        <span class="sec-sub">7 ta ekran · Kattalashtirish uchun bosing →</span>
+      </div>
+
+      <div class="screens-rail" id="screensRail">
+        <button class="phone-frame" type="button" data-src="images/01-home.png" data-caption="1. Asosiy ekran — Split-Flap barabanli hisoblagichlar">
+          <span class="phone-screen">
+            <img src="images/01-home.png" alt="Elektron hisoblagich asosiy ekrani — jami summa, guruh filtrlari va Split-Flap barabanli kartalar" loading="lazy">
+          </span>
+          <span class="phone-caption">1. Asosiy ekran</span>
+        </button>
+
+        <button class="phone-frame" type="button" data-src="images/02-history.png" data-caption="2. Tarix — oylik sarf grafigi va suratli yozuvlar">
+          <span class="phone-screen">
+            <img src="images/02-history.png" alt="Hisoblagich ko‘rsatkichlari tarixi — oylik sarf ustunli grafigi va saqlangan suratlar" loading="lazy">
+          </span>
+          <span class="phone-caption">2. Grafikli tarix</span>
+        </button>
+
+        <button class="phone-frame" type="button" data-src="images/03-scanner.png" data-caption="3. Skaner — CameraX va ML Kit OCR (Usul A / Usul B)">
+          <span class="phone-screen">
+            <img src="images/03-scanner.png" alt="CameraX va ML Kit OCR skaner ekrani — avtomatik raqam tanish ramkasi" loading="lazy">
+          </span>
+          <span class="phone-caption">3. Kamera va OCR skaner</span>
+        </button>
+
+        <button class="phone-frame" type="button" data-src="images/04-tariff.png" data-caption="4. Tariflar — elektr, gaz va suv uchun 1 va 2 bosqichli tariflar">
+          <span class="phone-screen">
+            <img src="images/04-tariff.png" alt="Tariflar ekrani — elektr, tabiiy gaz va suv uchun 1 va 2 bosqichli limitlar" loading="lazy">
+          </span>
+          <span class="phone-caption">4. Tarif sozlamalari</span>
+        </button>
+
+        <button class="phone-frame" type="button" data-src="images/05-settings.png" data-caption="5. Sozlamalar — til, 3 xil mavzu, OCR usuli va oflayn JSON zaxira">
+          <span class="phone-screen">
+            <img src="images/05-settings.png" alt="Sozlamalar ekrani — til tanlash, mavzu, OCR usuli, tajriba rejimi va JSON zaxira" loading="lazy">
+          </span>
+          <span class="phone-caption">5. Sozlamalar va zaxira</span>
+        </button>
+
+        <button class="phone-frame" type="button" data-src="images/06-author.png" data-caption="6. Muallif — magistrlik ilmiy ishi va texnologiyalar haqida">
+          <span class="phone-screen">
+            <img src="images/06-author.png" alt="Muallif haqida ekrani — Versiya 1.4.0 va loyiha texnologiyalari" loading="lazy">
+          </span>
+          <span class="phone-caption">6. Muallif haqida</span>
+        </button>
+
+        <button class="phone-frame" type="button" data-src="images/07-onboarding.png" data-caption="7. Kirish qo‘llanmasi — ilova imkoniyatlari bilan tanishtiruv">
+          <span class="phone-screen">
+            <img src="images/07-onboarding.png" alt="Onboarding kirish qo‘llanmasi ekrani" loading="lazy">
+          </span>
+          <span class="phone-caption">7. Kirish qo‘llanmasi</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-title">
+        <h2>Ushbu ilova haqida</h2>
+        <span class="sec-sub">v1.4.0 · Barqaror reliz</span>
+      </div>
+      <p class="about-text">
+        <strong>Elektron hisoblagich</strong> — elektr, tabiiy gaz va ichimlik suvi hisoblagichlari ko‘rsatkichlarini kamera orqali skanerlash, 1 va 2 bosqichli tariflar bo‘yicha to‘lovni aniq hisoblash hamda oylik sarf tarixini yuritish uchun yaratilgan internetsiz Android ilovasi. Yangilangan v1.4.0 talqinida Split-Flap barabanli hisoblagich kartalari, guruhlar bo‘yicha filtrlash, hisob raqamini yashirish, CameraX + ML Kit OCR (Usul A va Usul B) hamda Tajriba rejimi, oylik sarf grafiklari, oflayn JSON zaxira nusxa olish/tiklash, 5 bo‘limli suzuvchi pastki navigatsiya (<em>Asosiy · Tariflar · Skaner · Sozlamalar · Muallif</em>) va planshetlar uchun yon panel mavjud.
+      </p>
+      <div class="tags">
+        <span class="tag">v1.4.0</span>
+        <span class="tag">100% Oflayn</span>
+        <span class="tag">CameraX + ML Kit OCR</span>
+        <span class="tag">Room DB + JSON Zaxira</span>
+        <span class="tag">Material 3 · Yorug‘ / Qorong‘i</span>
+        <span class="tag">O‘zbek · Qaraqalpoq · Русский</span>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-title">
+        <h2>Ma’lumotlar xavfsizligi</h2>
+      </div>
+      <div class="safety-box">
+        <div class="safety-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <div>
+            <b>Uchinchi tomonlar bilan ma’lumot ulashilmaydi</b>
+            <span>Ilova hech qanday serverga ulanmaydi va tahlil/reklama SDK’laridan foydalanmaydi.</span>
+          </div>
+        </div>
+        <div class="safety-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <div>
+            <b>Barcha yozuvlar faqat qurilmangizda saqlanadi</b>
+            <span>Ko‘rsatkichlar, suratlar va tariflar Room bazasida saqlanadi; xohlasangiz JSON faylga zaxira olishingiz mumkin.</span>
+          </div>
+        </div>
+        <div class="safety-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <div>
+            <b>Ixtiyoriy kamera ruxsati va hisob raqamini yashirish</b>
+            <span>Kamera ruxsati berilmasa ham ko‘rsatkichlarni qo‘lda kiritish to‘liq ishlaydi; hisob raqamlari bir tegishda niqoblanadi.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-title">
+        <h2>Ilova ma’lumotlari</h2>
+      </div>
+      <div class="info-grid">
+        <div class="info-cell"><small>Versiya</small><b>1.4.0 (APK)</b></div>
+        <div class="info-cell"><small>Talab qilinadigan OS</small><b>Android 7.0+ (API 24)</b></div>
+        <div class="info-cell"><small>Hajmi</small><b>52.2 MB</b></div>
+        <div class="info-cell"><small>Manba kodi</small><b><a href="https://github.com/urinboy/Elektronhisoblagich" target="_blank" rel="noopener noreferrer" style="color:var(--play)">github.com/urinboy ↗</a></b></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <span>© 2026 Elektron hisoblagich · Tursunboyev O‘rinboy (MM103-TAT-26)</span>
+      <div class="foot-links">
+        <a href="elektron-hisoblagich.apk" download="elektron-hisoblagich.apk">APK yuklab olish</a>
+        <a href="https://github.com/urinboy/Elektronhisoblagich" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="TZ%20Elektron%20hisoblagich%20mobil%20ilovasi.md" data-open-tz="true">Texnik topshiriq</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="tz-modal" id="tzModal" role="dialog" aria-modal="true" aria-labelledby="tzModalTitle" data-open="false">
+    <div class="tz-dialog">
+      <div class="tz-head">
+        <strong id="tzModalTitle">Texnik topshiriq (TZ)</strong>
+        <div class="tz-head-actions">
+          <a class="tz-raw-link" href="TZ%20Elektron%20hisoblagich%20mobil%20ilovasi.md" download>Yuklab olish (.md)</a>
+          <button class="icon-btn" id="tzCloseBtn" type="button" aria-label="Yopish" title="Yopish">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="tz-body" id="tzBody"></div>
+    </div>
+  </div>
+
+  <script id="tzFallbackMd" type="text/plain"># Texnik topshiriq: Elektron hisoblagich mobil ilovasi
+
+@O'rinboy · MM103-TAT-26 · Dec 7, 2026
+
+## 1. Umumiy ma'lumot
+
+Ilova elektr, gaz va suv hisoblagichi ko'rsatkichini kamera orqali o'qiydi, sarf va to'lovni hisoblaydi. U internetsiz ishlaydigan Android ilovasi bo'ladi. Interfeys HTML'da yoziladi va brauzerda namoyish versiyasi ham ochiladi.
+
+**Fan:** Mobil ilovalar yaratish (kichik loyiha, mavzu №91: Elektron hisoblagich mobil ilovasi).
+
+### Muammo
+
+Ko'rsatkich odatda qo'lda yozib boriladi: raqamda xato qilish oson, oylik sarfni solishtirish va to'lovni oldindan bilish qiyin.
+
+### Maqsad
+
+Ko'rsatkichni suratdan olib, sarf tarixi va to'lovni hisoblaydigan ilova yaratish hamda suratdan o'qish aniqligini tajribada baholash.
+
+### Vazifalar
+
+1. Matnni tanish texnologiyasini o'rganish.
+2. Ma'lumotlar modeli va arxitekturani loyihalash.
+3. Suratdan raqam o'qish modulini yaratish.
+4. Tarif bo'yicha to'lov hisobi va tarixni amalga oshirish.
+5. Aniqlik bo'yicha tajriba o'tkazish va natijalarni tahlil qilish.
+
+## 2. Foydalanuvchilar va funksional talablar
+
+Asosiy foydalanuvchi: uy egasi yoki ijarachi, jumladan bir nechta xonadon hisoblagichini yuritadigan kishi. Ro'yxatdan o'tish talab qilinmaydi.
+
+| Kod | Talab |
+| --- | --- |
+| F1 | Hisoblagich qo'shish va o'chirish (turi, nomi, o'lchov birligi) |
+| F2 | Kamera ramkasi orqali ko'rsatkichni suratga olish va raqamni tanish |
+| F3 | Raqamni tasdiqlash yoki tuzatish, oldingi qiymatdan kichik bo'lsa ogohlantirish |
+| F4 | Tarifni foydalanuvchi kiritishi (bir yoki ikki bosqichli), sarf va to'lovni hisoblash |
+| F5 | Ko'rsatkichlar tarixi, surati bilan |
+| F6 | Interfeys tilini tanlash: o'zbek, qoraqalpoq, rus |
+| F7 | Birinchi ishga tushirishda splash, til tanlash va 3 ta tanishtiruv ekrani |
+| F8 | Yorug' va qorong'i rejim |
+
+**Vaqt qolsa:** oylik sarf grafigi va oy oxiri prognozi.
+
+**Keyingi bosqich:** eslatma, PDF/CSV eksport, zaxira nusxa.
+
+**Qamrovga kirmaydi:** onlayn to'lov, ta'minotchi tizimlari bilan integratsiya, server va akkauntlar, iOS.
+
+## 3. Ekranlar va nofunksional talablar
+
+Birinchi o'rnatishda splash, til tanlash va tanishtiruv ko'rsatiladi. Keyingi safar ilova splash'dan to'g'ri bosh sahifaga o'tadi.
+
+| Ekran | Mazmuni |
+| --- | --- |
+| Splash | logotip va aylanuvchi raqamlar, 2–3 soniya |
+| Til tanlash | o'zbek, qoraqalpoq, rus (faqat birinchi marta) |
+| Tanishtiruv | suratga olish, to'lov, internetsiz ishlash; o'tkazib yuborish mumkin |
+| Bosh sahifa | jami to'lov, hisoblagichlar, bu oy ko'rsatkich olingan yoki kutilayotgani |
+| Skaner va tasdiqlash | kamera ramkasi, chiroq, tanilgan raqam, tuzatish yoki qo'lda kiritish |
+| Tarix | ko'rsatkichlar, suratlar, sarf va to'lov |
+| Tarif | narxlar va bosqich chegarasi |
+
+Pastki menyu: Bosh sahifa, Skaner, Tarif. Til va rejim yuqori panelda almashtiriladi.
+
+### Tasdiqlangan prototiplar
+
+- [Asosiy ilova prototipi](Elektron%20hisoblagich%20prototipi.html)
+- [Splash va tanishtiruv prototipi](Hisoblagich%20splash%20va%20onboarding.html)
+
+Prototiplarda kamera taqlid qilingan, narxlar namuna.
+
+### Nofunksional talablar
+
+- **Oflayn:** barcha funksiyalar internetsiz ishlaydi.
+- **Maxfiylik:** surat va ma'lumotlar faqat telefonda saqlanadi.
+- **Ruxsatlar:** faqat kamera, kerak bo'lgan paytda so'raladi. Rad etilsa, qo'lda kiritish ishlayveradi.
+- **Tezlik:** suratdan natijagacha 3 soniyadan oshmasligi (maqsadli ko'rsatkich).
+- **Moslik:** Android 7.0 (API 24) va undan yuqori.
+- **Interfeys:** uch tilda, prototipdagi dizayn, katta va o'qiladigan raqamlar. Shriftlar APK ichida saqlanadi.
+
+## 4. Arxitektura va texnologiyalar
+
+Ilova gibrid tuzilishda: ekranlar HTML'da bo'lib, Android WebView ichida ishlaydi; kamera, raqam tanish, baza va hisob-kitob Java'da yoziladi. Ikki qism JavaScript ko'prigi orqali bog'lanadi.
+
+| Vazifa | Texnologiya |
+| --- | --- |
+| Interfeys | HTML, CSS, JavaScript, Android WebView |
+| Ko'prik | JavascriptInterface (Java) |
+| Ma'lumotlar qatlami | Repository, Room (SQLite) |
+| Kamera | CameraX |
+| Raqamni tanish | [ML Kit Text Recognition v2](https://developers.google.com/ml-kit/vision/text-recognition/v2/android), ilova ichiga joylangan model |
+| Testlar | JUnit |
+
+Brauzer versiyasida kamera taqlid qilinadi, ma'lumotlar brauzer xotirasida saqlanadi.
+
+### Ma'lumotlar modeli
+
+| Jadval | Asosiy maydonlar |
+| --- | --- |
+| Meter | id, turi, nomi, birligi |
+| Reading | id, meterId, qiymat, sana, surat yo'li, tanilgan qiymat, sarf, to'lov summasi |
+| Tariff | id, hisoblagich turi, 1-narx, bosqich chegarasi, 2-narx |
+
+## 5. Ilmiy-tadqiqot qismi
+
+Tadqiqot savoli: suratni oldindan tayyorlash hisoblagich ko'rsatkichini tanish aniqligini qanchaga oshiradi?
+
+**Gipoteza:** ramka bo'yicha kesish, kontrastni oshirish va faqat raqamlarni saralash to'liq ko'rsatkichni to'g'ri o'qish ulushini oshiradi.
+
+### Solishtiriladigan usullar
+
+- **A:** to'liq surat to'g'ridan-to'g'ri ML Kit'ga beriladi.
+- **B:** surat kesiladi va tayyorlanadi, natija raqam qoidalari bilan saralanadi.
+
+### Tajriba tartibi
+
+40 ta surat olinadi: 2 hisoblagich turi (mexanik, elektron) × 2 yorug'lik (yorug', xira) × 10 surat. Har bir surat ikkala usulda sinaladi, haqiqiy qiymat qo'lda yoziladi, natijalar jadvalga kiritiladi.
+
+| Ko'rsatkich | Ma'nosi |
+| --- | --- |
+| To'liq o'qish aniqligi, % | barcha raqami to'g'ri chiqqan suratlar ulushi |
+| Raqam aniqligi, % | to'g'ri tanilgan alohida raqamlar ulushi |
+| Ishlov vaqti, ms | suratdan natijagacha o'rtacha vaqt |
+| Qo'lda tuzatish ulushi, % | foydalanuvchi aralashuvi kerak bo'lgan holatlar |
+
+## 6. Qabul qilish, bosqichlar va xavflar
+
+Loyiha quyidagi shartlar bajarilganda tayyor hisoblanadi.
+
+- [ ] F1–F8 real telefonda internetsiz ishlaydi
+- [ ] To'lov hisob-kitobi JUnit testlaridan o'tadi
+- [ ] Kamera ruxsati rad etilganda ilova yopilib qolmaydi
+- [ ] 40 ta surat bo'yicha A va B usul natijalari jadvalda berilgan
+
+### Bosqichlar (7–20-dekabr 2026)
+
+| Sana | Ish | Natija |
+| --- | --- | --- |
+| 7–8-dekabr | TZ va prototiplar, domla tasdig'i | tasdiqlangan TZ |
+| 9–10-dekabr | Android loyihasi, WebView, baza va ko'prik; hisoblagich suratlarini yig'ish boshlanadi | qo'lda kiritish telefonda ishlaydi |
+| 11–13-dekabr | kamera va raqam tanish | skaner ishlaydi |
+| 14–15-dekabr | to'lov hisobi, tarix, tillar, splash va tanishtiruv, testlar | to'liq ilova |
+| 16–17-dekabr | 40 ta surat bo'yicha tajriba | o'lchov natijalari |
+| 18-dekabr | hisobot va taqdimot | hujjatlar tayyor |
+| 19-dekabr | tuzatish, himoya mashqi (zaxira kun) | yakuniy APK |
+| 20-dekabr (yakshanba) | topshirish | himoya |
+
+### Xavflar
+
+| Xavf | Yechim |
+| --- | --- |
+| Mexanik yoki segmentli raqamlar yomon tanilishi mumkin | 11-dekabrda birinchi bo'lib real suratlarda sinash; qo'lda tuzatish doim mavjud, past aniqlik ham tajriba natijasi sifatida beriladi |
+| Shisha yaltirashi va qorong'i joy | chiroq tugmasi, qayta suratga olish |
+| Eski WebView'da dizaynning bir qismi boshqacha ko'rinishi mumkin | 9-dekabrdan real telefonda sinash, zaxira ranglar berish |
+| Domla XML interfeys talab qilishi mumkin | 8-dekabrgacha aniqlash, shunda ekranlar XML'da yoziladi |
+| Muddat qisqa | avval F1–F5, keyin F6–F8; qo'shimchalar faqat vaqt qolsa |
+
+### Topshiriladigan natijalar
+
+APK fayl, manba kodi, hisobot (arxitektura va tajriba natijalari) va taqdimot.
+
+### AI bilan birga ishlash
+
+- **AI yordamida:** kod karkasi, ekranlar, testlar, xatolarni topish, hisobot qoralamasi.
+- **Talaba zimmasida:** qarorlar, kodni telefonda tekshirish va tushuntira olish, suratlarni yig'ish, tajriba o'tkazish.
+- AI'dan foydalanilgani hisobotda qayd etiladi.
+
+### Aniqlashtirish kerak
+
+- Domla HTML (WebView) interfeys va Java qismidan iborat ilovani qabul qiladimi, yoki ekranlar XML'da bo'lishi shartmi?
+</script>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lbCaption">
+    <div class="lb-box">
+      <div class="lb-top">
+        <span id="lbCaption"></span>
+        <button class="lb-close" id="lbClose" type="button" aria-label="Yopish">✕</button>
+      </div>
+      <div class="lb-img-wrap">
+        <img id="lbImg" src="" alt="">
+      </div>
+      <div class="lb-nav">
+        <button type="button" id="lbPrev">← Oldingi</button>
+        <span class="lb-counter" id="lbCounter"></span>
+        <button type="button" id="lbNext">Keyingi →</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById("themeToggle");
+      const saved = localStorage.getItem("eh_play_theme");
+      if (saved === "dark" || saved === "light") {
+        root.setAttribute("data-theme", saved);
+      }
+      btn.addEventListener("click", function () {
+        const isDark = root.getAttribute("data-theme") === "dark" ||
+          (!root.hasAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        const next = isDark ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem("eh_play_theme", next);
+      });
+
+      const frames = Array.from(document.querySelectorAll("#screensRail .phone-frame"));
+      const dialog = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lbImg");
+      const lbCaption = document.getElementById("lbCaption");
+      const lbCounter = document.getElementById("lbCounter");
+      const lbPrev = document.getElementById("lbPrev");
+      const lbNext = document.getElementById("lbNext");
+      const lbClose = document.getElementById("lbClose");
+      let currentIndex = 0;
+
+      function showSlide(index) {
+        currentIndex = (index + frames.length) % frames.length;
+        const item = frames[currentIndex];
+        const img = item.querySelector("img");
+        lbImg.src = item.dataset.src;
+        lbImg.alt = img ? img.alt : item.dataset.caption;
+        lbCaption.textContent = item.dataset.caption || "";
+        lbCounter.textContent = (currentIndex + 1) + " / " + frames.length;
+      }
+
+      frames.forEach(function (frame, idx) {
+        frame.addEventListener("click", function () {
+          showSlide(idx);
+          if (typeof dialog.showModal === "function") {
+            dialog.showModal();
+          }
+        });
+      });
+
+      lbPrev.addEventListener("click", function () { showSlide(currentIndex - 1); });
+      lbNext.addEventListener("click", function () { showSlide(currentIndex + 1); });
+      lbClose.addEventListener("click", function () { dialog.close(); });
+      dialog.addEventListener("click", function (e) {
+        if (e.target === dialog) dialog.close();
+      });
+      dialog.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") showSlide(currentIndex - 1);
+        if (e.key === "ArrowRight") showSlide(currentIndex + 1);
+      });
+
+      const tzModal = document.getElementById("tzModal");
+      const tzBody = document.getElementById("tzBody");
+      const tzCloseBtn = document.getElementById("tzCloseBtn");
+      let tzLoaded = false;
+
+      function escHtml(s) {
+        return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      function inlineMd(s) {
+        return escHtml(s)
+          .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+          .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+          .replace(/`([^`]+)`/g, "<code>$1</code>");
+      }
+
+      function renderMarkdown(md) {
+        const lines = md.replace(/\r\n/g, "\n").split("\n");
+        let html = "";
+        let i = 0;
+
+        while (i < lines.length) {
+          const line = lines[i].trim();
+          if (!line) { i++; continue; }
+
+          if (line.startsWith("# ")) { html += "<h1>" + inlineMd(line.slice(2)) + "</h1>"; i++; continue; }
+          if (line.startsWith("## ")) { html += "<h2>" + inlineMd(line.slice(3)) + "</h2>"; i++; continue; }
+          if (line.startsWith("### ")) { html += "<h3>" + inlineMd(line.slice(4)) + "</h3>"; i++; continue; }
+
+          if (line.startsWith("|")) {
+            const rows = [];
+            while (i < lines.length && lines[i].trim().startsWith("|")) {
+              rows.push(lines[i].trim());
+              i++;
+            }
+            if (rows.length >= 2) {
+              const parseRow = function (r) {
+                return r.replace(/^\||\|$/g, "").split("|").map(function (c) { return c.trim(); });
+              };
+              const headers = parseRow(rows[0]);
+              html += '<div class="tz-table-wrap"><table><thead><tr>' +
+                headers.map(function (h) { return "<th>" + inlineMd(h) + "</th>"; }).join("") +
+                "</tr></thead><tbody>";
+              for (let r = 2; r < rows.length; r++) {
+                const cols = parseRow(rows[r]);
+                html += "<tr>" + cols.map(function (c) { return "<td>" + inlineMd(c) + "</td>"; }).join("") + "</tr>";
+              }
+              html += "</tbody></table></div>";
+            }
+            continue;
+          }
+
+          if (line.startsWith("- ")) {
+            html += "<ul>";
+            while (i < lines.length && lines[i].trim().startsWith("- ")) {
+              let item = lines[i].trim().slice(2);
+              item = item.replace(/^\[ \]\s*/, "☐ ").replace(/^\[x\]\s*/i, "☑ ");
+              html += "<li>" + inlineMd(item) + "</li>";
+              i++;
+            }
+            html += "</ul>";
+            continue;
+          }
+
+          if (/^\d+\.\s+/.test(line)) {
+            html += "<ol>";
+            while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+              html += "<li>" + inlineMd(lines[i].trim().replace(/^\d+\.\s+/, "")) + "</li>";
+              i++;
+            }
+            html += "</ol>";
+            continue;
+          }
+
+          html += "<p>" + inlineMd(line) + "</p>";
+          i++;
+        }
+        return html;
+      }
+
+      function openTzModal() {
+        tzModal.setAttribute("data-open", "true");
+        document.body.style.overflow = "hidden";
+        if (tzLoaded) return;
+        tzLoaded = true;
+
+        const fallback = document.getElementById("tzFallbackMd").textContent;
+        tzBody.innerHTML = renderMarkdown(fallback);
+
+        if (location.protocol === "http:" || location.protocol === "https:") {
+          fetch("TZ%20Elektron%20hisoblagich%20mobil%20ilovasi.md")
+            .then(function (res) { return res.ok ? res.text() : null; })
+            .then(function (text) {
+              if (text) tzBody.innerHTML = renderMarkdown(text);
+            })
+            .catch(function () {});
+        }
+      }
+
+      function closeTzModal() {
+        tzModal.setAttribute("data-open", "false");
+        document.body.style.overflow = "";
+      }
+
+      document.querySelectorAll("[data-open-tz]").forEach(function (el) {
+        el.addEventListener("click", function (e) {
+          e.preventDefault();
+          openTzModal();
+        });
+      });
+
+      tzCloseBtn.addEventListener("click", closeTzModal);
+      tzModal.addEventListener("click", function (e) {
+        if (e.target === tzModal) closeTzModal();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && tzModal.getAttribute("data-open") === "true") {
+          closeTzModal();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
