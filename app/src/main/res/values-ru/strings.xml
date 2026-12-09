@@ -74,6 +74,20 @@
     <string name="label_meter_name">Название</string>
     <string name="hint_meter_name">Например, съёмная квартира</string>
     <string name="error_meter_name">Введите название.</string>
+    <string name="label_account_number">Лицевой счёт (необязательно)</string>
+    <string name="hint_account_number">Например, 0148291034</string>
+    <string name="account_number_prefix">Счёт:</string>
+    <string name="account_number_none">Лицевой счёт не указан</string>
+    <string name="cd_toggle_account_visibility">Показать или скрыть лицевой счёт</string>
+    <string name="label_meter_group">Дом / Группа (необязательно)</string>
+    <string name="hint_meter_group">Например, Основной дом или Аренда</string>
+    <string name="sample_group_home">Основной дом</string>
+    <string name="group_filter_all">Все</string>
+    <string name="group_ungrouped">Без группы</string>
+    <string name="group_header_summary">%1$d шт · %2$s</string>
+    <string name="btn_edit_meter">Изменить</string>
+    <string name="edit_meter_title">Данные счётчика</string>
+    <string name="toast_meter_updated">Данные сохранены</string>
     <string name="btn_save">Сохранить</string>
     <string name="toast_meter_added">Счётчик добавлен</string>
 

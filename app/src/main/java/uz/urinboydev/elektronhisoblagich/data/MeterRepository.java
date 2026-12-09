@@ -36,6 +36,7 @@ import uz.urinboydev.elektronhisoblagich.data.db.ReadingDao;
 import uz.urinboydev.elektronhisoblagich.data.db.ReadingEntity;
 import uz.urinboydev.elektronhisoblagich.data.db.TariffDao;
 import uz.urinboydev.elektronhisoblagich.data.db.TariffEntity;
+import uz.urinboydev.elektronhisoblagich.model.MeterHelper;
 import uz.urinboydev.elektronhisoblagich.model.MeterType;
 import uz.urinboydev.elektronhisoblagich.model.MeterWithLastReading;
 import uz.urinboydev.elektronhisoblagich.model.TariffCalculator;
@@ -121,7 +122,8 @@ public class MeterRepository {
     private void seedSampleMetersSync() {
         long now = System.currentTimeMillis();
         long elId = meterDao.insert(new MeterEntity(
-                MeterType.ELECTRICITY.code, "Uy elektri", "kWh", true, "sample_el"));
+                MeterType.ELECTRICITY.code, "Uy elektri", "kWh", true, "sample_el",
+                "0148291034", MeterHelper.SAMPLE_GROUP_HOME));
         readingDao.insert(new ReadingEntity(elId, 11890L, "07.07.2026", now - 120L * 86400000L, null, null, null, null, 0L, null));
         readingDao.insert(new ReadingEntity(elId, 12035L, "07.08.2026", now - 90L * 86400000L, null, null, 145L, 72500L, 0L, null));
         readingDao.insert(new ReadingEntity(elId, 12253L, "07.09.2026", now - 60L * 86400000L, null, null, 218L, 116200L, 0L, null));
@@ -129,13 +131,15 @@ public class MeterRepository {
         readingDao.insert(new ReadingEntity(elId, 12655L, "07.11.2026", now - 15L * 86400000L, null, null, 175L, 87500L, 0L, null));
 
         long gasId = meterDao.insert(new MeterEntity(
-                MeterType.GAS.code, "Uy gazi", "m3", true, "sample_gas"));
+                MeterType.GAS.code, "Uy gazi", "m3", true, "sample_gas",
+                "0273910482", MeterHelper.SAMPLE_GROUP_HOME));
         readingDao.insert(new ReadingEntity(gasId, 3290L, "07.09.2026", now - 60L * 86400000L, null, null, null, null, 0L, null));
         readingDao.insert(new ReadingEntity(gasId, 3346L, "07.10.2026", now - 30L * 86400000L, null, null, 56L, 39200L, 0L, null));
         readingDao.insert(new ReadingEntity(gasId, 3410L, "07.11.2026", now - 15L * 86400000L, null, null, 64L, 44800L, 0L, null));
 
         long waterId = meterDao.insert(new MeterEntity(
-                MeterType.WATER.code, "Sovuq suv", "m3", true, "sample_water"));
+                MeterType.WATER.code, "Sovuq suv", "m3", true, "sample_water",
+                "0351920471", MeterHelper.SAMPLE_GROUP_HOME));
         readingDao.insert(new ReadingEntity(waterId, 842L, "07.10.2026", now - 30L * 86400000L, null, null, null, null, 0L, null));
         readingDao.insert(new ReadingEntity(waterId, 857L, "07.11.2026", now - 15L * 86400000L, null, null, 15L, 22500L, 0L, null));
     }
@@ -178,11 +182,56 @@ public class MeterRepository {
     }
 
     public void createMeter(@NonNull MeterType type, @NonNull String name, @NonNull Callback<Long> callback) {
+        createMeter(type, name, "", "", callback);
+    }
+
+    public void createMeter(@NonNull MeterType type,
+                            @NonNull String name,
+                            @NonNull String accountNumber,
+                            @NonNull String groupName,
+                            @NonNull Callback<Long> callback) {
         executor.execute(() -> {
             ensureDefaultTariffsSync();
             String unitCode = type == MeterType.ELECTRICITY ? "kWh" : "m3";
-            long id = meterDao.insert(new MeterEntity(type.code, name.trim(), unitCode, false, ""));
+            long id = meterDao.insert(new MeterEntity(
+                    type.code,
+                    name.trim(),
+                    unitCode,
+                    false,
+                    "",
+                    accountNumber.trim(),
+                    groupName.trim()
+            ));
             mainHandler.post(() -> callback.onResult(id));
+        });
+    }
+
+    public void updateMeterDetails(long meterId,
+                                   @NonNull String name,
+                                   @NonNull String accountNumber,
+                                   @NonNull String groupName,
+                                   @NonNull Callback<Void> callback) {
+        executor.execute(() -> {
+            MeterEntity meter = meterDao.getByIdSync(meterId);
+            if (meter != null) {
+                String trimmedName = name.trim();
+                if (!trimmedName.isEmpty() && !trimmedName.equals(meter.name)) {
+                    meter.name = trimmedName;
+                    meter.isSample = false;
+                }
+                meter.accountNumber = accountNumber.trim();
+                meter.groupName = groupName.trim();
+                meterDao.update(meter);
+            }
+            mainHandler.post(() -> callback.onResult(null));
+        });
+    }
+
+    public void loadDistinctGroups(@NonNull Callback<List<String>> callback) {
+        executor.execute(() -> {
+            ensureSeededSync();
+            List<String> groups = meterDao.getDistinctGroupsSync();
+            mainHandler.post(() -> callback.onResult(groups));
         });
     }
 

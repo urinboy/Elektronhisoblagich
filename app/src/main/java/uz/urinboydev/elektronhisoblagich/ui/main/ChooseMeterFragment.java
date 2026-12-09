@@ -17,10 +17,13 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 import uz.urinboydev.elektronhisoblagich.R;
+import uz.urinboydev.elektronhisoblagich.data.AppPreferences;
 import uz.urinboydev.elektronhisoblagich.data.MeterRepository;
+import uz.urinboydev.elektronhisoblagich.model.MeterHelper;
 import uz.urinboydev.elektronhisoblagich.model.MeterType;
 import uz.urinboydev.elektronhisoblagich.model.MeterWithLastReading;
 import uz.urinboydev.elektronhisoblagich.ui.common.LocaleHelper;
@@ -71,7 +74,7 @@ public class ChooseMeterFragment extends Fragment {
 
         RecyclerView rv = view.findViewById(R.id.rvChooseMeters);
         rv.setLayoutManager(new LinearLayoutManager(requireContext()));
-        adapter = new ChooseAdapter(meterId -> {
+        adapter = new ChooseAdapter(requireContext(), meterId -> {
             if (navigator != null) {
                 navigator.launchScanner(meterId);
             }
@@ -89,8 +92,12 @@ public class ChooseMeterFragment extends Fragment {
             if (!isAdded()) {
                 return;
             }
-            adapter.submitList(data.meters);
-            tvEmpty.setVisibility(data.meters.isEmpty() ? View.VISIBLE : View.GONE);
+            List<MeterWithLastReading> sorted = new ArrayList<>(data.meters);
+            sorted.sort(Comparator
+                    .comparing((MeterWithLastReading m) -> m.meter.groupName.trim().isEmpty())
+                    .thenComparing(m -> LocaleHelper.getDisplayGroupName(requireContext(), m.meter.groupName)));
+            adapter.submitList(sorted);
+            tvEmpty.setVisibility(sorted.isEmpty() ? View.VISIBLE : View.GONE);
         });
         repository.loadExperimentCount(count -> {
             if (!isAdded()) {
@@ -107,9 +114,11 @@ public class ChooseMeterFragment extends Fragment {
         }
 
         private final List<MeterWithLastReading> list = new ArrayList<>();
+        private final AppPreferences prefs;
         private final OnPick onPick;
 
-        ChooseAdapter(OnPick onPick) {
+        ChooseAdapter(@NonNull Context context, @NonNull OnPick onPick) {
+            this.prefs = new AppPreferences(context);
             this.onPick = onPick;
         }
 
@@ -140,9 +149,22 @@ public class ChooseMeterFragment extends Fragment {
                     ColorStateList.valueOf(ContextCompat.getColor(ctx, type.colorRes)));
 
             holder.tvName.setText(LocaleHelper.getDisplayMeterName(ctx, item.meter));
-            holder.tvStatus.setText(item.isTakenThisMonth
+
+            StringBuilder meta = new StringBuilder();
+            String groupDisplay = LocaleHelper.getDisplayGroupName(ctx, item.meter.groupName);
+            if (!groupDisplay.isEmpty()) {
+                meta.append(groupDisplay).append(" · ");
+            }
+            if (!item.meter.accountNumber.trim().isEmpty()) {
+                boolean revealed = prefs.isAccountRevealed(item.meter.id);
+                meta.append(MeterHelper.formatAccountDisplay(item.meter.accountNumber, revealed))
+                        .append(" · ");
+            }
+            meta.append(ctx.getString(item.isTakenThisMonth
                     ? R.string.status_taken_month
-                    : R.string.status_not_taken_month);
+                    : R.string.status_not_taken_month));
+
+            holder.tvStatus.setText(meta.toString());
             holder.itemView.setOnClickListener(v -> onPick.onPick(item.meter.id));
         }
 

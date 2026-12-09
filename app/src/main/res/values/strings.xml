@@ -74,6 +74,20 @@
     <string name="label_meter_name">Nomi</string>
     <string name="hint_meter_name">Masalan, ijaradagi xonadon</string>
     <string name="error_meter_name">Nomini yozing.</string>
+    <string name="label_account_number">Hisob raqami (ixtiyoriy)</string>
+    <string name="hint_account_number">Masalan, 0148291034</string>
+    <string name="account_number_prefix">Hisob:</string>
+    <string name="account_number_none">Hisob raqami kiritilmagan</string>
+    <string name="cd_toggle_account_visibility">Hisob raqamini ko\'rish yoki yashirish</string>
+    <string name="label_meter_group">Uy / Guruh (ixtiyoriy)</string>
+    <string name="hint_meter_group">Masalan, Asosiy uy yoki Ijara</string>
+    <string name="sample_group_home">Asosiy uy</string>
+    <string name="group_filter_all">Hammasi</string>
+    <string name="group_ungrouped">Guruhsiz</string>
+    <string name="group_header_summary">%1$d ta · %2$s</string>
+    <string name="btn_edit_meter">Tahrirlash</string>
+    <string name="edit_meter_title">Hisoblagich ma\'lumotlari</string>
+    <string name="toast_meter_updated">Ma\'lumotlar saqlandi</string>
     <string name="btn_save">Saqlash</string>
     <string name="toast_meter_added">Hisoblagich qo\'shildi</string>
 

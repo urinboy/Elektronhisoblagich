@@ -4,12 +4,14 @@ import android.content.Context;
 import android.content.res.Configuration;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import java.util.Locale;
 
 import uz.urinboydev.elektronhisoblagich.R;
 import uz.urinboydev.elektronhisoblagich.data.AppPreferences;
 import uz.urinboydev.elektronhisoblagich.data.db.MeterEntity;
+import uz.urinboydev.elektronhisoblagich.model.MeterHelper;
 
 public final class LocaleHelper {
 
@@ -38,5 +40,16 @@ public final class LocaleHelper {
             }
         }
         return meter.name;
+    }
+
+    @NonNull
+    public static String getDisplayGroupName(@NonNull Context context, @Nullable String groupKey) {
+        if (groupKey == null || groupKey.trim().isEmpty()) {
+            return "";
+        }
+        if (MeterHelper.SAMPLE_GROUP_HOME.equals(groupKey)) {
+            return context.getString(R.string.sample_group_home);
+        }
+        return groupKey.trim();
     }
 }

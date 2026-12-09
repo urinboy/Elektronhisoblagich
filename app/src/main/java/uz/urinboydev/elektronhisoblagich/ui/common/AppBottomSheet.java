@@ -238,4 +238,112 @@ public final class AppBottomSheet {
 
         dialog.show();
     }
+
+    public interface EditMeterCallback {
+        void onSave(@NonNull String name, @NonNull String accountNumber, @NonNull String groupKey);
+    }
+
+    public static void showEditMeter(@NonNull Context context,
+                                     @NonNull String currentName,
+                                     @NonNull String currentAccountNumber,
+                                     @NonNull String currentGroupKey,
+                                     @NonNull java.util.List<String> existingGroups,
+                                     @NonNull EditMeterCallback callback) {
+        View view = LayoutInflater.from(context).inflate(R.layout.sheet_edit_meter, null);
+        BottomSheetDialog dialog = createDialog(context, view);
+
+        android.widget.EditText etName = view.findViewById(R.id.etSheetMeterName);
+        android.widget.EditText etAccount = view.findViewById(R.id.etSheetAccountNumber);
+        android.widget.EditText etGroup = view.findViewById(R.id.etSheetGroupName);
+        TextView tvNameError = view.findViewById(R.id.tvSheetNameError);
+        View hsvGroups = view.findViewById(R.id.hsvSheetGroupChips);
+        LinearLayout llGroupChips = view.findViewById(R.id.llSheetGroupChips);
+        MaterialButton btnCancel = view.findViewById(R.id.btnSheetCancel);
+        MaterialButton btnSave = view.findViewById(R.id.btnSheetSave);
+
+        String sampleHomeDisplay = context.getString(R.string.sample_group_home);
+        etName.setText(currentName);
+        etAccount.setText(currentAccountNumber);
+        etGroup.setText(LocaleHelper.getDisplayGroupName(context, currentGroupKey));
+
+        java.util.LinkedHashSet<String> chipKeys = new java.util.LinkedHashSet<>();
+        chipKeys.add(uz.urinboydev.elektronhisoblagich.model.MeterHelper.SAMPLE_GROUP_HOME);
+        chipKeys.addAll(existingGroups);
+
+        if (!chipKeys.isEmpty()) {
+            hsvGroups.setVisibility(View.VISIBLE);
+            LayoutInflater inflater = LayoutInflater.from(context);
+            for (String key : chipKeys) {
+                if (key == null || key.trim().isEmpty()) {
+                    continue;
+                }
+                TextView chip = (TextView) inflater.inflate(R.layout.item_group_chip, llGroupChips, false);
+                String display = LocaleHelper.getDisplayGroupName(context, key);
+                chip.setText(display);
+                chip.setOnClickListener(v -> {
+                    String currentText = etGroup.getText().toString().trim();
+                    if (display.equalsIgnoreCase(currentText)) {
+                        etGroup.setText("");
+                    } else {
+                        etGroup.setText(display);
+                        etGroup.setSelection(display.length());
+                    }
+                    refreshSheetGroupChips(context, llGroupChips, etGroup.getText().toString());
+                });
+                llGroupChips.addView(chip);
+            }
+            refreshSheetGroupChips(context, llGroupChips, etGroup.getText().toString());
+            etGroup.addTextChangedListener(new android.text.TextWatcher() {
+                @Override
+                public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                }
+
+                @Override
+                public void onTextChanged(CharSequence s, int start, int before, int count) {
+                    refreshSheetGroupChips(context, llGroupChips, s != null ? s.toString() : "");
+                }
+
+                @Override
+                public void afterTextChanged(android.text.Editable s) {
+                }
+            });
+        }
+
+        btnCancel.setOnClickListener(v -> dialog.dismiss());
+        btnSave.setOnClickListener(v -> {
+            String newName = etName.getText().toString().trim();
+            if (newName.isEmpty()) {
+                tvNameError.setVisibility(View.VISIBLE);
+                return;
+            }
+            tvNameError.setVisibility(View.GONE);
+            String newAccount = etAccount.getText().toString().trim();
+            String newGroup = uz.urinboydev.elektronhisoblagich.model.MeterHelper.normalizeGroupKey(
+                    etGroup.getText().toString(), sampleHomeDisplay);
+            dialog.dismiss();
+            callback.onSave(newName, newAccount, newGroup);
+        });
+
+        dialog.show();
+    }
+
+    private static void refreshSheetGroupChips(@NonNull Context context,
+                                               @NonNull LinearLayout container,
+                                               @NonNull String activeText) {
+        String trimmed = activeText.trim();
+        int accent = ContextCompat.getColor(context, R.color.app_accent);
+        int onAccent = ContextCompat.getColor(context, R.color.app_on_accent);
+        int soft = ContextCompat.getColor(context, R.color.app_soft);
+        int muted = ContextCompat.getColor(context, R.color.app_muted);
+
+        for (int i = 0; i < container.getChildCount(); i++) {
+            View child = container.getChildAt(i);
+            if (child instanceof TextView) {
+                TextView tv = (TextView) child;
+                boolean selected = !trimmed.isEmpty() && trimmed.equalsIgnoreCase(tv.getText().toString().trim());
+                tv.setBackgroundTintList(ColorStateList.valueOf(selected ? accent : soft));
+                tv.setTextColor(selected ? onAccent : muted);
+            }
+        }
+    }
 }

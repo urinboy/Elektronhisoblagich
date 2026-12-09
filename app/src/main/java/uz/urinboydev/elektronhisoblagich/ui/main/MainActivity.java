@@ -279,9 +279,14 @@ public class MainActivity extends BaseActivity implements MainNavigator {
 
     @Override
     public void openAddMeter() {
+        openAddMeter(null);
+    }
+
+    @Override
+    public void openAddMeter(@Nullable String preselectedGroup) {
         selectNavItem(R.id.nav_home);
         beginAnimatedTransaction()
-                .replace(R.id.fragmentContainer, new AddMeterFragment())
+                .replace(R.id.fragmentContainer, AddMeterFragment.newInstance(preselectedGroup))
                 .addToBackStack("add")
                 .commit();
     }

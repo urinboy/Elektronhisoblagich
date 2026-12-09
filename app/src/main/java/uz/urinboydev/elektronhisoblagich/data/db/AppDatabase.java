@@ -16,7 +16,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase;
                 TariffEntity.class,
                 ExperimentRecordEntity.class
         },
-        version = 2,
+        version = 3,
         exportSchema = false
 )
 public abstract class AppDatabase extends RoomDatabase {
@@ -41,6 +41,15 @@ public abstract class AppDatabase extends RoomDatabase {
         }
     };
 
+    public static final Migration MIGRATION_2_3 = new Migration(2, 3) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase db) {
+            db.execSQL("ALTER TABLE `meters` ADD COLUMN `accountNumber` TEXT NOT NULL DEFAULT ''");
+            db.execSQL("ALTER TABLE `meters` ADD COLUMN `groupName` TEXT NOT NULL DEFAULT ''");
+            db.execSQL("UPDATE `meters` SET `groupName` = 'sample_home' WHERE `isSample` = 1 AND `groupName` = ''");
+        }
+    };
+
     public abstract MeterDao meterDao();
 
     public abstract ReadingDao readingDao();
@@ -58,7 +67,7 @@ public abstract class AppDatabase extends RoomDatabase {
                                     AppDatabase.class,
                                     "elektron_hisoblagich.db"
                             )
-                            .addMigrations(MIGRATION_1_2)
+                            .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                             .build();
                 }
             }

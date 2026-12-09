@@ -14,6 +14,7 @@ public class AppPreferences {
     private static final String KEY_ONBOARDING_DONE = "onboarding_done";
     private static final String KEY_SEEDED = "db_seeded";
     private static final String KEY_OCR_METHOD = "ocr_method";
+    private static final String KEY_REVEALED_ACCOUNTS = "revealed_account_meter_ids";
 
     public static final String LANG_UZ = "uz";
     public static final String LANG_KAA = "kaa";
@@ -85,5 +86,28 @@ public class AppPreferences {
 
     public void setOcrMethod(@NonNull String method) {
         prefs.edit().putString(KEY_OCR_METHOD, method).apply();
+    }
+
+    public boolean isAccountRevealed(long meterId) {
+        java.util.Set<String> set = prefs.getStringSet(KEY_REVEALED_ACCOUNTS, null);
+        return set != null && set.contains(String.valueOf(meterId));
+    }
+
+    public boolean toggleAccountRevealed(long meterId) {
+        java.util.Set<String> existing = prefs.getStringSet(KEY_REVEALED_ACCOUNTS, null);
+        java.util.Set<String> updated = existing != null
+                ? new java.util.HashSet<>(existing)
+                : new java.util.HashSet<>();
+        String key = String.valueOf(meterId);
+        boolean nowRevealed;
+        if (updated.contains(key)) {
+            updated.remove(key);
+            nowRevealed = false;
+        } else {
+            updated.add(key);
+            nowRevealed = true;
+        }
+        prefs.edit().putStringSet(KEY_REVEALED_ACCOUNTS, updated).apply();
+        return nowRevealed;
     }
 }

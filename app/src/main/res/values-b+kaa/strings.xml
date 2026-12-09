@@ -74,6 +74,20 @@
     <string name="label_meter_name">Atı</string>
     <string name="hint_meter_name">Mısalı, ijaradaǵı úy</string>
     <string name="error_meter_name">Atın jazıń.</string>
+    <string name="label_account_number">Esap nomeri (ıqtiyarlı)</string>
+    <string name="hint_account_number">Mısalı, 0148291034</string>
+    <string name="account_number_prefix">Esap:</string>
+    <string name="account_number_none">Esap nomeri kirgizilmegen</string>
+    <string name="cd_toggle_account_visibility">Esap nomerin kóriw yamasa jasırıw</string>
+    <string name="label_meter_group">Úy / Topar (ıqtiyarlı)</string>
+    <string name="hint_meter_group">Mısalı, Tiykarǵı úy yamasa Ijara</string>
+    <string name="sample_group_home">Tiykarǵı úy</string>
+    <string name="group_filter_all">Hámmesi</string>
+    <string name="group_ungrouped">Toparsız</string>
+    <string name="group_header_summary">%1$d dana · %2$s</string>
+    <string name="btn_edit_meter">Ózgertiw</string>
+    <string name="edit_meter_title">Esaplaǵısh maǵlıwmatları</string>
+    <string name="toast_meter_updated">Maǵlıwmatlar saqlandı</string>
     <string name="btn_save">Saqlaw</string>
     <string name="toast_meter_added">Esaplaǵısh qosıldı</string>
 

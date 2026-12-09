@@ -70,6 +70,22 @@
             </LinearLayout>
         </LinearLayout>
 
+        <!-- Group Filter Chips -->
+        <HorizontalScrollView
+            android:id="@+id/hsvGroupFilter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:scrollbars="none"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/llGroupChips"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+
         <!-- Responsive Grid of Meters + Add Meter Button -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvMeters"

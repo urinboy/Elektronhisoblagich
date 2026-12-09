@@ -230,6 +230,91 @@
                     android:textSize="15sp" />
 
                 <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:fontFamily="@font/onest_medium"
+                    android:text="@string/label_account_number"
+                    android:textColor="@color/app_muted"
+                    android:textSize="13sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_input_box"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="6dp">
+
+                    <EditText
+                        android:id="@+id/etAccountNumber"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:background="@android:color/transparent"
+                        android:fontFamily="@font/martian_mono_medium"
+                        android:hint="@string/hint_account_number"
+                        android:importantForAutofill="no"
+                        android:inputType="textVisiblePassword"
+                        android:maxLength="24"
+                        android:textColor="@color/app_ink"
+                        android:textColorHint="@color/app_muted"
+                        android:textSize="14sp" />
+
+                    <ImageButton
+                        android:id="@+id/btnToggleAccountInput"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/cd_toggle_account_visibility"
+                        android:padding="8dp"
+                        android:src="@drawable/ic_eye"
+                        app:tint="@color/app_muted" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:fontFamily="@font/onest_medium"
+                    android:text="@string/label_meter_group"
+                    android:textColor="@color/app_muted"
+                    android:textSize="13sp" />
+
+                <EditText
+                    android:id="@+id/etGroupName"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_input_box"
+                    android:fontFamily="@font/onest_regular"
+                    android:hint="@string/hint_meter_group"
+                    android:importantForAutofill="no"
+                    android:inputType="textCapSentences"
+                    android:maxLength="30"
+                    android:paddingHorizontal="14dp"
+                    android:textColor="@color/app_ink"
+                    android:textColorHint="@color/app_muted"
+                    android:textSize="15sp" />
+
+                <HorizontalScrollView
+                    android:id="@+id/hsvGroupChips"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:scrollbars="none"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:id="@+id/llGroupChips"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal" />
+                </HorizontalScrollView>
+
+                <TextView
                     android:id="@+id/tvNameError"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -249,6 +334,8 @@
                     android:layout_height="48dp"
                     android:layout_marginTop="16dp"
                     android:fontFamily="@font/onest_semibold"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
                     android:text="@string/btn_save"
                     app:cornerRadius="@dimen/btn_radius" />
             </LinearLayout>

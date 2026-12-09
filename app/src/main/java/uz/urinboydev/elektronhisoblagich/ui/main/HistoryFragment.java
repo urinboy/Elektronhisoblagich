@@ -24,9 +24,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 import uz.urinboydev.elektronhisoblagich.R;
+import uz.urinboydev.elektronhisoblagich.data.AppPreferences;
 import uz.urinboydev.elektronhisoblagich.data.MeterRepository;
 import uz.urinboydev.elektronhisoblagich.data.db.MeterEntity;
 import uz.urinboydev.elektronhisoblagich.data.db.ReadingEntity;
+import uz.urinboydev.elektronhisoblagich.model.MeterHelper;
 import uz.urinboydev.elektronhisoblagich.model.MeterType;
 import uz.urinboydev.elektronhisoblagich.ui.common.AppBottomSheet;
 import uz.urinboydev.elektronhisoblagich.ui.common.DrumCounterView;
@@ -47,17 +49,27 @@ public class HistoryFragment extends Fragment {
 
     private long meterId;
     private MeterRepository repository;
+    private AppPreferences prefs;
     private ReadingsAdapter readingsAdapter;
 
     private View badgeContainer;
     private ImageView ivMeterIcon;
     private TextView tvMeterName;
     private TextView tvMeterMeta;
+    private View chipHistoryGroup;
+    private TextView tvHistoryGroup;
+    private View layoutHistoryAccount;
+    private TextView tvHistoryAccountLabel;
+    private TextView tvHistoryAccountValue;
+    private ImageView ivHistoryToggleAccount;
     private DrumCounterView drumHistory;
     private TextView tvChartTitle;
     private MonthlyBarChartView barChart;
     private TextView tvChartEmpty;
     private TextView tvReadingsEmpty;
+
+    @Nullable
+    private MeterEntity currentMeter;
     private String currentDisplayName = "";
 
     @Nullable
@@ -84,11 +96,18 @@ public class HistoryFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         meterId = getArguments() != null ? getArguments().getLong(ARG_METER_ID, -1L) : -1L;
         repository = new MeterRepository(requireContext());
+        prefs = new AppPreferences(requireContext());
 
         badgeContainer = view.findViewById(R.id.badgeContainer);
         ivMeterIcon = view.findViewById(R.id.ivMeterIcon);
         tvMeterName = view.findViewById(R.id.tvMeterName);
         tvMeterMeta = view.findViewById(R.id.tvMeterMeta);
+        chipHistoryGroup = view.findViewById(R.id.chipHistoryGroup);
+        tvHistoryGroup = view.findViewById(R.id.tvHistoryGroup);
+        layoutHistoryAccount = view.findViewById(R.id.layoutHistoryAccount);
+        tvHistoryAccountLabel = view.findViewById(R.id.tvHistoryAccountLabel);
+        tvHistoryAccountValue = view.findViewById(R.id.tvHistoryAccountValue);
+        ivHistoryToggleAccount = view.findViewById(R.id.ivHistoryToggleAccount);
         drumHistory = view.findViewById(R.id.drumHistory);
         tvChartTitle = view.findViewById(R.id.tvChartTitle);
         barChart = view.findViewById(R.id.barChart);
@@ -99,6 +118,8 @@ public class HistoryFragment extends Fragment {
         rv.setLayoutManager(new LinearLayoutManager(requireContext()));
         readingsAdapter = new ReadingsAdapter(this::showPhotoIfAvailable);
         rv.setAdapter(readingsAdapter);
+
+        view.findViewById(R.id.btnEditMeter).setOnClickListener(v -> openEditSheet());
 
         view.findViewById(R.id.btnTakeNewReading).setOnClickListener(v -> {
             if (navigator != null) {
@@ -147,6 +168,7 @@ public class HistoryFragment extends Fragment {
                 }
                 return;
             }
+            currentMeter = meter;
 
             Context ctx = requireContext();
             MeterType type = MeterType.fromCode(meter.type);
@@ -166,6 +188,8 @@ public class HistoryFragment extends Fragment {
             ReadingEntity last = data.readingsDesc.isEmpty() ? null : data.readingsDesc.get(0);
             String typeLabel = ctx.getString(type.labelRes);
             tvMeterMeta.setText(last != null ? typeLabel + " · " + last.dateText : typeLabel);
+
+            bindGroupAndAccount(meter);
 
             drumHistory.setValue(last != null ? last.value : 0L, true);
 
@@ -195,6 +219,65 @@ public class HistoryFragment extends Fragment {
             readingsAdapter.submit(data.readingsDesc, type);
             tvReadingsEmpty.setVisibility(data.readingsDesc.isEmpty() ? View.VISIBLE : View.GONE);
             currentDisplayName = displayName;
+        });
+    }
+
+    private void bindGroupAndAccount(@NonNull MeterEntity meter) {
+        Context ctx = requireContext();
+        String groupDisplay = LocaleHelper.getDisplayGroupName(ctx, meter.groupName);
+        if (groupDisplay.isEmpty()) {
+            chipHistoryGroup.setVisibility(View.GONE);
+        } else {
+            chipHistoryGroup.setVisibility(View.VISIBLE);
+            tvHistoryGroup.setText(groupDisplay);
+        }
+
+        String acc = meter.accountNumber.trim();
+        if (acc.isEmpty()) {
+            tvHistoryAccountLabel.setVisibility(View.GONE);
+            tvHistoryAccountValue.setText(R.string.account_number_none);
+            tvHistoryAccountValue.setTextColor(ContextCompat.getColor(ctx, R.color.app_muted));
+            ivHistoryToggleAccount.setVisibility(View.GONE);
+            layoutHistoryAccount.setOnClickListener(v -> openEditSheet());
+        } else {
+            boolean revealed = prefs.isAccountRevealed(meter.id);
+            tvHistoryAccountLabel.setVisibility(View.VISIBLE);
+            tvHistoryAccountValue.setText(MeterHelper.formatAccountDisplay(acc, revealed));
+            tvHistoryAccountValue.setTextColor(ContextCompat.getColor(ctx, R.color.app_ink));
+            ivHistoryToggleAccount.setVisibility(View.VISIBLE);
+            ivHistoryToggleAccount.setImageResource(revealed ? R.drawable.ic_eye_off : R.drawable.ic_eye);
+            layoutHistoryAccount.setOnClickListener(v -> {
+                prefs.toggleAccountRevealed(meter.id);
+                bindGroupAndAccount(meter);
+            });
+        }
+    }
+
+    private void openEditSheet() {
+        if (currentMeter == null) {
+            return;
+        }
+        MeterEntity meter = currentMeter;
+        String displayName = LocaleHelper.getDisplayMeterName(requireContext(), meter);
+        repository.loadDistinctGroups(groups -> {
+            if (!isAdded()) {
+                return;
+            }
+            AppBottomSheet.showEditMeter(
+                    requireContext(),
+                    displayName,
+                    meter.accountNumber,
+                    meter.groupName,
+                    groups,
+                    (newName, newAccount, newGroupKey) ->
+                            repository.updateMeterDetails(meter.id, newName, newAccount, newGroupKey, unused -> {
+                                if (!isAdded()) {
+                                    return;
+                                }
+                                Toast.makeText(requireContext(), R.string.toast_meter_updated, Toast.LENGTH_SHORT).show();
+                                loadHistory();
+                            })
+            );
         });
     }
 
