@@ -66,8 +66,7 @@
         android:elevation="12dp"
         android:orientation="horizontal"
         android:outlineProvider="background"
-        android:paddingHorizontal="8dp"
-        android:paddingVertical="5dp">
+        android:padding="5dp">
 
         <LinearLayout
             android:id="@+id/navItemHome"
@@ -75,7 +74,6 @@
             android:layout_height="50dp"
             android:layout_marginEnd="2dp"
             android:layout_weight="1"
-            android:background="@drawable/bg_nav_pill_active_solid"
             android:clickable="true"
             android:contentDescription="@string/nav_home"
             android:focusable="true"
@@ -85,9 +83,11 @@
 
             <ImageView
                 android:id="@+id/ivNavHome"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:background="@drawable/bg_nav_pill_active_solid"
                 android:contentDescription="@null"
+                android:padding="13dp"
                 android:src="@drawable/ic_nav_home_filled"
                 app:tint="@color/app_on_accent" />
 

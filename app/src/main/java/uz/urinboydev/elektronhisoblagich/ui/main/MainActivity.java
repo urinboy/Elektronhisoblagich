@@ -181,22 +181,21 @@ public class MainActivity extends BaseActivity implements MainNavigator {
         }
         currentNavMenuId = menuId;
 
-        boolean animate = bottomNavBar != null && bottomNavBar.isLaidOut();
         applyNavItemState(navItemHome, ivNavHome, tvNavHome,
                 menuId == R.id.nav_home,
-                R.drawable.ic_nav_home_filled, R.drawable.ic_nav_home, animate);
+                R.drawable.ic_nav_home_filled, R.drawable.ic_nav_home);
         applyNavItemState(navItemTariff, ivNavTariff, tvNavTariff,
                 menuId == R.id.nav_tariff,
-                R.drawable.ic_nav_tariff_filled, R.drawable.ic_nav_tariff, animate);
+                R.drawable.ic_nav_tariff_filled, R.drawable.ic_nav_tariff);
         applyNavItemState(navItemScan, ivNavScan, tvNavScan,
                 menuId == R.id.nav_scan,
-                R.drawable.ic_nav_scan_filled, R.drawable.ic_nav_scan, animate);
+                R.drawable.ic_nav_scan_filled, R.drawable.ic_nav_scan);
         applyNavItemState(navItemAuthor, ivNavAuthor, tvNavAuthor,
                 menuId == R.id.nav_author,
-                R.drawable.ic_nav_author_filled, R.drawable.ic_nav_author, animate);
+                R.drawable.ic_nav_author_filled, R.drawable.ic_nav_author);
         applyNavItemState(navItemSettings, ivNavSettings, tvNavSettings,
                 menuId == R.id.nav_settings,
-                R.drawable.ic_nav_settings_filled, R.drawable.ic_nav_settings, animate);
+                R.drawable.ic_nav_settings_filled, R.drawable.ic_nav_settings);
     }
 
     private void applyNavItemState(@NonNull View item,
@@ -204,8 +203,7 @@ public class MainActivity extends BaseActivity implements MainNavigator {
                                    @NonNull TextView label,
                                    boolean active,
                                    @DrawableRes int activeIconRes,
-                                   @DrawableRes int inactiveIconRes,
-                                   boolean animate) {
+                                   @DrawableRes int inactiveIconRes) {
         int accent = ContextCompat.getColor(this, R.color.app_accent);
         int onAccent = ContextCompat.getColor(this, R.color.app_on_accent);
         int muted = ContextCompat.getColor(this, R.color.app_muted);
@@ -214,18 +212,21 @@ public class MainActivity extends BaseActivity implements MainNavigator {
         icon.setImageResource(active ? activeIconRes : inactiveIconRes);
 
         if (isFloatingBottomBar) {
-            item.setBackgroundResource(active ? R.drawable.bg_nav_pill_active_solid : 0);
+            float density = getResources().getDisplayMetrics().density;
+            int targetSize = Math.round((active ? 50f : 20f) * density);
+            int pad = active ? Math.round(13f * density) : 0;
+
+            ViewGroup.LayoutParams lp = icon.getLayoutParams();
+            if (lp.width != targetSize || lp.height != targetSize) {
+                lp.width = targetSize;
+                lp.height = targetSize;
+                icon.setLayoutParams(lp);
+            }
+            icon.setPadding(pad, pad, pad, pad);
+            icon.setBackgroundResource(active ? R.drawable.bg_nav_pill_active_solid : 0);
             icon.setImageTintList(ColorStateList.valueOf(active ? onAccent : muted));
             label.setVisibility(active ? View.GONE : View.VISIBLE);
             label.setTextColor(muted);
-
-            float targetScale = active ? 1.18f : 1f;
-            if (animate) {
-                icon.animate().scaleX(targetScale).scaleY(targetScale).setDuration(150L).start();
-            } else {
-                icon.setScaleX(targetScale);
-                icon.setScaleY(targetScale);
-            }
         } else {
             item.setBackgroundResource(active ? R.drawable.bg_nav_pill_active : 0);
             icon.setImageTintList(ColorStateList.valueOf(active ? accent : muted));
