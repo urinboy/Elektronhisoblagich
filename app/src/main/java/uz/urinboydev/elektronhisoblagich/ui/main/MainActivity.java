@@ -213,8 +213,8 @@ public class MainActivity extends BaseActivity implements MainNavigator {
 
         if (isFloatingBottomBar) {
             float density = getResources().getDisplayMetrics().density;
-            int targetSize = Math.round((active ? 50f : 20f) * density);
-            int pad = active ? Math.round(13f * density) : 0;
+            int targetSize = Math.round((active ? 54f : 20f) * density);
+            int pad = active ? Math.round(15f * density) : 0;
 
             ViewGroup.LayoutParams lp = icon.getLayoutParams();
             if (lp.width != targetSize || lp.height != targetSize) {

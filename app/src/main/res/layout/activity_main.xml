@@ -53,27 +53,27 @@
             android:layout_weight="1" />
     </LinearLayout>
 
-    <!-- Floating Pill Tab Bar (5 tabs; active item shows icon-only solid pill) -->
+    <!-- Floating Pill Tab Bar (5 equal slots; 54dp circular active indicator concentric with 32dp ends) -->
     <LinearLayout
         android:id="@+id/bottomNavBar"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|center_horizontal"
-        android:layout_marginHorizontal="14dp"
+        android:layout_marginHorizontal="12dp"
         android:layout_marginBottom="14dp"
         android:background="@drawable/bg_bottom_nav_floating"
         android:baselineAligned="false"
         android:elevation="12dp"
         android:orientation="horizontal"
         android:outlineProvider="background"
-        android:padding="5dp">
+        android:paddingHorizontal="2dp"
+        android:paddingVertical="5dp">
 
         <LinearLayout
             android:id="@+id/navItemHome"
-            android:layout_width="0dp"
-            android:layout_height="50dp"
+            android:layout_width="60dp"
+            android:layout_height="54dp"
             android:layout_marginEnd="2dp"
-            android:layout_weight="1"
             android:clickable="true"
             android:contentDescription="@string/nav_home"
             android:focusable="true"
@@ -83,11 +83,11 @@
 
             <ImageView
                 android:id="@+id/ivNavHome"
-                android:layout_width="50dp"
-                android:layout_height="50dp"
+                android:layout_width="54dp"
+                android:layout_height="54dp"
                 android:background="@drawable/bg_nav_pill_active_solid"
                 android:contentDescription="@null"
-                android:padding="13dp"
+                android:padding="15dp"
                 android:src="@drawable/ic_nav_home_filled"
                 app:tint="@color/app_on_accent" />
 
@@ -99,22 +99,22 @@
                 android:fontFamily="@font/onest_medium"
                 android:gravity="center"
                 android:maxLines="1"
+                android:paddingHorizontal="4dp"
                 android:text="@string/nav_home"
                 android:textColor="@color/app_muted"
                 android:textSize="11sp"
                 android:visibility="gone"
                 app:autoSizeMaxTextSize="11sp"
-                app:autoSizeMinTextSize="9sp"
+                app:autoSizeMinTextSize="8.5sp"
                 app:autoSizeStepGranularity="0.5sp"
                 app:autoSizeTextType="uniform" />
         </LinearLayout>
 
         <LinearLayout
             android:id="@+id/navItemTariff"
-            android:layout_width="0dp"
-            android:layout_height="50dp"
+            android:layout_width="60dp"
+            android:layout_height="54dp"
             android:layout_marginHorizontal="2dp"
-            android:layout_weight="1"
             android:clickable="true"
             android:contentDescription="@string/nav_tariff"
             android:focusable="true"
@@ -149,10 +149,9 @@
 
         <LinearLayout
             android:id="@+id/navItemScan"
-            android:layout_width="0dp"
-            android:layout_height="50dp"
+            android:layout_width="60dp"
+            android:layout_height="54dp"
             android:layout_marginHorizontal="2dp"
-            android:layout_weight="1"
             android:clickable="true"
             android:contentDescription="@string/nav_scan"
             android:focusable="true"
@@ -187,10 +186,9 @@
 
         <LinearLayout
             android:id="@+id/navItemAuthor"
-            android:layout_width="0dp"
-            android:layout_height="50dp"
+            android:layout_width="60dp"
+            android:layout_height="54dp"
             android:layout_marginHorizontal="2dp"
-            android:layout_weight="1"
             android:clickable="true"
             android:contentDescription="@string/nav_author"
             android:focusable="true"
@@ -225,10 +223,9 @@
 
         <LinearLayout
             android:id="@+id/navItemSettings"
-            android:layout_width="0dp"
-            android:layout_height="50dp"
+            android:layout_width="60dp"
+            android:layout_height="54dp"
             android:layout_marginStart="2dp"
-            android:layout_weight="1"
             android:clickable="true"
             android:contentDescription="@string/nav_settings"
             android:focusable="true"
@@ -252,10 +249,11 @@
                 android:fontFamily="@font/onest_medium"
                 android:gravity="center"
                 android:maxLines="1"
+                android:paddingHorizontal="4dp"
                 android:text="@string/nav_settings"
                 android:textColor="@color/app_muted"
-                android:textSize="10.5sp"
-                app:autoSizeMaxTextSize="10.5sp"
+                android:textSize="11sp"
+                app:autoSizeMaxTextSize="11sp"
                 app:autoSizeMinTextSize="8.5sp"
                 app:autoSizeStepGranularity="0.5sp"
                 app:autoSizeTextType="uniform" />
