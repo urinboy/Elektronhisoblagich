@@ -22,7 +22,7 @@ Elektr, gaz va suv hisoblagichi ko'rsatkichini kamera orqali o'qib, sarf va to'l
 
 ## Versiya
 
-Joriy versiya: **1.3.0** (`versionCode = 4`). Batafsil o'zgarishlar tarixi uchun [CHANGELOG.md](CHANGELOG.md) fayliga qarang.
+Joriy versiya: **1.4.0** (`versionCode = 5`). Batafsil o'zgarishlar tarixi uchun [CHANGELOG.md](CHANGELOG.md) fayliga qarang.
 
 ## Texnologiyalar
 
