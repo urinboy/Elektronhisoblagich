@@ -7,5 +7,7 @@
     <dimen name="hero_total_size">30sp</dimen>
     <dimen name="title_size">19sp</dimen>
     <dimen name="max_narrow_width">520dp</dimen>
+    <dimen name="nav_bottom_clearance">108dp</dimen>
+    <dimen name="choose_bottom_clearance">96dp</dimen>
     <bool name="is_tablet">false</bool>
 </resources>

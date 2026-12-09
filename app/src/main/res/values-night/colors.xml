@@ -27,4 +27,6 @@
 
     <color name="warn_text">#FFCD80</color>
     <color name="warn_bg">#3D2B0C</color>
+
+    <color name="nav_pill_active">#268B96FF</color>
 </resources>

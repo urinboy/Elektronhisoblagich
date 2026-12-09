@@ -62,9 +62,7 @@
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_marginBottom="6dp"
-            android:background="@drawable/bg_nav_scan_cta"
             android:clickable="true"
-            android:elevation="2dp"
             android:focusable="true"
             android:gravity="center_vertical"
             android:orientation="horizontal"
@@ -76,7 +74,7 @@
                 android:layout_height="22dp"
                 android:contentDescription="@null"
                 android:src="@drawable/ic_nav_scan"
-                app:tint="@color/app_on_accent" />
+                app:tint="@color/app_muted" />
 
             <TextView
                 android:id="@+id/tvNavScan"
@@ -85,7 +83,7 @@
                 android:layout_marginStart="12dp"
                 android:fontFamily="@font/onest_semibold"
                 android:text="@string/nav_scan"
-                android:textColor="@color/app_on_accent"
+                android:textColor="@color/app_muted"
                 android:textSize="14.5sp" />
         </LinearLayout>
 

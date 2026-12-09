@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:clipToPadding="false"
     android:paddingHorizontal="@dimen/page_padding"
-    android:paddingBottom="24dp">
+    android:paddingBottom="@dimen/nav_bottom_clearance">
 
     <LinearLayout
         android:layout_width="match_parent"

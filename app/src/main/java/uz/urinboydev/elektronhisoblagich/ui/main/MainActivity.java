@@ -5,6 +5,7 @@ import android.content.res.ColorStateList;
 import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.animation.OvershootInterpolator;
 import android.widget.ImageButton;
 import android.widget.ImageView;
@@ -38,8 +39,11 @@ public class MainActivity extends BaseActivity implements MainNavigator {
     private View navItemHome;
     private View navItemScan;
     private View navItemTariff;
+    private View fragmentContainer;
     private ImageView ivNavHome;
     private TextView tvNavHome;
+    private ImageView ivNavScan;
+    private TextView tvNavScan;
     private ImageView ivNavTariff;
     private TextView tvNavTariff;
 
@@ -59,6 +63,7 @@ public class MainActivity extends BaseActivity implements MainNavigator {
         setContentView(R.layout.activity_main);
 
         View bottomNavBar = findViewById(R.id.bottomNavBar);
+        fragmentContainer = findViewById(R.id.fragmentContainer);
         applySystemBarInsets(findViewById(R.id.mainRoot), bottomNavBar == null);
         if (bottomNavBar != null) {
             applyBottomNavInsets(bottomNavBar);
@@ -73,6 +78,8 @@ public class MainActivity extends BaseActivity implements MainNavigator {
         navItemTariff = findViewById(R.id.navItemTariff);
         ivNavHome = findViewById(R.id.ivNavHome);
         tvNavHome = findViewById(R.id.tvNavHome);
+        ivNavScan = findViewById(R.id.ivNavScan);
+        tvNavScan = findViewById(R.id.tvNavScan);
         ivNavTariff = findViewById(R.id.ivNavTariff);
         tvNavTariff = findViewById(R.id.tvNavTariff);
 
@@ -97,14 +104,23 @@ public class MainActivity extends BaseActivity implements MainNavigator {
     }
 
     private void applyBottomNavInsets(@NonNull View bottomBar) {
-        final int baseLeft = bottomBar.getPaddingLeft();
-        final int baseTop = bottomBar.getPaddingTop();
-        final int baseRight = bottomBar.getPaddingRight();
-        final int baseBottom = bottomBar.getPaddingBottom();
+        ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) bottomBar.getLayoutParams();
+        final int baseBottomMargin = lp.bottomMargin;
+        final int containerBaseBottom = fragmentContainer != null ? fragmentContainer.getPaddingBottom() : 0;
 
         ViewCompat.setOnApplyWindowInsetsListener(bottomBar, (v, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(baseLeft, baseTop, baseRight, baseBottom + bars.bottom);
+            ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) v.getLayoutParams();
+            params.bottomMargin = baseBottomMargin + bars.bottom;
+            v.setLayoutParams(params);
+            if (fragmentContainer != null) {
+                fragmentContainer.setPadding(
+                        fragmentContainer.getPaddingLeft(),
+                        fragmentContainer.getPaddingTop(),
+                        fragmentContainer.getPaddingRight(),
+                        containerBaseBottom + bars.bottom
+                );
+            }
             return insets;
         });
     }
@@ -189,13 +205,21 @@ public class MainActivity extends BaseActivity implements MainNavigator {
         int muted = ContextCompat.getColor(this, R.color.app_muted);
 
         boolean homeActive = menuId == R.id.nav_home;
+        boolean scanActive = menuId == R.id.nav_scan;
         boolean tariffActive = menuId == R.id.nav_tariff;
 
         navItemHome.setBackgroundResource(homeActive ? R.drawable.bg_nav_pill_active : 0);
+        ivNavHome.setImageResource(homeActive ? R.drawable.ic_nav_home_filled : R.drawable.ic_nav_home);
         ivNavHome.setImageTintList(ColorStateList.valueOf(homeActive ? accent : muted));
         tvNavHome.setTextColor(homeActive ? accent : muted);
 
+        navItemScan.setBackgroundResource(scanActive ? R.drawable.bg_nav_pill_active : 0);
+        ivNavScan.setImageResource(scanActive ? R.drawable.ic_nav_scan_filled : R.drawable.ic_nav_scan);
+        ivNavScan.setImageTintList(ColorStateList.valueOf(scanActive ? accent : muted));
+        tvNavScan.setTextColor(scanActive ? accent : muted);
+
         navItemTariff.setBackgroundResource(tariffActive ? R.drawable.bg_nav_pill_active : 0);
+        ivNavTariff.setImageResource(tariffActive ? R.drawable.ic_nav_tariff_filled : R.drawable.ic_nav_tariff);
         ivNavTariff.setImageTintList(ColorStateList.valueOf(tariffActive ? accent : muted));
         tvNavTariff.setTextColor(tariffActive ? accent : muted);
     }

@@ -31,4 +31,6 @@
     <color name="warn_text">#8F4B00</color>
     <color name="warn_bg">#FFF0D6</color>
     <color name="scanner_cyan">#6EE7FF</color>
+
+    <color name="nav_pill_active">#173B48E0</color>
 </resources>
