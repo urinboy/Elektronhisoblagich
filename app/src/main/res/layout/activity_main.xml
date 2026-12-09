@@ -79,126 +79,119 @@
     </LinearLayout>
 
     <!-- Floating Pill Tab Bar (style A) -->
-    <com.google.android.material.card.MaterialCardView
+    <LinearLayout
         android:id="@+id/bottomNavBar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|center_horizontal"
         android:layout_marginHorizontal="16dp"
         android:layout_marginBottom="14dp"
-        app:cardBackgroundColor="@color/app_card"
-        app:cardCornerRadius="32dp"
-        app:cardElevation="10dp"
-        app:strokeColor="@color/app_line"
-        app:strokeWidth="1dp">
+        android:background="@drawable/bg_bottom_nav_floating"
+        android:baselineAligned="false"
+        android:elevation="10dp"
+        android:orientation="horizontal"
+        android:outlineProvider="background"
+        android:padding="6dp">
 
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:baselineAligned="false"
-            android:orientation="horizontal"
-            android:padding="6dp">
+            android:id="@+id/navItemHome"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_marginEnd="3dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_nav_pill_active"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingHorizontal="6dp">
 
-            <LinearLayout
-                android:id="@+id/navItemHome"
-                android:layout_width="0dp"
-                android:layout_height="52dp"
-                android:layout_marginEnd="3dp"
-                android:layout_weight="1"
-                android:background="@drawable/bg_nav_pill_active"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingHorizontal="6dp">
+            <ImageView
+                android:id="@+id/ivNavHome"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_nav_home_filled"
+                app:tint="@color/app_accent" />
 
-                <ImageView
-                    android:id="@+id/ivNavHome"
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
-                    android:contentDescription="@null"
-                    android:src="@drawable/ic_nav_home_filled"
-                    app:tint="@color/app_accent" />
-
-                <TextView
-                    android:id="@+id/tvNavHome"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:ellipsize="end"
-                    android:fontFamily="@font/onest_semibold"
-                    android:maxLines="1"
-                    android:text="@string/nav_home"
-                    android:textColor="@color/app_accent"
-                    android:textSize="11.5sp" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/navItemScan"
-                android:layout_width="0dp"
-                android:layout_height="52dp"
-                android:layout_marginHorizontal="3dp"
-                android:layout_weight="1"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingHorizontal="6dp">
-
-                <ImageView
-                    android:id="@+id/ivNavScan"
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
-                    android:contentDescription="@null"
-                    android:src="@drawable/ic_nav_scan"
-                    app:tint="@color/app_muted" />
-
-                <TextView
-                    android:id="@+id/tvNavScan"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:ellipsize="end"
-                    android:fontFamily="@font/onest_semibold"
-                    android:maxLines="1"
-                    android:text="@string/nav_scan"
-                    android:textColor="@color/app_muted"
-                    android:textSize="11.5sp" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/navItemTariff"
-                android:layout_width="0dp"
-                android:layout_height="52dp"
-                android:layout_marginStart="3dp"
-                android:layout_weight="1"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingHorizontal="6dp">
-
-                <ImageView
-                    android:id="@+id/ivNavTariff"
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
-                    android:contentDescription="@null"
-                    android:src="@drawable/ic_nav_tariff"
-                    app:tint="@color/app_muted" />
-
-                <TextView
-                    android:id="@+id/tvNavTariff"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:ellipsize="end"
-                    android:fontFamily="@font/onest_semibold"
-                    android:maxLines="1"
-                    android:text="@string/nav_tariff"
-                    android:textColor="@color/app_muted"
-                    android:textSize="11.5sp" />
-            </LinearLayout>
+            <TextView
+                android:id="@+id/tvNavHome"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:fontFamily="@font/onest_semibold"
+                android:maxLines="1"
+                android:text="@string/nav_home"
+                android:textColor="@color/app_accent"
+                android:textSize="11.5sp" />
         </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
+
+        <LinearLayout
+            android:id="@+id/navItemScan"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_marginHorizontal="3dp"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingHorizontal="6dp">
+
+            <ImageView
+                android:id="@+id/ivNavScan"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_nav_scan"
+                app:tint="@color/app_muted" />
+
+            <TextView
+                android:id="@+id/tvNavScan"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:fontFamily="@font/onest_semibold"
+                android:maxLines="1"
+                android:text="@string/nav_scan"
+                android:textColor="@color/app_muted"
+                android:textSize="11.5sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navItemTariff"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_marginStart="3dp"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingHorizontal="6dp">
+
+            <ImageView
+                android:id="@+id/ivNavTariff"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_nav_tariff"
+                app:tint="@color/app_muted" />
+
+            <TextView
+                android:id="@+id/tvNavTariff"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:fontFamily="@font/onest_semibold"
+                android:maxLines="1"
+                android:text="@string/nav_tariff"
+                android:textColor="@color/app_muted"
+                android:textSize="11.5sp" />
+        </LinearLayout>
+    </LinearLayout>
 
 </FrameLayout>
