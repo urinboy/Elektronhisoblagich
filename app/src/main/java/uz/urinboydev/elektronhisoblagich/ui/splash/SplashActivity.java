@@ -20,14 +20,13 @@ import com.google.android.material.progressindicator.LinearProgressIndicator;
 
 import uz.urinboydev.elektronhisoblagich.R;
 import uz.urinboydev.elektronhisoblagich.ui.common.BaseActivity;
-import uz.urinboydev.elektronhisoblagich.ui.common.DrumCounterView;
 import uz.urinboydev.elektronhisoblagich.ui.main.MainActivity;
 import uz.urinboydev.elektronhisoblagich.ui.onboarding.OnboardingActivity;
 
 @SuppressLint("CustomSplashScreen")
 public class SplashActivity extends BaseActivity {
 
-    private static final long SPLASH_DURATION_MS = 2500L;
+    private static final long SPLASH_DURATION_MS = 2400L;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private boolean navigated = false;
@@ -47,43 +46,58 @@ public class SplashActivity extends BaseActivity {
 
         View ringOuter = findViewById(R.id.splashRingOuter);
         View ringInner = findViewById(R.id.splashRingInner);
-        DrumCounterView drum = findViewById(R.id.drumSplash);
+        View brackets = findViewById(R.id.ivSplashBrackets);
+        View meterCard = findViewById(R.id.splashMeterCard);
+        View dotEl = findViewById(R.id.splashDotEl);
+        View dotGas = findViewById(R.id.splashDotGas);
+        View dotWater = findViewById(R.id.splashDotWater);
         View title = findViewById(R.id.tvSplashTitle);
         View subtitle = findViewById(R.id.tvSplashSubtitle);
         LinearProgressIndicator progress = findViewById(R.id.progressSplash);
 
         startRingPulse(ringOuter, ringInner);
 
-        drum.setShowContainerBackground(false);
-        drum.setValue(12655L, true);
-        drum.animate()
+        meterCard.animate()
                 .alpha(1f)
                 .scaleX(1f)
                 .scaleY(1f)
-                .setDuration(550L)
-                .setInterpolator(new OvershootInterpolator(1.3f))
+                .setDuration(480L)
+                .setInterpolator(new OvershootInterpolator(1.25f))
                 .start();
+
+        brackets.animate()
+                .alpha(1f)
+                .scaleX(1f)
+                .scaleY(1f)
+                .setStartDelay(120L)
+                .setDuration(460L)
+                .setInterpolator(new DecelerateInterpolator(2f))
+                .start();
+
+        animateBadgePop(dotEl, 220L);
+        animateBadgePop(dotGas, 310L);
+        animateBadgePop(dotWater, 400L);
 
         title.animate()
                 .alpha(1f)
                 .translationY(0f)
-                .setStartDelay(320L)
-                .setDuration(520L)
+                .setStartDelay(280L)
+                .setDuration(480L)
                 .setInterpolator(new DecelerateInterpolator(2f))
                 .start();
 
         subtitle.animate()
-                .alpha(0.8f)
+                .alpha(0.84f)
                 .translationY(0f)
-                .setStartDelay(500L)
-                .setDuration(520L)
+                .setStartDelay(420L)
+                .setDuration(480L)
                 .setInterpolator(new DecelerateInterpolator(2f))
                 .start();
 
         progress.animate()
                 .alpha(1f)
-                .setStartDelay(550L)
-                .setDuration(350L)
+                .setStartDelay(480L)
+                .setDuration(320L)
                 .start();
 
         ObjectAnimator progressAnim = ObjectAnimator.ofInt(progress, "progress", 0, 100);
@@ -95,9 +109,20 @@ public class SplashActivity extends BaseActivity {
         handler.postDelayed(navigateRunnable, SPLASH_DURATION_MS);
     }
 
+    private void animateBadgePop(View view, long delayMs) {
+        view.animate()
+                .alpha(1f)
+                .scaleX(1f)
+                .scaleY(1f)
+                .setStartDelay(delayMs)
+                .setDuration(340L)
+                .setInterpolator(new OvershootInterpolator(1.8f))
+                .start();
+    }
+
     private void startRingPulse(View outer, View inner) {
-        ObjectAnimator oScaleX = ObjectAnimator.ofFloat(outer, View.SCALE_X, 0.94f, 1.08f);
-        ObjectAnimator oScaleY = ObjectAnimator.ofFloat(outer, View.SCALE_Y, 0.94f, 1.08f);
+        ObjectAnimator oScaleX = ObjectAnimator.ofFloat(outer, View.SCALE_X, 0.94f, 1.07f);
+        ObjectAnimator oScaleY = ObjectAnimator.ofFloat(outer, View.SCALE_Y, 0.94f, 1.07f);
         oScaleX.setRepeatCount(ValueAnimator.INFINITE);
         oScaleX.setRepeatMode(ValueAnimator.REVERSE);
         oScaleY.setRepeatCount(ValueAnimator.INFINITE);

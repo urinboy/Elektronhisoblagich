@@ -20,7 +20,7 @@
     <style name="Theme.ElektronHisoblagich" parent="Base.Theme.ElektronHisoblagich" />
 
     <style name="Theme.ElektronHisoblagich.Splash" parent="Theme.ElektronHisoblagich">
-        <item name="android:windowBackground">@color/app_hero</item>
+        <item name="android:windowBackground">@drawable/bg_splash_gradient</item>
         <item name="android:windowLightStatusBar">false</item>
     </style>
 

@@ -20,6 +20,7 @@
     <string name="title_confirm">Tasdiqlash</string>
 
     <!-- Splash & Onboarding -->
+    <string name="splash_sample_digits" translatable="false">2027</string>
     <string name="splash_subtitle">Bir surat bilan to\'lovni biling</string>
     <string name="choose_language_title">Tilni tanlang</string>
     <string name="btn_continue">Davom etish</string>

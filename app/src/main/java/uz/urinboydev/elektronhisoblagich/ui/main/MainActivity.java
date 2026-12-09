@@ -28,13 +28,15 @@ import uz.urinboydev.elektronhisoblagich.R;
 import uz.urinboydev.elektronhisoblagich.data.AppPreferences;
 import uz.urinboydev.elektronhisoblagich.ui.common.AppBottomSheet;
 import uz.urinboydev.elektronhisoblagich.ui.common.BaseActivity;
+import uz.urinboydev.elektronhisoblagich.ui.common.LocaleHelper;
 import uz.urinboydev.elektronhisoblagich.ui.scanner.ScannerActivity;
 
 public class MainActivity extends BaseActivity implements MainNavigator {
 
     private ImageButton btnTopBack;
     private TextView tvTopTitle;
-    private TextView btnLanguage;
+    private View btnLanguage;
+    private ImageView ivTopLanguageFlag;
 
     private View navItemHome;
     private View navItemScan;
@@ -72,6 +74,7 @@ public class MainActivity extends BaseActivity implements MainNavigator {
         btnTopBack = findViewById(R.id.btnTopBack);
         tvTopTitle = findViewById(R.id.tvTopTitle);
         btnLanguage = findViewById(R.id.btnLanguage);
+        ivTopLanguageFlag = findViewById(R.id.ivTopLanguageFlag);
 
         navItemHome = findViewById(R.id.navItemHome);
         navItemScan = findViewById(R.id.navItemScan);
@@ -126,7 +129,7 @@ public class MainActivity extends BaseActivity implements MainNavigator {
     }
 
     private void setupLanguageButton() {
-        updateLanguageLabel();
+        updateLanguageFlag();
         btnLanguage.setOnClickListener(v ->
                 AppBottomSheet.showLanguagePicker(this, appPreferences.getLanguage(), newLang -> {
                     if (!newLang.equals(appPreferences.getLanguage())) {
@@ -136,15 +139,9 @@ public class MainActivity extends BaseActivity implements MainNavigator {
                 }));
     }
 
-    private void updateLanguageLabel() {
-        String lang = appPreferences.getLanguage();
-        if (AppPreferences.LANG_KAA.equals(lang)) {
-            btnLanguage.setText("KAA");
-        } else if (AppPreferences.LANG_RU.equals(lang)) {
-            btnLanguage.setText("RU");
-        } else {
-            btnLanguage.setText("UZ");
-        }
+    private void updateLanguageFlag() {
+        ivTopLanguageFlag.setImageResource(
+                LocaleHelper.getFlagDrawableRes(appPreferences.getLanguage()));
     }
 
     private void setupThemeButton() {

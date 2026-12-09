@@ -9,7 +9,7 @@ import android.view.ViewGroup;
 import android.view.animation.DecelerateInterpolator;
 import android.view.animation.OvershootInterpolator;
 import android.widget.FrameLayout;
-import android.widget.TextView;
+import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -43,9 +43,12 @@ public class OnboardingActivity extends BaseActivity {
     private MaterialCardView cardUz;
     private MaterialCardView cardKaa;
     private MaterialCardView cardRu;
-    private TextView codeUz;
-    private TextView codeKaa;
-    private TextView codeRu;
+    private MaterialCardView flagUz;
+    private MaterialCardView flagKaa;
+    private MaterialCardView flagRu;
+    private ImageView checkUz;
+    private ImageView checkKaa;
+    private ImageView checkRu;
 
     private ViewPager2 viewPager;
     private MaterialButton btnPrev;
@@ -97,9 +100,12 @@ public class OnboardingActivity extends BaseActivity {
         cardUz = findViewById(R.id.cardLangUz);
         cardKaa = findViewById(R.id.cardLangKaa);
         cardRu = findViewById(R.id.cardLangRu);
-        codeUz = findViewById(R.id.tvLangCodeUz);
-        codeKaa = findViewById(R.id.tvLangCodeKaa);
-        codeRu = findViewById(R.id.tvLangCodeRu);
+        flagUz = findViewById(R.id.flagLangCardUz);
+        flagKaa = findViewById(R.id.flagLangCardKaa);
+        flagRu = findViewById(R.id.flagLangCardRu);
+        checkUz = findViewById(R.id.ivLangCheckUz);
+        checkKaa = findViewById(R.id.ivLangCheckKaa);
+        checkRu = findViewById(R.id.ivLangCheckRu);
 
         cardUz.setOnClickListener(v -> selectLanguage(cardUz, AppPreferences.LANG_UZ));
         cardKaa.setOnClickListener(v -> selectLanguage(cardKaa, AppPreferences.LANG_KAA));
@@ -184,18 +190,25 @@ public class OnboardingActivity extends BaseActivity {
 
     private void updateLanguageCards() {
         String lang = appPreferences.getLanguage();
-        styleLanguageCard(cardUz, codeUz, AppPreferences.LANG_UZ.equals(lang));
-        styleLanguageCard(cardKaa, codeKaa, AppPreferences.LANG_KAA.equals(lang));
-        styleLanguageCard(cardRu, codeRu, AppPreferences.LANG_RU.equals(lang));
+        styleLanguageCard(cardUz, flagUz, checkUz, AppPreferences.LANG_UZ.equals(lang));
+        styleLanguageCard(cardKaa, flagKaa, checkKaa, AppPreferences.LANG_KAA.equals(lang));
+        styleLanguageCard(cardRu, flagRu, checkRu, AppPreferences.LANG_RU.equals(lang));
     }
 
-    private void styleLanguageCard(MaterialCardView card, TextView code, boolean selected) {
+    private void styleLanguageCard(MaterialCardView card,
+                                   MaterialCardView flagCard,
+                                   ImageView checkIcon,
+                                   boolean selected) {
         float density = getResources().getDisplayMetrics().density;
-        int strokeColor = ContextCompat.getColor(this, selected ? R.color.app_accent : R.color.app_line);
-        int textColor = ContextCompat.getColor(this, selected ? R.color.app_accent : R.color.app_muted);
-        card.setStrokeColor(strokeColor);
+        int accent = ContextCompat.getColor(this, R.color.app_accent);
+        int line = ContextCompat.getColor(this, R.color.app_line);
+        int soft = ContextCompat.getColor(this, R.color.app_soft);
+        int pillActive = ContextCompat.getColor(this, R.color.nav_pill_active);
+        card.setStrokeColor(selected ? accent : line);
         card.setStrokeWidth(Math.round((selected ? 2f : 1f) * density));
-        code.setTextColor(textColor);
+        card.setCardBackgroundColor(selected ? pillActive : soft);
+        flagCard.setStrokeColor(selected ? accent : line);
+        checkIcon.setVisibility(selected ? View.VISIBLE : View.GONE);
     }
 
     private void showStep(int step, boolean animate) {

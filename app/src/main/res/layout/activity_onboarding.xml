@@ -52,7 +52,7 @@
                         android:layout_marginBottom="12dp"
                         android:clickable="true"
                         android:focusable="true"
-                        app:cardBackgroundColor="@color/app_soft"
+                        app:cardBackgroundColor="@color/nav_pill_active"
                         app:cardCornerRadius="18dp"
                         app:cardElevation="0dp"
                         app:strokeColor="@color/app_accent"
@@ -65,23 +65,41 @@
                             android:orientation="horizontal"
                             android:paddingHorizontal="18dp">
 
+                            <com.google.android.material.card.MaterialCardView
+                                android:id="@+id/flagLangCardUz"
+                                android:layout_width="42dp"
+                                android:layout_height="28dp"
+                                app:cardBackgroundColor="@android:color/transparent"
+                                app:cardCornerRadius="7dp"
+                                app:cardElevation="0dp"
+                                app:strokeColor="@color/app_accent"
+                                app:strokeWidth="1dp">
+
+                                <ImageView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:contentDescription="@null"
+                                    android:scaleType="centerCrop"
+                                    android:src="@drawable/flag_uz" />
+                            </com.google.android.material.card.MaterialCardView>
+
                             <TextView
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
+                                android:layout_marginHorizontal="14dp"
                                 android:layout_weight="1"
                                 android:fontFamily="@font/onest_semibold"
                                 android:text="O'zbekcha"
                                 android:textColor="@color/app_ink"
                                 android:textSize="16sp" />
 
-                            <TextView
-                                android:id="@+id/tvLangCodeUz"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="@font/martian_mono_bold"
-                                android:text="UZ"
-                                android:textColor="@color/app_accent"
-                                android:textSize="13sp" />
+                            <ImageView
+                                android:id="@+id/ivLangCheckUz"
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:contentDescription="@null"
+                                android:src="@drawable/ic_check"
+                                app:tint="@color/app_accent" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
@@ -105,23 +123,42 @@
                             android:orientation="horizontal"
                             android:paddingHorizontal="18dp">
 
+                            <com.google.android.material.card.MaterialCardView
+                                android:id="@+id/flagLangCardKaa"
+                                android:layout_width="42dp"
+                                android:layout_height="28dp"
+                                app:cardBackgroundColor="@android:color/transparent"
+                                app:cardCornerRadius="7dp"
+                                app:cardElevation="0dp"
+                                app:strokeColor="@color/app_line"
+                                app:strokeWidth="1dp">
+
+                                <ImageView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:contentDescription="@null"
+                                    android:scaleType="centerCrop"
+                                    android:src="@drawable/flag_kaa" />
+                            </com.google.android.material.card.MaterialCardView>
+
                             <TextView
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
+                                android:layout_marginHorizontal="14dp"
                                 android:layout_weight="1"
                                 android:fontFamily="@font/onest_semibold"
                                 android:text="Qaraqalpaqsha"
                                 android:textColor="@color/app_ink"
                                 android:textSize="16sp" />
 
-                            <TextView
-                                android:id="@+id/tvLangCodeKaa"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="@font/martian_mono_bold"
-                                android:text="KAA"
-                                android:textColor="@color/app_muted"
-                                android:textSize="13sp" />
+                            <ImageView
+                                android:id="@+id/ivLangCheckKaa"
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:contentDescription="@null"
+                                android:src="@drawable/ic_check"
+                                android:visibility="gone"
+                                app:tint="@color/app_accent" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
@@ -144,23 +181,42 @@
                             android:orientation="horizontal"
                             android:paddingHorizontal="18dp">
 
+                            <com.google.android.material.card.MaterialCardView
+                                android:id="@+id/flagLangCardRu"
+                                android:layout_width="42dp"
+                                android:layout_height="28dp"
+                                app:cardBackgroundColor="@android:color/transparent"
+                                app:cardCornerRadius="7dp"
+                                app:cardElevation="0dp"
+                                app:strokeColor="@color/app_line"
+                                app:strokeWidth="1dp">
+
+                                <ImageView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:contentDescription="@null"
+                                    android:scaleType="centerCrop"
+                                    android:src="@drawable/flag_ru" />
+                            </com.google.android.material.card.MaterialCardView>
+
                             <TextView
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
+                                android:layout_marginHorizontal="14dp"
                                 android:layout_weight="1"
                                 android:fontFamily="@font/onest_semibold"
                                 android:text="Русский"
                                 android:textColor="@color/app_ink"
                                 android:textSize="16sp" />
 
-                            <TextView
-                                android:id="@+id/tvLangCodeRu"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="@font/martian_mono_bold"
-                                android:text="RU"
-                                android:textColor="@color/app_muted"
-                                android:textSize="13sp" />
+                            <ImageView
+                                android:id="@+id/ivLangCheckRu"
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:contentDescription="@null"
+                                android:src="@drawable/ic_check"
+                                android:visibility="gone"
+                                app:tint="@color/app_accent" />
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
                 </LinearLayout>

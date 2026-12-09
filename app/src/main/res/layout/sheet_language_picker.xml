@@ -47,16 +47,23 @@
             android:orientation="horizontal"
             android:paddingHorizontal="16dp">
 
-            <TextView
-                android:id="@+id/tvCodeUz"
-                android:layout_width="44dp"
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/flagCardUz"
+                android:layout_width="42dp"
                 android:layout_height="28dp"
-                android:background="@drawable/bg_chip"
-                android:fontFamily="@font/martian_mono_bold"
-                android:gravity="center"
-                android:text="UZ"
-                android:textColor="@color/app_muted"
-                android:textSize="11.5sp" />
+                app:cardBackgroundColor="@android:color/transparent"
+                app:cardCornerRadius="7dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/app_line"
+                app:strokeWidth="1dp">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/flag_uz" />
+            </com.google.android.material.card.MaterialCardView>
 
             <TextView
                 android:id="@+id/tvNameUz"
@@ -101,16 +108,23 @@
             android:orientation="horizontal"
             android:paddingHorizontal="16dp">
 
-            <TextView
-                android:id="@+id/tvCodeKaa"
-                android:layout_width="44dp"
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/flagCardKaa"
+                android:layout_width="42dp"
                 android:layout_height="28dp"
-                android:background="@drawable/bg_chip"
-                android:fontFamily="@font/martian_mono_bold"
-                android:gravity="center"
-                android:text="KAA"
-                android:textColor="@color/app_muted"
-                android:textSize="11.5sp" />
+                app:cardBackgroundColor="@android:color/transparent"
+                app:cardCornerRadius="7dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/app_line"
+                app:strokeWidth="1dp">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/flag_kaa" />
+            </com.google.android.material.card.MaterialCardView>
 
             <TextView
                 android:id="@+id/tvNameKaa"
@@ -154,16 +168,23 @@
             android:orientation="horizontal"
             android:paddingHorizontal="16dp">
 
-            <TextView
-                android:id="@+id/tvCodeRu"
-                android:layout_width="44dp"
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/flagCardRu"
+                android:layout_width="42dp"
                 android:layout_height="28dp"
-                android:background="@drawable/bg_chip"
-                android:fontFamily="@font/martian_mono_bold"
-                android:gravity="center"
-                android:text="RU"
-                android:textColor="@color/app_muted"
-                android:textSize="11.5sp" />
+                app:cardBackgroundColor="@android:color/transparent"
+                app:cardCornerRadius="7dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/app_line"
+                app:strokeWidth="1dp">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/flag_ru" />
+            </com.google.android.material.card.MaterialCardView>
 
             <TextView
                 android:id="@+id/tvNameRu"

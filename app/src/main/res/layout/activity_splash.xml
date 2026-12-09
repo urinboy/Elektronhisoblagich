@@ -4,7 +4,7 @@
     android:id="@+id/splashRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/app_hero"
+    android:background="@drawable/bg_splash_gradient"
     android:clickable="true"
     android:focusable="true"
     android:padding="24dp">
@@ -12,25 +12,27 @@
     <!-- Decorative Animated Rings -->
     <View
         android:id="@+id/splashRingOuter"
-        android:layout_width="340dp"
-        android:layout_height="340dp"
-        android:alpha="0.4"
+        android:layout_width="320dp"
+        android:layout_height="320dp"
+        android:alpha="0.42"
         android:background="@drawable/bg_splash_ring"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.44" />
 
     <View
         android:id="@+id/splashRingInner"
-        android:layout_width="220dp"
-        android:layout_height="220dp"
-        android:alpha="0.25"
+        android:layout_width="210dp"
+        android:layout_height="210dp"
+        android:alpha="0.28"
         android:background="@drawable/bg_splash_ring"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.44" />
 
     <LinearLayout
         android:layout_width="wrap_content"
@@ -42,19 +44,126 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <uz.urinboydev.elektronhisoblagich.ui.common.DrumCounterView
-            android:id="@+id/drumSplash"
-            android:layout_width="244dp"
-            android:layout_height="62dp"
-            android:alpha="0"
-            android:scaleX="0.88"
-            android:scaleY="0.88" />
+        <!-- Concept 2 Smart Meter Scanner Emblem -->
+        <FrameLayout
+            android:id="@+id/splashEmblem"
+            android:layout_width="156dp"
+            android:layout_height="156dp"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
+            <ImageView
+                android:id="@+id/ivSplashBrackets"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:alpha="0"
+                android:contentDescription="@null"
+                android:scaleX="1.12"
+                android:scaleY="1.12"
+                android:src="@drawable/bg_splash_scanner_brackets" />
+
+            <LinearLayout
+                android:id="@+id/splashMeterCard"
+                android:layout_width="132dp"
+                android:layout_height="132dp"
+                android:layout_gravity="center"
+                android:alpha="0"
+                android:background="@drawable/bg_splash_meter_card"
+                android:elevation="12dp"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingHorizontal="14dp"
+                android:scaleX="0.86"
+                android:scaleY="0.86">
+
+                <FrameLayout
+                    android:layout_width="104dp"
+                    android:layout_height="46dp"
+                    android:background="@drawable/bg_splash_display_window">
+
+                    <TextView
+                        android:id="@+id/tvSplashDigits"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:fontFamily="@font/martian_mono_bold"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.06"
+                        android:text="@string/splash_sample_digits"
+                        android:textColor="@color/white"
+                        android:textSize="24sp" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <FrameLayout
+                        android:id="@+id/splashDotEl"
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:alpha="0"
+                        android:background="@drawable/bg_circle_solid"
+                        android:backgroundTint="#F59E0B"
+                        android:scaleX="0.5"
+                        android:scaleY="0.5">
+
+                        <ImageView
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_splash_bolt" />
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/splashDotGas"
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:layout_marginHorizontal="10dp"
+                        android:alpha="0"
+                        android:background="@drawable/bg_circle_solid"
+                        android:backgroundTint="#A855F7"
+                        android:scaleX="0.5"
+                        android:scaleY="0.5">
+
+                        <ImageView
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_splash_flame" />
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/splashDotWater"
+                        android:layout_width="26dp"
+                        android:layout_height="26dp"
+                        android:alpha="0"
+                        android:background="@drawable/bg_circle_solid"
+                        android:backgroundTint="#22D3EE"
+                        android:scaleX="0.5"
+                        android:scaleY="0.5">
+
+                        <ImageView
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_splash_water" />
+                    </FrameLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </FrameLayout>
 
         <TextView
             android:id="@+id/tvSplashTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="22dp"
+            android:layout_marginTop="24dp"
             android:alpha="0"
             android:fontFamily="@font/onest_bold"
             android:letterSpacing="-0.03"
@@ -72,7 +181,7 @@
             android:fontFamily="@font/onest_regular"
             android:gravity="center"
             android:text="@string/splash_subtitle"
-            android:textColor="@color/white"
+            android:textColor="#D7DEF8"
             android:textSize="16sp"
             android:translationY="18dp" />
 
@@ -80,11 +189,11 @@
             android:id="@+id/progressSplash"
             android:layout_width="128dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="26dp"
             android:alpha="0"
             android:max="100"
             app:indicatorColor="#8B96FF"
-            app:trackColor="#26FFFFFF"
+            app:trackColor="#2DFFFFFF"
             app:trackCornerRadius="4dp"
             app:trackThickness="4dp" />
 

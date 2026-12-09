@@ -3,6 +3,7 @@ package uz.urinboydev.elektronhisoblagich.ui.common;
 import android.content.Context;
 import android.content.res.Configuration;
 
+import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
@@ -16,6 +17,17 @@ import uz.urinboydev.elektronhisoblagich.model.MeterHelper;
 public final class LocaleHelper {
 
     private LocaleHelper() {
+    }
+
+    @DrawableRes
+    public static int getFlagDrawableRes(@Nullable String lang) {
+        if (AppPreferences.LANG_KAA.equals(lang)) {
+            return R.drawable.flag_kaa;
+        }
+        if (AppPreferences.LANG_RU.equals(lang)) {
+            return R.drawable.flag_ru;
+        }
+        return R.drawable.flag_uz;
     }
 
     @NonNull
