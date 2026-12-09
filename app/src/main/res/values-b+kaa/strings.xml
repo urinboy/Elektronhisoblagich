@@ -4,14 +4,13 @@
 
     <!-- Navigation & Top Bar -->
     <string name="nav_home">Bas bet</string>
+    <string name="nav_tariff">Tarifler</string>
     <string name="nav_scan">Skaner</string>
-    <string name="nav_tariff">Tarif</string>
     <string name="nav_author">Avtor</string>
+    <string name="nav_settings">Sazlawlar</string>
     <string name="offline_badge">Oflayn</string>
     <string name="cd_back">Artqa</string>
     <string name="cd_theme">Jaqtı hám qarańǵı rejim</string>
-    <string name="cd_language">Til</string>
-    <string name="cd_settings">Sazlawlar</string>
 
     <!-- Titles -->
     <string name="title_meters">Esaplaǵıshlar</string>

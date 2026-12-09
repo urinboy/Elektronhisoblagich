@@ -7,7 +7,7 @@
     android:background="@color/app_bg"
     android:orientation="horizontal">
 
-    <!-- Tablet Sidebar matching HTML prototype -->
+    <!-- Tablet Sidebar -->
     <LinearLayout
         android:layout_width="228dp"
         android:layout_height="match_parent"
@@ -58,36 +58,6 @@
         </LinearLayout>
 
         <LinearLayout
-            android:id="@+id/navItemScan"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginBottom="6dp"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingHorizontal="14dp">
-
-            <ImageView
-                android:id="@+id/ivNavScan"
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:contentDescription="@null"
-                android:src="@drawable/ic_nav_scan"
-                app:tint="@color/app_muted" />
-
-            <TextView
-                android:id="@+id/tvNavScan"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:fontFamily="@font/onest_semibold"
-                android:text="@string/nav_scan"
-                android:textColor="@color/app_muted"
-                android:textSize="14.5sp" />
-        </LinearLayout>
-
-        <LinearLayout
             android:id="@+id/navItemTariff"
             android:layout_width="match_parent"
             android:layout_height="52dp"
@@ -118,9 +88,40 @@
         </LinearLayout>
 
         <LinearLayout
+            android:id="@+id/navItemScan"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginBottom="6dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="14dp">
+
+            <ImageView
+                android:id="@+id/ivNavScan"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_nav_scan"
+                app:tint="@color/app_muted" />
+
+            <TextView
+                android:id="@+id/tvNavScan"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:fontFamily="@font/onest_semibold"
+                android:text="@string/nav_scan"
+                android:textColor="@color/app_muted"
+                android:textSize="14.5sp" />
+        </LinearLayout>
+
+        <LinearLayout
             android:id="@+id/navItemAuthor"
             android:layout_width="match_parent"
             android:layout_height="52dp"
+            android:layout_marginBottom="6dp"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center_vertical"
@@ -142,6 +143,35 @@
                 android:layout_marginStart="12dp"
                 android:fontFamily="@font/onest_semibold"
                 android:text="@string/nav_author"
+                android:textColor="@color/app_muted"
+                android:textSize="14.5sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navItemSettings"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="14dp">
+
+            <ImageView
+                android:id="@+id/ivNavSettings"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_nav_settings"
+                app:tint="@color/app_muted" />
+
+            <TextView
+                android:id="@+id/tvNavSettings"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:fontFamily="@font/onest_semibold"
+                android:text="@string/nav_settings"
                 android:textColor="@color/app_muted"
                 android:textSize="14.5sp" />
         </LinearLayout>
@@ -217,48 +247,6 @@
                 android:text="@string/offline_badge"
                 android:textColor="@color/app_muted"
                 android:textSize="12sp" />
-
-            <FrameLayout
-                android:id="@+id/btnLanguage"
-                android:layout_width="46dp"
-                android:layout_height="44dp"
-                android:layout_marginStart="10dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:clickable="true"
-                android:contentDescription="@string/cd_language"
-                android:focusable="true">
-
-                <ImageView
-                    android:id="@+id/ivTopLanguageFlag"
-                    android:layout_width="38dp"
-                    android:layout_height="24dp"
-                    android:layout_gravity="center"
-                    android:contentDescription="@null"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/flag_uz" />
-            </FrameLayout>
-
-            <ImageButton
-                android:id="@+id/btnTheme"
-                android:layout_width="44dp"
-                android:layout_height="44dp"
-                android:layout_marginStart="10dp"
-                android:background="@drawable/bg_icon_button"
-                android:contentDescription="@string/cd_theme"
-                android:padding="11dp"
-                android:src="@drawable/ic_theme"
-                app:tint="@color/app_ink" />
-
-            <ImageButton
-                android:id="@+id/btnSettings"
-                android:layout_width="44dp"
-                android:layout_height="44dp"
-                android:layout_marginStart="10dp"
-                android:background="@drawable/bg_icon_button"
-                android:contentDescription="@string/cd_settings"
-                android:padding="11dp"
-                android:src="@drawable/ic_settings"
-                app:tint="@color/app_ink" />
         </LinearLayout>
 
         <FrameLayout

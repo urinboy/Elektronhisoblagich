@@ -203,7 +203,7 @@ public class SettingsFragment extends Fragment {
     public void onResume() {
         super.onResume();
         if (navigator != null) {
-            navigator.updateTopBar(getString(R.string.title_settings), true);
+            navigator.updateTopBar(getString(R.string.title_settings), false);
         }
         refreshAppearanceState();
         refreshOcrMethodState();

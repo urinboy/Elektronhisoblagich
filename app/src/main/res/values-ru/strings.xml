@@ -4,14 +4,13 @@
 
     <!-- Navigation & Top Bar -->
     <string name="nav_home">Главная</string>
+    <string name="nav_tariff">Тарифы</string>
     <string name="nav_scan">Сканер</string>
-    <string name="nav_tariff">Тариф</string>
     <string name="nav_author">Автор</string>
+    <string name="nav_settings">Настройки</string>
     <string name="offline_badge">Офлайн</string>
     <string name="cd_back">Назад</string>
     <string name="cd_theme">Светлая и тёмная тема</string>
-    <string name="cd_language">Язык</string>
-    <string name="cd_settings">Настройки</string>
 
     <!-- Titles -->
     <string name="title_meters">Счётчики</string>

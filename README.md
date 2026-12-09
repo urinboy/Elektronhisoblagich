@@ -73,7 +73,7 @@ Tadqiqot savoli: suratni oldindan tayyorlash tanish aniqligini qanchaga oshiradi
 - **A usul:** to'liq surat to'g'ridan-to'g'ri ML Kit'ga beriladi.
 - **B usul:** surat ramka bo'yicha kesiladi, kontrasti oshiriladi va raqam qoidalari bilan saralanadi.
 
-Rejim **Sozlamalar** (yuqori o'ng burchakdagi tishli g'ildirak) yoki **Skaner** bo'limidan ochiladi. Har bir surat ikkala usulda sinaladi. Haqiqiy qiymat, hisoblagich turi (mexanik yoki elektron) va yorug'lik qo'lda belgilanadi.
+Rejim pastki navigatsiyadagi **Sozlamalar** yoki **Skaner** bo'limidan ochiladi. Har bir surat ikkala usulda sinaladi. Haqiqiy qiymat, hisoblagich turi (mexanik yoki elektron) va yorug'lik qo'lda belgilanadi.
 
 Reja: 2 tur × 2 yorug'lik × 10 = 40 ta surat.
 

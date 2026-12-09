@@ -5,10 +5,11 @@ Loyiha [Semantic Versioning (SemVer)](https://semver.org/) tamoyili asosida vers
 ## [Kutilmoqda / Unreleased]
 
 ### Qo'shildi
-- **Sozlamalar (`SettingsFragment`) bo'limi:** `MainActivity` yuqori paneliga tishli g'ildirak (`btnSettings`) tugmasi qo'shildi.
+- **Sozlamalar (`SettingsFragment`) bo'limi:** suzuvchi pastki navigatsiya paneli hamda planshet yon paneliga 5-bo'lim sifatida (`Bosh sahifa · Tariflar · Skaner · Muallif · Sozlamalar`) qo'shildi; simmetrik `ic_nav_settings` / `ic_nav_settings_filled` ikonkasi chizildi.
 - **Ko'rinish, skaner va ma'lumotlar boshqaruvi:** til tanlash, 3 bosqichli mavzu (`Tizim` / `Yorug'` / `Qorong'i`), sukut bo'yicha OCR usuli (`Usul B` / `Usul A`), hisob raqamlarini avtomatik yashirish tugmasi, oflayn JSON zaxira eksport/import (`MeterBackupHelper`), saqlangan ko'rsatkich suratlarini tozalash va tanishtiruvni (`OnboardingActivity`) qayta ko'rish qo'shildi.
 
 ### Yangilandi
+- **Soddalashtirilgan yuqori panel (Top Bar):** `MainActivity` yuqori o'ng burchagidan bayroq (`btnLanguage`), mavzu (`btnTheme`) va sozlamalar (`btnSettings`) tugmalari olib tashlandi; ular `SettingsFragment` ichida jamlandi.
 - **Tarif ekrani tartibi:** `Tajriba rejimi (A/B)` va `Namuna ma'lumotni tiklash` amallari `TarifFragment` dan `SettingsFragment` ga ko'chirildi.
 
 ## [1.3.0] — 2026-12-09 (`versionCode = 4`)
