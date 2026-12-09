@@ -127,6 +127,33 @@
     }
     .gh-pill:hover { background: var(--surface); }
     .gh-pill svg { width: 17px; height: 17px; }
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: 99px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 9px;
+      border-radius: 99px;
+      line-height: 1;
+    }
+    .lang-btn[aria-pressed="true"] {
+      background: var(--play);
+      color: #ffffff;
+    }
+    @media (max-width: 520px) {
+      .gh-pill span { display: none; }
+      .gh-pill { padding: 0 10px; }
+    }
 
     /* App Header (Play Market Hero) */
     .app-header {
@@ -581,9 +608,14 @@
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M3.6 2.3a1.5 1.5 0 0 0-.6 1.2v17a1.5 1.5 0 0 0 .6 1.2l.1.1 9.5-9.5v-.2L3.7 2.2l-.1.1zm12.8 12.9-3.2-3.2v-.2l3.2-3.2.1.1 3.8 2.1c1.1.6 1.1 1.6 0 2.2l-3.8 2.1-.1.1z"/>
         </svg>
-        <span>Ilovalar · Elektron hisoblagich</span>
+        <span data-i18n="nav_brand">Ilovalar · Elektron hisoblagich</span>
       </div>
       <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Tilni tanlash">
+          <button class="lang-btn" type="button" data-lang="uz" aria-pressed="true">O‘Z</button>
+          <button class="lang-btn" type="button" data-lang="kaa" aria-pressed="false">QAA</button>
+          <button class="lang-btn" type="button" data-lang="ru" aria-pressed="false">РУ</button>
+        </div>
         <a class="gh-pill" href="https://github.com/urinboy/Elektronhisoblagich" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 2A10 10 0 0 0 8.8 21.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.2-.4-1.3.1-2.6 0 0 .9-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.3.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/>
@@ -632,28 +664,28 @@
           </svg>
         </div>
         <div class="app-title-box">
-          <h1>Elektron hisoblagich</h1>
+          <h1 data-i18n="app_title">Elektron hisoblagich</h1>
           <a class="dev-name" href="https://github.com/urinboy/Elektronhisoblagich" target="_blank" rel="noopener noreferrer">Tursunboyev O‘rinboy · MM103-TAT-26</a>
-          <div class="dev-sub">v1.4.0 · Reklamasiz · 100% Oflayn · O‘zbek / Qaraqalpaq / Русский</div>
+          <div class="dev-sub" data-i18n="dev_sub">v1.4.0 · Reklamasiz · 100% Oflayn · O‘zbek / Qaraqalpaq / Русский</div>
         </div>
       </div>
 
       <div class="metrics">
         <div class="metric">
           <strong>v1.4.0</strong>
-          <span>So‘nggi versiya</span>
+          <span data-i18n="m_ver">So‘nggi versiya</span>
         </div>
         <div class="metric">
-          <strong>52.2 MB</strong>
-          <span>APK fayl hajmi</span>
+          <strong data-i18n="m_size_val">52.2 MB</strong>
+          <span data-i18n="m_size">APK fayl hajmi</span>
         </div>
         <div class="metric">
           <strong>API 24+</strong>
-          <span>Android 7.0 va yuqori</span>
+          <span data-i18n="m_os">Android 7.0 va yuqori</span>
         </div>
         <div class="metric">
           <strong>100%</strong>
-          <span>Internetsiz ishlaydi</span>
+          <span data-i18n="m_offline">Internetsiz ishlaydi</span>
         </div>
       </div>
 
@@ -662,13 +694,13 @@
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
           </svg>
-          <span>O‘rnatish (APK v1.4.0)</span>
+          <span data-i18n="cta_install">O‘rnatish (APK v1.4.0)</span>
         </a>
         <a class="btn-outline" href="https://github.com/urinboy/Elektronhisoblagich" target="_blank" rel="noopener noreferrer">
-          <span>GitHub manba kodi</span>
+          <span data-i18n="cta_github">GitHub manba kodi</span>
         </a>
         <a class="btn-outline" href="TZ%20Elektron%20hisoblagich%20mobil%20ilovasi.md" data-open-tz="true">
-          <span>Texnik topshiriq (TZ)</span>
+          <span data-i18n="cta_tz">Texnik topshiriq (TZ)</span>
         </a>
       </div>
 
@@ -676,110 +708,110 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>
         </svg>
-        <span>APK Android 7.0+ qurilmalarga bevosita o‘rnatiladi. Skrinshotlarni surib ko‘ring yoki kattalashtirish uchun bosing.</span>
+        <span data-i18n="compat_note">APK Android 7.0+ qurilmalarga bevosita o‘rnatiladi. Skrinshotlarni surib ko‘ring yoki kattalashtirish uchun bosing.</span>
       </div>
     </section>
 
     <section class="sec">
       <div class="sec-title">
-        <h2>Ilovadan haqiqiy ekranlar</h2>
-        <span class="sec-sub">7 ta ekran · Kattalashtirish uchun bosing →</span>
+        <h2 data-i18n="sec_screens">Ilovadan haqiqiy ekranlar</h2>
+        <span class="sec-sub" data-i18n="sec_screens_sub">7 ta ekran · Kattalashtirish uchun bosing →</span>
       </div>
 
       <div class="screens-rail" id="screensRail">
-        <button class="phone-frame" type="button" data-src="images/01-home.png" data-caption="1. Asosiy ekran — Split-Flap barabanli hisoblagichlar">
+        <button class="phone-frame" type="button" data-src="images/01-home.png" data-caption="1. Asosiy ekran — Split-Flap barabanli hisoblagichlar" data-cap-uz="1. Asosiy ekran — Split-Flap barabanli hisoblagichlar" data-cap-kaa="1. Tiykarǵı ekran — Split-Flap barabanlı esaplaǵıshlar" data-cap-ru="1. Главный экран — счётчики с барабаном Split-Flap">
           <span class="phone-screen">
             <img src="images/01-home.png" alt="Elektron hisoblagich asosiy ekrani — jami summa, guruh filtrlari va Split-Flap barabanli kartalar" loading="lazy">
           </span>
-          <span class="phone-caption">1. Asosiy ekran</span>
+          <span class="phone-caption" data-i18n="cap_1">1. Asosiy ekran</span>
         </button>
 
-        <button class="phone-frame" type="button" data-src="images/02-history.png" data-caption="2. Tarix — oylik sarf grafigi va suratli yozuvlar">
+        <button class="phone-frame" type="button" data-src="images/02-history.png" data-caption="2. Tarix — oylik sarf grafigi va suratli yozuvlar" data-cap-uz="2. Tarix — oylik sarf grafigi va suratli yozuvlar" data-cap-kaa="2. Tariyx — aylıq sarıp grafigi hám súwretli jazıwlar" data-cap-ru="2. История — график расхода и фото показаний">
           <span class="phone-screen">
             <img src="images/02-history.png" alt="Hisoblagich ko‘rsatkichlari tarixi — oylik sarf ustunli grafigi va saqlangan suratlar" loading="lazy">
           </span>
-          <span class="phone-caption">2. Grafikli tarix</span>
+          <span class="phone-caption" data-i18n="cap_2">2. Grafikli tarix</span>
         </button>
 
-        <button class="phone-frame" type="button" data-src="images/03-scanner.png" data-caption="3. Skaner — CameraX va ML Kit OCR (Usul A / Usul B)">
+        <button class="phone-frame" type="button" data-src="images/03-scanner.png" data-caption="3. Skaner — CameraX va ML Kit OCR (Usul A / Usul B)" data-cap-uz="3. Skaner — CameraX va ML Kit OCR (Usul A / Usul B)" data-cap-kaa="3. Skaner — CameraX hám ML Kit OCR (A / B usılı)" data-cap-ru="3. Сканер — CameraX и ML Kit OCR (Метод A / Метод B)">
           <span class="phone-screen">
             <img src="images/03-scanner.png" alt="CameraX va ML Kit OCR skaner ekrani — avtomatik raqam tanish ramkasi" loading="lazy">
           </span>
-          <span class="phone-caption">3. Kamera va OCR skaner</span>
+          <span class="phone-caption" data-i18n="cap_3">3. Kamera va OCR skaner</span>
         </button>
 
-        <button class="phone-frame" type="button" data-src="images/04-tariff.png" data-caption="4. Tariflar — elektr, gaz va suv uchun 1 va 2 bosqichli tariflar">
+        <button class="phone-frame" type="button" data-src="images/04-tariff.png" data-caption="4. Tariflar — elektr, gaz va suv uchun 1 va 2 bosqichli tariflar" data-cap-uz="4. Tariflar — elektr, gaz va suv uchun 1 va 2 bosqichli tariflar" data-cap-kaa="4. Tarifler — elektr, gaz hám suw ushın 1 hám 2 basqıshlı tarifler" data-cap-ru="4. Тарифы — 1- и 2-ступенчатые тарифы на свет, газ и воду">
           <span class="phone-screen">
             <img src="images/04-tariff.png" alt="Tariflar ekrani — elektr, tabiiy gaz va suv uchun 1 va 2 bosqichli limitlar" loading="lazy">
           </span>
-          <span class="phone-caption">4. Tarif sozlamalari</span>
+          <span class="phone-caption" data-i18n="cap_4">4. Tarif sozlamalari</span>
         </button>
 
-        <button class="phone-frame" type="button" data-src="images/05-settings.png" data-caption="5. Sozlamalar — til, 3 xil mavzu, OCR usuli va oflayn JSON zaxira">
+        <button class="phone-frame" type="button" data-src="images/05-settings.png" data-caption="5. Sozlamalar — til, 3 xil mavzu, OCR usuli va oflayn JSON zaxira" data-cap-uz="5. Sozlamalar — til, 3 xil mavzu, OCR usuli va oflayn JSON zaxira" data-cap-kaa="5. Sazlawlar — til, 3 túrli tema, OCR usılı hám oflayn JSON rezervi" data-cap-ru="5. Настройки — язык, 3 темы, метод OCR и офлайн JSON-резерв">
           <span class="phone-screen">
             <img src="images/05-settings.png" alt="Sozlamalar ekrani — til tanlash, mavzu, OCR usuli, tajriba rejimi va JSON zaxira" loading="lazy">
           </span>
-          <span class="phone-caption">5. Sozlamalar va zaxira</span>
+          <span class="phone-caption" data-i18n="cap_5">5. Sozlamalar va zaxira</span>
         </button>
 
-        <button class="phone-frame" type="button" data-src="images/06-author.png" data-caption="6. Muallif — magistrlik ilmiy ishi va texnologiyalar haqida">
+        <button class="phone-frame" type="button" data-src="images/06-author.png" data-caption="6. Muallif — magistrlik ilmiy ishi va texnologiyalar haqida" data-cap-uz="6. Muallif — magistrlik ilmiy ishi va texnologiyalar haqida" data-cap-kaa="6. Avtor — magistrlıq ilimiy jumısı hám texnologiyalar haqqında" data-cap-ru="6. Автор — о магистерском проекте и технологиях">
           <span class="phone-screen">
             <img src="images/06-author.png" alt="Muallif haqida ekrani — Versiya 1.4.0 va loyiha texnologiyalari" loading="lazy">
           </span>
-          <span class="phone-caption">6. Muallif haqida</span>
+          <span class="phone-caption" data-i18n="cap_6">6. Muallif haqida</span>
         </button>
 
-        <button class="phone-frame" type="button" data-src="images/07-onboarding.png" data-caption="7. Kirish qo‘llanmasi — ilova imkoniyatlari bilan tanishtiruv">
+        <button class="phone-frame" type="button" data-src="images/07-onboarding.png" data-caption="7. Kirish qo‘llanmasi — ilova imkoniyatlari bilan tanishtiruv" data-cap-uz="7. Kirish qo‘llanmasi — ilova imkoniyatlari bilan tanishtiruv" data-cap-kaa="7. Kiris qollanbası — qosımsha múmkinshilikleri menen tanıstırıw" data-cap-ru="7. Онбординг — знакомство с возможностями приложения">
           <span class="phone-screen">
             <img src="images/07-onboarding.png" alt="Onboarding kirish qo‘llanmasi ekrani" loading="lazy">
           </span>
-          <span class="phone-caption">7. Kirish qo‘llanmasi</span>
+          <span class="phone-caption" data-i18n="cap_7">7. Kirish qo‘llanmasi</span>
         </button>
       </div>
     </section>
 
     <section class="sec">
       <div class="sec-title">
-        <h2>Ushbu ilova haqida</h2>
-        <span class="sec-sub">v1.4.0 · Barqaror reliz</span>
+        <h2 data-i18n="sec_about">Ushbu ilova haqida</h2>
+        <span class="sec-sub" data-i18n="sec_about_sub">v1.4.0 · Barqaror reliz</span>
       </div>
-      <p class="about-text">
+      <p class="about-text" data-i18n-html="about_text">
         <strong>Elektron hisoblagich</strong> — elektr, tabiiy gaz va ichimlik suvi hisoblagichlari ko‘rsatkichlarini kamera orqali skanerlash, 1 va 2 bosqichli tariflar bo‘yicha to‘lovni aniq hisoblash hamda oylik sarf tarixini yuritish uchun yaratilgan internetsiz Android ilovasi. Yangilangan v1.4.0 talqinida Split-Flap barabanli hisoblagich kartalari, guruhlar bo‘yicha filtrlash, hisob raqamini yashirish, CameraX + ML Kit OCR (Usul A va Usul B) hamda Tajriba rejimi, oylik sarf grafiklari, oflayn JSON zaxira nusxa olish/tiklash, 5 bo‘limli suzuvchi pastki navigatsiya (<em>Asosiy · Tariflar · Skaner · Sozlamalar · Muallif</em>) va planshetlar uchun yon panel mavjud.
       </p>
       <div class="tags">
         <span class="tag">v1.4.0</span>
-        <span class="tag">100% Oflayn</span>
+        <span class="tag" data-i18n="tag_offline">100% Oflayn</span>
         <span class="tag">CameraX + ML Kit OCR</span>
-        <span class="tag">Room DB + JSON Zaxira</span>
-        <span class="tag">Material 3 · Yorug‘ / Qorong‘i</span>
+        <span class="tag" data-i18n="tag_db">Room DB + JSON Zaxira</span>
+        <span class="tag" data-i18n="tag_theme">Material 3 · Yorug‘ / Qorong‘i</span>
         <span class="tag">O‘zbek · Qaraqalpoq · Русский</span>
       </div>
     </section>
 
     <section class="sec">
       <div class="sec-title">
-        <h2>Ma’lumotlar xavfsizligi</h2>
+        <h2 data-i18n="sec_safety">Ma’lumotlar xavfsizligi</h2>
       </div>
       <div class="safety-box">
         <div class="safety-item">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
           <div>
-            <b>Uchinchi tomonlar bilan ma’lumot ulashilmaydi</b>
-            <span>Ilova hech qanday serverga ulanmaydi va tahlil/reklama SDK’laridan foydalanmaydi.</span>
+            <b data-i18n="safe_1_t">Uchinchi tomonlar bilan ma’lumot ulashilmaydi</b>
+            <span data-i18n="safe_1_d">Ilova hech qanday serverga ulanmaydi va tahlil/reklama SDK’laridan foydalanmaydi.</span>
           </div>
         </div>
         <div class="safety-item">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
           <div>
-            <b>Barcha yozuvlar faqat qurilmangizda saqlanadi</b>
-            <span>Ko‘rsatkichlar, suratlar va tariflar Room bazasida saqlanadi; xohlasangiz JSON faylga zaxira olishingiz mumkin.</span>
+            <b data-i18n="safe_2_t">Barcha yozuvlar faqat qurilmangizda saqlanadi</b>
+            <span data-i18n="safe_2_d">Ko‘rsatkichlar, suratlar va tariflar Room bazasida saqlanadi; xohlasangiz JSON faylga zaxira olishingiz mumkin.</span>
           </div>
         </div>
         <div class="safety-item">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
           <div>
-            <b>Ixtiyoriy kamera ruxsati va hisob raqamini yashirish</b>
-            <span>Kamera ruxsati berilmasa ham ko‘rsatkichlarni qo‘lda kiritish to‘liq ishlaydi; hisob raqamlari bir tegishda niqoblanadi.</span>
+            <b data-i18n="safe_3_t">Ixtiyoriy kamera ruxsati va hisob raqamini yashirish</b>
+            <span data-i18n="safe_3_d">Kamera ruxsati berilmasa ham ko‘rsatkichlarni qo‘lda kiritish to‘liq ishlaydi; hisob raqamlari bir tegishda niqoblanadi.</span>
           </div>
         </div>
       </div>
@@ -787,13 +819,13 @@
 
     <section class="sec">
       <div class="sec-title">
-        <h2>Ilova ma’lumotlari</h2>
+        <h2 data-i18n="sec_info">Ilova ma’lumotlari</h2>
       </div>
       <div class="info-grid">
-        <div class="info-cell"><small>Versiya</small><b>1.4.0 (APK)</b></div>
-        <div class="info-cell"><small>Talab qilinadigan OS</small><b>Android 7.0+ (API 24)</b></div>
-        <div class="info-cell"><small>Hajmi</small><b>52.2 MB</b></div>
-        <div class="info-cell"><small>Manba kodi</small><b><a href="https://github.com/urinboy/Elektronhisoblagich" target="_blank" rel="noopener noreferrer" style="color:var(--play)">github.com/urinboy ↗</a></b></div>
+        <div class="info-cell"><small data-i18n="info_ver_l">Versiya</small><b>1.4.0 (APK)</b></div>
+        <div class="info-cell"><small data-i18n="info_os_l">Talab qilinadigan OS</small><b data-i18n="info_os_v">Android 7.0+ (API 24)</b></div>
+        <div class="info-cell"><small data-i18n="info_size_l">Hajmi</small><b data-i18n="m_size_val">52.2 MB</b></div>
+        <div class="info-cell"><small data-i18n="info_src_l">Manba kodi</small><b><a href="https://github.com/urinboy/Elektronhisoblagich" target="_blank" rel="noopener noreferrer" style="color:var(--play)">github.com/urinboy ↗</a></b></div>
       </div>
     </section>
 
@@ -801,11 +833,11 @@
 
   <footer>
     <div class="wrap foot-row">
-      <span>© 2026 Elektron hisoblagich · Tursunboyev O‘rinboy (MM103-TAT-26)</span>
+      <span data-i18n="foot_copy">© 2026 Elektron hisoblagich · Tursunboyev O‘rinboy (MM103-TAT-26)</span>
       <div class="foot-links">
-        <a href="elektron-hisoblagich.apk" download="elektron-hisoblagich.apk">APK yuklab olish</a>
+        <a href="elektron-hisoblagich.apk" download="elektron-hisoblagich.apk" data-i18n="foot_apk">APK yuklab olish</a>
         <a href="https://github.com/urinboy/Elektronhisoblagich" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="TZ%20Elektron%20hisoblagich%20mobil%20ilovasi.md" data-open-tz="true">Texnik topshiriq</a>
+        <a href="TZ%20Elektron%20hisoblagich%20mobil%20ilovasi.md" data-open-tz="true" data-i18n="foot_tz">Texnik topshiriq</a>
       </div>
     </div>
   </footer>
@@ -813,9 +845,9 @@
   <div class="tz-modal" id="tzModal" role="dialog" aria-modal="true" aria-labelledby="tzModalTitle" data-open="false">
     <div class="tz-dialog">
       <div class="tz-head">
-        <strong id="tzModalTitle">Texnik topshiriq (TZ)</strong>
+        <strong id="tzModalTitle" data-i18n="cta_tz">Texnik topshiriq (TZ)</strong>
         <div class="tz-head-actions">
-          <a class="tz-raw-link" href="TZ%20Elektron%20hisoblagich%20mobil%20ilovasi.md" download>Yuklab olish (.md)</a>
+          <a class="tz-raw-link" href="TZ%20Elektron%20hisoblagich%20mobil%20ilovasi.md" download data-i18n="tz_download">Yuklab olish (.md)</a>
           <button class="icon-btn" id="tzCloseBtn" type="button" aria-label="Yopish" title="Yopish">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M18 6 6 18M6 6l12 12"/>
@@ -1047,9 +1079,193 @@ APK fayl, manba kodi, hisobot (arxitektura va tajriba natijalari) va taqdimot.
         const img = item.querySelector("img");
         lbImg.src = item.dataset.src;
         lbImg.alt = img ? img.alt : item.dataset.caption;
-        lbCaption.textContent = item.dataset.caption || "";
+        lbCaption.textContent = item.getAttribute("data-cap-" + currentLang) || item.dataset.caption || "";
         lbCounter.textContent = (currentIndex + 1) + " / " + frames.length;
       }
+
+      const I18N = {
+        uz: {
+          page_title: "Elektron hisoblagich v1.4.0 — Google Play uslubidagi sahifa",
+          nav_brand: "Ilovalar · Elektron hisoblagich",
+          app_title: "Elektron hisoblagich",
+          dev_sub: "v1.4.0 · Reklamasiz · 100% Oflayn · O‘zbek / Qaraqalpaq / Русский",
+          m_ver: "So‘nggi versiya",
+          m_size_val: "52.2 MB",
+          m_size: "APK fayl hajmi",
+          m_os: "Android 7.0 va yuqori",
+          m_offline: "Internetsiz ishlaydi",
+          cta_install: "O‘rnatish (APK v1.4.0)",
+          cta_github: "GitHub manba kodi",
+          cta_tz: "Texnik topshiriq (TZ)",
+          compat_note: "APK Android 7.0+ qurilmalarga bevosita o‘rnatiladi. Skrinshotlarni surib ko‘ring yoki kattalashtirish uchun bosing.",
+          sec_screens: "Ilovadan haqiqiy ekranlar",
+          sec_screens_sub: "7 ta ekran · Kattalashtirish uchun bosing →",
+          cap_1: "1. Asosiy ekran",
+          cap_2: "2. Grafikli tarix",
+          cap_3: "3. Kamera va OCR skaner",
+          cap_4: "4. Tarif sozlamalari",
+          cap_5: "5. Sozlamalar va zaxira",
+          cap_6: "6. Muallif haqida",
+          cap_7: "7. Kirish qo‘llanmasi",
+          sec_about: "Ushbu ilova haqida",
+          sec_about_sub: "v1.4.0 · Barqaror reliz",
+          about_text: "<strong>Elektron hisoblagich</strong> — elektr, tabiiy gaz va ichimlik suvi hisoblagichlari ko‘rsatkichlarini kamera orqali skanerlash, 1 va 2 bosqichli tariflar bo‘yicha to‘lovni aniq hisoblash hamda oylik sarf tarixini yuritish uchun yaratilgan internetsiz Android ilovasi. Yangilangan v1.4.0 talqinida Split-Flap barabanli hisoblagich kartalari, guruhlar bo‘yicha filtrlash, hisob raqamini yashirish, CameraX + ML Kit OCR (Usul A va Usul B) hamda Tajriba rejimi, oylik sarf grafiklari, oflayn JSON zaxira nusxa olish/tiklash, 5 bo‘limli suzuvchi pastki navigatsiya (<em>Asosiy · Tariflar · Skaner · Sozlamalar · Muallif</em>) va planshetlar uchun yon panel mavjud.",
+          tag_offline: "100% Oflayn",
+          tag_db: "Room DB + JSON Zaxira",
+          tag_theme: "Material 3 · Yorug‘ / Qorong‘i",
+          sec_safety: "Ma’lumotlar xavfsizligi",
+          safe_1_t: "Uchinchi tomonlar bilan ma’lumot ulashilmaydi",
+          safe_1_d: "Ilova hech qanday serverga ulanmaydi va tahlil/reklama SDK’laridan foydalanmaydi.",
+          safe_2_t: "Barcha yozuvlar faqat qurilmangizda saqlanadi",
+          safe_2_d: "Ko‘rsatkichlar, suratlar va tariflar Room bazasida saqlanadi; xohlasangiz JSON faylga zaxira olishingiz mumkin.",
+          safe_3_t: "Ixtiyoriy kamera ruxsati va hisob raqamini yashirish",
+          safe_3_d: "Kamera ruxsati berilmasa ham ko‘rsatkichlarni qo‘lda kiritish to‘liq ishlaydi; hisob raqamlari bir tegishda niqoblanadi.",
+          sec_info: "Ilova ma’lumotlari",
+          info_ver_l: "Versiya",
+          info_os_l: "Talab qilinadigan OS",
+          info_os_v: "Android 7.0+ (API 24)",
+          info_size_l: "Hajmi",
+          info_src_l: "Manba kodi",
+          foot_copy: "© 2026 Elektron hisoblagich · Tursunboyev O‘rinboy (MM103-TAT-26)",
+          foot_apk: "APK yuklab olish",
+          foot_tz: "Texnik topshiriq",
+          tz_download: "Yuklab olish (.md)",
+          lb_prev: "← Oldingi",
+          lb_next: "Keyingi →"
+        },
+        kaa: {
+          page_title: "Elektron esaplaǵısh v1.4.0 — Google Play usılındaǵı bet",
+          nav_brand: "Qosımshalar · Elektron esaplaǵısh",
+          app_title: "Elektron esaplaǵısh",
+          dev_sub: "v1.4.0 · Reklamasız · 100% Oflayn · Ózbek / Qaraqalpaq / Русский",
+          m_ver: "Sońǵı versiya",
+          m_size_val: "52.2 MB",
+          m_size: "APK fayl kólemi",
+          m_os: "Android 7.0 hám joqarı",
+          m_offline: "Internetsiz isleydi",
+          cta_install: "Ornatıw (APK v1.4.0)",
+          cta_github: "GitHub derek kodı",
+          cta_tz: "Texnikalıq tapsırma (TZ)",
+          compat_note: "APK Android 7.0+ qurılmalarǵa tuwrıdan-tuwrı ornatıladı. Skrinshotlardı jıljıtıp kóriń yamasa úlkeytiw ushın basıń.",
+          sec_screens: "Qosımshadan haqıyqıy ekranlar",
+          sec_screens_sub: "7 ekran · Úlkeytiw ushın basıń →",
+          cap_1: "1. Tiykarǵı ekran",
+          cap_2: "2. Grafikli tariyx",
+          cap_3: "3. Kamera hám OCR skaner",
+          cap_4: "4. Tarif sazlawları",
+          cap_5: "5. Sazlawlar hám rezerv",
+          cap_6: "6. Avtor haqqında",
+          cap_7: "7. Kiris qollanbası",
+          sec_about: "Usı qosımsha haqqında",
+          sec_about_sub: "v1.4.0 · Turaqlı reliz",
+          about_text: "<strong>Elektron esaplaǵısh</strong> — elektr, tábiyiy gaz hám ishimlik suwı esaplaǵıshlarınıń kórsetkishlerin kamera arqalı skanerlew, 1 hám 2 basqıshlı tarifler boyınsha tólemdi anıq esaplaw hám aylıq sarıp tariyxın júrgiziw ushın jaratılǵan internetsiz Android qosımshası. Jańalanǵan v1.4.0 versiyasında Split-Flap barabanlı esaplaǵısh kartaları, toparlar boyınsha filtrlew, esap nomerin jasırıw, CameraX + ML Kit OCR (A hám B usılı) hám Tájiriybe rejimi, aylıq sarıp grafikleri, oflayn JSON rezerv nusqa alıw/tiklew, 5 bólimli tómengi navigaciya (<em>Tiykarǵı · Tarifler · Skaner · Sazlawlar · Avtor</em>) hám planshetler ushın jan panel bar.",
+          tag_offline: "100% Oflayn",
+          tag_db: "Room DB + JSON Rezerv",
+          tag_theme: "Material 3 · Jaqtı / Qarańǵı",
+          sec_safety: "Maǵlıwmatlar qáwipsizligi",
+          safe_1_t: "Úshinshi tárepler menen maǵlıwmat bólisilmeydi",
+          safe_1_d: "Qosımsha hesh qanday serverge jalǵanbaydı hám analitika/reklama SDKlarınan paydalanbaydı.",
+          safe_2_t: "Barlıq jazıwlar tek qurılmańızda saqlanadı",
+          safe_2_d: "Kórsetkishler, súwretler hám tarifler Room bazasında saqlanadı; qáleseńiz JSON faylǵa rezerv alıwıńız múmkin.",
+          safe_3_t: "Íxtıyarlı kamera ruxsatı hám esap nomerin jasırıw",
+          safe_3_d: "Kamera ruxsatı berilmese de kórsetkishlerdi qoldan kirgiziw tolıq isleydi; esap nomerleri bir tiyiwde jasırıladı.",
+          sec_info: "Qosımsha maǵlıwmatları",
+          info_ver_l: "Versiya",
+          info_os_l: "Talap etiletuǵın OS",
+          info_os_v: "Android 7.0+ (API 24)",
+          info_size_l: "Kólemi",
+          info_src_l: "Derek kodı",
+          foot_copy: "© 2026 Elektron esaplaǵısh · Tursunboyev O‘rinboy (MM103-TAT-26)",
+          foot_apk: "APK júklep alıw",
+          foot_tz: "Texnikalıq tapsırma",
+          tz_download: "Júklep alıw (.md)",
+          lb_prev: "← Aldınǵı",
+          lb_next: "Keyingi →"
+        },
+        ru: {
+          page_title: "Электронный счётчик v1.4.0 — страница приложения",
+          nav_brand: "Приложения · Электронный счётчик",
+          app_title: "Электронный счётчик",
+          dev_sub: "v1.4.0 · Без рекламы · 100% Офлайн · O‘zbek / Qaraqalpaq / Русский",
+          m_ver: "Последняя версия",
+          m_size_val: "52.2 МБ",
+          m_size: "Размер APK",
+          m_os: "Android 7.0 и выше",
+          m_offline: "Работает без интернета",
+          cta_install: "Установить (APK v1.4.0)",
+          cta_github: "Исходный код GitHub",
+          cta_tz: "Техническое задание (ТЗ)",
+          compat_note: "APK устанавливается напрямую на Android 7.0+. Листайте скриншоты или нажмите для увеличения.",
+          sec_screens: "Скриншоты приложения",
+          sec_screens_sub: "7 экранов · Нажмите для увеличения →",
+          cap_1: "1. Главный экран",
+          cap_2: "2. История и график",
+          cap_3: "3. Камера и OCR-сканер",
+          cap_4: "4. Настройки тарифов",
+          cap_5: "5. Настройки и резерв",
+          cap_6: "6. Об авторе",
+          cap_7: "7. Онбординг",
+          sec_about: "Об этом приложении",
+          sec_about_sub: "v1.4.0 · Стабильный релиз",
+          about_text: "<strong>Электронный счётчик</strong> — офлайн Android-приложение для сканирования показаний счётчиков электроэнергии, природного газа и питьевой воды через камеру, расчёта оплаты по 1- и 2-ступенчатым тарифам и ведения ежемесячной истории расхода. В версии v1.4.0 доступны карточки с механическим барабаном Split-Flap, фильтрация по группам, скрытие лицевого счёта, CameraX + ML Kit OCR (Метод A и Метод B), режим эксперимента, графики расхода, офлайн-резервное копирование JSON, плавающая нижняя навигация из 5 разделов (<em>Главная · Тарифы · Сканер · Настройки · Автор</em>) и боковая панель для планшетов.",
+          tag_offline: "100% Офлайн",
+          tag_db: "Room DB + JSON Резерв",
+          tag_theme: "Material 3 · Светлая / Тёмная",
+          sec_safety: "Безопасность данных",
+          safe_1_t: "Данные не передаются третьим лицам",
+          safe_1_d: "Приложение не подключается к серверам и не использует рекламные или аналитические SDK.",
+          safe_2_t: "Все записи хранятся только на вашем устройстве",
+          safe_2_d: "Показания, фотографии и тарифы хранятся в локальной базе Room; при желании доступен экспорт в JSON.",
+          safe_3_t: "Необязательный доступ к камере и скрытие счёта",
+          safe_3_d: "Даже без доступа к камере ручной ввод полностью работает, а номера счетов скрываются одним нажатием.",
+          sec_info: "О приложении",
+          info_ver_l: "Версия",
+          info_os_l: "Требуемая ОС",
+          info_os_v: "Android 7.0+ (API 24)",
+          info_size_l: "Размер",
+          info_src_l: "Исходный код",
+          foot_copy: "© 2026 Электронный счётчик · Турсунбоев Уринбой (MM103-TAT-26)",
+          foot_apk: "Скачать APK",
+          foot_tz: "Техническое задание",
+          tz_download: "Скачать (.md)",
+          lb_prev: "← Назад",
+          lb_next: "Далее →"
+        }
+      };
+
+      const urlLang = new URLSearchParams(location.search).get("lang");
+      let currentLang = I18N[urlLang] ? urlLang : (I18N[localStorage.getItem("eh_play_lang")] ? localStorage.getItem("eh_play_lang") : "uz");
+
+      function applyLanguage(lang) {
+        if (!I18N[lang]) return;
+        currentLang = lang;
+        localStorage.setItem("eh_play_lang", lang);
+        document.documentElement.lang = lang === "kaa" ? "kaa" : lang;
+        const dict = I18N[lang];
+        document.title = dict.page_title;
+
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key] !== undefined) el.textContent = dict[key];
+        });
+        document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+          const key = el.getAttribute("data-i18n-html");
+          if (dict[key] !== undefined) el.innerHTML = dict[key];
+        });
+        document.querySelectorAll(".lang-btn").forEach(function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+        });
+        lbPrev.textContent = dict.lb_prev;
+        lbNext.textContent = dict.lb_next;
+        if (dialog.open) showSlide(currentIndex);
+      }
+
+      document.querySelectorAll(".lang-btn").forEach(function (b) {
+        b.addEventListener("click", function () {
+          applyLanguage(b.getAttribute("data-lang"));
+        });
+      });
+      applyLanguage(currentLang);
 
       frames.forEach(function (frame, idx) {
         frame.addEventListener("click", function () {
