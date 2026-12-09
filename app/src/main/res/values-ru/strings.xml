@@ -138,6 +138,7 @@
     <string name="tariff_tier2_price">Цена 2-й ступени, %1$s / %2$s</string>
     <string name="tariff_autosave_note">Изменения сохраняются сами. Старые суммы не меняются.</string>
     <string name="btn_reset_sample">Восстановить пример</string>
+    <string name="reset_sample_subtitle">Вернуть исходные счётчики и показания</string>
     <string name="toast_sample_restored">Пример восстановлен</string>
     <string name="footer_note">Все расчёты и фото хранятся офлайн только на телефоне.</string>
 

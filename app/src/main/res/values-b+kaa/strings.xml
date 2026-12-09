@@ -138,6 +138,7 @@
     <string name="tariff_tier2_price">2-basqısh bahası, %1$s / %2$s</string>
     <string name="tariff_autosave_note">Ózgeris ózi saqlanadı. Eski tólemler ózgermeydi.</string>
     <string name="btn_reset_sample">Úlgi maǵlıwmattı tiklew</string>
+    <string name="reset_sample_subtitle">Baslanǵısh esaplaǵısh hám kórsetkishlerge qaytarıw</string>
     <string name="toast_sample_restored">Úlgi tiklendi</string>
     <string name="footer_note">Barlıq esap-kitap hám súwretler tek telefonda oflayn saqlanadı.</string>
 

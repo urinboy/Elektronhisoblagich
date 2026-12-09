@@ -139,6 +139,7 @@
     <string name="tariff_tier2_price">2-bosqich narxi, %1$s / %2$s</string>
     <string name="tariff_autosave_note">O\'zgarish o\'zi saqlanadi. Eski to\'lovlar o\'zgarmaydi.</string>
     <string name="btn_reset_sample">Namuna ma\'lumotni tiklash</string>
+    <string name="reset_sample_subtitle">Boshlang\'ich hisoblagich va ko\'rsatkichlarga qaytarish</string>
     <string name="toast_sample_restored">Namuna tiklandi</string>
     <string name="footer_note">Barcha hisob-kitob va suratlar faqat telefonda oflayn saqlanadi.</string>
 

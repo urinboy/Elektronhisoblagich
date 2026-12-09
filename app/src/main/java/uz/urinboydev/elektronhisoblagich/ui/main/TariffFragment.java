@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -31,6 +32,7 @@ public class TariffFragment extends Fragment {
 
     private MeterRepository repository;
     private TariffAdapter adapter;
+    private TextView tvExperimentSubtitle;
 
     @Nullable
     private MainNavigator navigator;
@@ -60,6 +62,9 @@ public class TariffFragment extends Fragment {
         rv.setLayoutManager(new GridLayoutManager(requireContext(), computeSpanCount()));
         adapter = new TariffAdapter(tariff -> repository.updateTariff(tariff));
         rv.setAdapter(adapter);
+
+        tvExperimentSubtitle = view.findViewById(R.id.tvExperimentSubtitle);
+        tvExperimentSubtitle.setText(getString(R.string.experiment_card_subtitle, 0));
 
         view.findViewById(R.id.btnOpenExperiment).setOnClickListener(v ->
                 startActivity(new Intent(requireContext(), ExperimentActivity.class)));
@@ -108,6 +113,12 @@ public class TariffFragment extends Fragment {
             List<TariffEntity> sorted = new ArrayList<>(list);
             Collections.sort(sorted, Comparator.comparingInt(t -> MeterType.fromCode(t.meterType).ordinal()));
             adapter.submit(sorted);
+        });
+        repository.loadExperimentCount(count -> {
+            if (!isAdded() || tvExperimentSubtitle == null) {
+                return;
+            }
+            tvExperimentSubtitle.setText(getString(R.string.experiment_card_subtitle, count));
         });
     }
 }
