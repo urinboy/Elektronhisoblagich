@@ -65,23 +65,12 @@
                             android:orientation="horizontal"
                             android:paddingHorizontal="18dp">
 
-                            <com.google.android.material.card.MaterialCardView
-                                android:id="@+id/flagLangCardUz"
+                            <ImageView
                                 android:layout_width="42dp"
-                                android:layout_height="28dp"
-                                app:cardBackgroundColor="@android:color/transparent"
-                                app:cardCornerRadius="7dp"
-                                app:cardElevation="0dp"
-                                app:strokeColor="@color/app_accent"
-                                app:strokeWidth="1dp">
-
-                                <ImageView
-                                    android:layout_width="match_parent"
-                                    android:layout_height="match_parent"
-                                    android:contentDescription="@null"
-                                    android:scaleType="centerCrop"
-                                    android:src="@drawable/flag_uz" />
-                            </com.google.android.material.card.MaterialCardView>
+                                android:layout_height="27dp"
+                                android:contentDescription="@null"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/flag_uz" />
 
                             <TextView
                                 android:layout_width="0dp"
@@ -123,23 +112,12 @@
                             android:orientation="horizontal"
                             android:paddingHorizontal="18dp">
 
-                            <com.google.android.material.card.MaterialCardView
-                                android:id="@+id/flagLangCardKaa"
+                            <ImageView
                                 android:layout_width="42dp"
-                                android:layout_height="28dp"
-                                app:cardBackgroundColor="@android:color/transparent"
-                                app:cardCornerRadius="7dp"
-                                app:cardElevation="0dp"
-                                app:strokeColor="@color/app_line"
-                                app:strokeWidth="1dp">
-
-                                <ImageView
-                                    android:layout_width="match_parent"
-                                    android:layout_height="match_parent"
-                                    android:contentDescription="@null"
-                                    android:scaleType="centerCrop"
-                                    android:src="@drawable/flag_kaa" />
-                            </com.google.android.material.card.MaterialCardView>
+                                android:layout_height="27dp"
+                                android:contentDescription="@null"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/flag_kaa" />
 
                             <TextView
                                 android:layout_width="0dp"
@@ -181,23 +159,12 @@
                             android:orientation="horizontal"
                             android:paddingHorizontal="18dp">
 
-                            <com.google.android.material.card.MaterialCardView
-                                android:id="@+id/flagLangCardRu"
+                            <ImageView
                                 android:layout_width="42dp"
-                                android:layout_height="28dp"
-                                app:cardBackgroundColor="@android:color/transparent"
-                                app:cardCornerRadius="7dp"
-                                app:cardElevation="0dp"
-                                app:strokeColor="@color/app_line"
-                                app:strokeWidth="1dp">
-
-                                <ImageView
-                                    android:layout_width="match_parent"
-                                    android:layout_height="match_parent"
-                                    android:contentDescription="@null"
-                                    android:scaleType="centerCrop"
-                                    android:src="@drawable/flag_ru" />
-                            </com.google.android.material.card.MaterialCardView>
+                                android:layout_height="27dp"
+                                android:contentDescription="@null"
+                                android:scaleType="centerCrop"
+                                android:src="@drawable/flag_ru" />
 
                             <TextView
                                 android:layout_width="0dp"

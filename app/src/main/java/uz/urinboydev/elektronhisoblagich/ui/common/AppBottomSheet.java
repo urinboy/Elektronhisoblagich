@@ -81,7 +81,6 @@ public final class AppBottomSheet {
 
         bindLangOption(context, dialog,
                 view.findViewById(R.id.sheetLangUz),
-                view.findViewById(R.id.flagCardUz),
                 view.findViewById(R.id.ivCheckUz),
                 AppPreferences.LANG_UZ,
                 AppPreferences.LANG_UZ.equals(currentLang),
@@ -89,7 +88,6 @@ public final class AppBottomSheet {
 
         bindLangOption(context, dialog,
                 view.findViewById(R.id.sheetLangKaa),
-                view.findViewById(R.id.flagCardKaa),
                 view.findViewById(R.id.ivCheckKaa),
                 AppPreferences.LANG_KAA,
                 AppPreferences.LANG_KAA.equals(currentLang),
@@ -97,7 +95,6 @@ public final class AppBottomSheet {
 
         bindLangOption(context, dialog,
                 view.findViewById(R.id.sheetLangRu),
-                view.findViewById(R.id.flagCardRu),
                 view.findViewById(R.id.ivCheckRu),
                 AppPreferences.LANG_RU,
                 AppPreferences.LANG_RU.equals(currentLang),
@@ -109,7 +106,6 @@ public final class AppBottomSheet {
     private static void bindLangOption(@NonNull Context context,
                                        @NonNull BottomSheetDialog dialog,
                                        @NonNull MaterialCardView card,
-                                       @NonNull MaterialCardView flagCard,
                                        @NonNull ImageView ivCheck,
                                        @NonNull String langCode,
                                        boolean selected,
@@ -123,7 +119,6 @@ public final class AppBottomSheet {
         card.setStrokeWidth(Math.round((selected ? 1.8f : 1f) * density));
         card.setStrokeColor(selected ? accent : line);
         card.setCardBackgroundColor(selected ? pillActive : soft);
-        flagCard.setStrokeColor(selected ? accent : line);
         ivCheck.setVisibility(selected ? View.VISIBLE : View.GONE);
 
         card.setOnClickListener(v -> {

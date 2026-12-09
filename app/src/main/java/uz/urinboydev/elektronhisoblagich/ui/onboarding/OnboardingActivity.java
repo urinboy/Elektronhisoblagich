@@ -43,9 +43,6 @@ public class OnboardingActivity extends BaseActivity {
     private MaterialCardView cardUz;
     private MaterialCardView cardKaa;
     private MaterialCardView cardRu;
-    private MaterialCardView flagUz;
-    private MaterialCardView flagKaa;
-    private MaterialCardView flagRu;
     private ImageView checkUz;
     private ImageView checkKaa;
     private ImageView checkRu;
@@ -100,9 +97,6 @@ public class OnboardingActivity extends BaseActivity {
         cardUz = findViewById(R.id.cardLangUz);
         cardKaa = findViewById(R.id.cardLangKaa);
         cardRu = findViewById(R.id.cardLangRu);
-        flagUz = findViewById(R.id.flagLangCardUz);
-        flagKaa = findViewById(R.id.flagLangCardKaa);
-        flagRu = findViewById(R.id.flagLangCardRu);
         checkUz = findViewById(R.id.ivLangCheckUz);
         checkKaa = findViewById(R.id.ivLangCheckKaa);
         checkRu = findViewById(R.id.ivLangCheckRu);
@@ -190,13 +184,12 @@ public class OnboardingActivity extends BaseActivity {
 
     private void updateLanguageCards() {
         String lang = appPreferences.getLanguage();
-        styleLanguageCard(cardUz, flagUz, checkUz, AppPreferences.LANG_UZ.equals(lang));
-        styleLanguageCard(cardKaa, flagKaa, checkKaa, AppPreferences.LANG_KAA.equals(lang));
-        styleLanguageCard(cardRu, flagRu, checkRu, AppPreferences.LANG_RU.equals(lang));
+        styleLanguageCard(cardUz, checkUz, AppPreferences.LANG_UZ.equals(lang));
+        styleLanguageCard(cardKaa, checkKaa, AppPreferences.LANG_KAA.equals(lang));
+        styleLanguageCard(cardRu, checkRu, AppPreferences.LANG_RU.equals(lang));
     }
 
     private void styleLanguageCard(MaterialCardView card,
-                                   MaterialCardView flagCard,
                                    ImageView checkIcon,
                                    boolean selected) {
         float density = getResources().getDisplayMetrics().density;
@@ -207,7 +200,6 @@ public class OnboardingActivity extends BaseActivity {
         card.setStrokeColor(selected ? accent : line);
         card.setStrokeWidth(Math.round((selected ? 2f : 1f) * density));
         card.setCardBackgroundColor(selected ? pillActive : soft);
-        flagCard.setStrokeColor(selected ? accent : line);
         checkIcon.setVisibility(selected ? View.VISIBLE : View.GONE);
     }
 
