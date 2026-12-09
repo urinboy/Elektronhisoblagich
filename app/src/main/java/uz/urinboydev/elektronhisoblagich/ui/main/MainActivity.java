@@ -13,6 +13,7 @@ import android.widget.TextView;
 import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
@@ -32,6 +33,8 @@ public class MainActivity extends BaseActivity implements MainNavigator {
     private ImageButton btnTopBack;
     private TextView tvTopTitle;
 
+    @Nullable
+    private View bottomNavBar;
     private View navItemHome;
     private View navItemTariff;
     private View navItemScan;
@@ -48,6 +51,7 @@ public class MainActivity extends BaseActivity implements MainNavigator {
     private TextView tvNavAuthor;
     private ImageView ivNavSettings;
     private TextView tvNavSettings;
+    private int currentNavMenuId;
 
     private final ActivityResultLauncher<Intent> scannerLauncher =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
@@ -64,7 +68,7 @@ public class MainActivity extends BaseActivity implements MainNavigator {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        View bottomNavBar = findViewById(R.id.bottomNavBar);
+        bottomNavBar = findViewById(R.id.bottomNavBar);
         fragmentContainer = findViewById(R.id.fragmentContainer);
         applySystemBarInsets(findViewById(R.id.mainRoot), bottomNavBar == null);
         if (bottomNavBar != null) {
@@ -172,39 +176,62 @@ public class MainActivity extends BaseActivity implements MainNavigator {
     }
 
     private void selectNavItem(int menuId) {
+        if (menuId == currentNavMenuId) {
+            return;
+        }
+        currentNavMenuId = menuId;
+
+        boolean animate = bottomNavBar != null && bottomNavBar.isLaidOut();
+        applyNavItemState(navItemHome, ivNavHome, tvNavHome,
+                menuId == R.id.nav_home,
+                R.drawable.ic_nav_home_filled, R.drawable.ic_nav_home, animate);
+        applyNavItemState(navItemTariff, ivNavTariff, tvNavTariff,
+                menuId == R.id.nav_tariff,
+                R.drawable.ic_nav_tariff_filled, R.drawable.ic_nav_tariff, animate);
+        applyNavItemState(navItemScan, ivNavScan, tvNavScan,
+                menuId == R.id.nav_scan,
+                R.drawable.ic_nav_scan_filled, R.drawable.ic_nav_scan, animate);
+        applyNavItemState(navItemAuthor, ivNavAuthor, tvNavAuthor,
+                menuId == R.id.nav_author,
+                R.drawable.ic_nav_author_filled, R.drawable.ic_nav_author, animate);
+        applyNavItemState(navItemSettings, ivNavSettings, tvNavSettings,
+                menuId == R.id.nav_settings,
+                R.drawable.ic_nav_settings_filled, R.drawable.ic_nav_settings, animate);
+    }
+
+    private void applyNavItemState(@NonNull View item,
+                                   @NonNull ImageView icon,
+                                   @NonNull TextView label,
+                                   boolean active,
+                                   @DrawableRes int activeIconRes,
+                                   @DrawableRes int inactiveIconRes,
+                                   boolean animate) {
         int accent = ContextCompat.getColor(this, R.color.app_accent);
+        int onAccent = ContextCompat.getColor(this, R.color.app_on_accent);
         int muted = ContextCompat.getColor(this, R.color.app_muted);
+        boolean isFloatingBottomBar = bottomNavBar != null;
 
-        boolean homeActive = menuId == R.id.nav_home;
-        boolean tariffActive = menuId == R.id.nav_tariff;
-        boolean scanActive = menuId == R.id.nav_scan;
-        boolean authorActive = menuId == R.id.nav_author;
-        boolean settingsActive = menuId == R.id.nav_settings;
+        icon.setImageResource(active ? activeIconRes : inactiveIconRes);
 
-        navItemHome.setBackgroundResource(homeActive ? R.drawable.bg_nav_pill_active : 0);
-        ivNavHome.setImageResource(homeActive ? R.drawable.ic_nav_home_filled : R.drawable.ic_nav_home);
-        ivNavHome.setImageTintList(ColorStateList.valueOf(homeActive ? accent : muted));
-        tvNavHome.setTextColor(homeActive ? accent : muted);
+        if (isFloatingBottomBar) {
+            item.setBackgroundResource(active ? R.drawable.bg_nav_pill_active_solid : 0);
+            icon.setImageTintList(ColorStateList.valueOf(active ? onAccent : muted));
+            label.setVisibility(active ? View.GONE : View.VISIBLE);
+            label.setTextColor(muted);
 
-        navItemTariff.setBackgroundResource(tariffActive ? R.drawable.bg_nav_pill_active : 0);
-        ivNavTariff.setImageResource(tariffActive ? R.drawable.ic_nav_tariff_filled : R.drawable.ic_nav_tariff);
-        ivNavTariff.setImageTintList(ColorStateList.valueOf(tariffActive ? accent : muted));
-        tvNavTariff.setTextColor(tariffActive ? accent : muted);
-
-        navItemScan.setBackgroundResource(scanActive ? R.drawable.bg_nav_pill_active : 0);
-        ivNavScan.setImageResource(scanActive ? R.drawable.ic_nav_scan_filled : R.drawable.ic_nav_scan);
-        ivNavScan.setImageTintList(ColorStateList.valueOf(scanActive ? accent : muted));
-        tvNavScan.setTextColor(scanActive ? accent : muted);
-
-        navItemAuthor.setBackgroundResource(authorActive ? R.drawable.bg_nav_pill_active : 0);
-        ivNavAuthor.setImageResource(authorActive ? R.drawable.ic_nav_author_filled : R.drawable.ic_nav_author);
-        ivNavAuthor.setImageTintList(ColorStateList.valueOf(authorActive ? accent : muted));
-        tvNavAuthor.setTextColor(authorActive ? accent : muted);
-
-        navItemSettings.setBackgroundResource(settingsActive ? R.drawable.bg_nav_pill_active : 0);
-        ivNavSettings.setImageResource(settingsActive ? R.drawable.ic_nav_settings_filled : R.drawable.ic_nav_settings);
-        ivNavSettings.setImageTintList(ColorStateList.valueOf(settingsActive ? accent : muted));
-        tvNavSettings.setTextColor(settingsActive ? accent : muted);
+            float targetScale = active ? 1.18f : 1f;
+            if (animate) {
+                icon.animate().scaleX(targetScale).scaleY(targetScale).setDuration(150L).start();
+            } else {
+                icon.setScaleX(targetScale);
+                icon.setScaleY(targetScale);
+            }
+        } else {
+            item.setBackgroundResource(active ? R.drawable.bg_nav_pill_active : 0);
+            icon.setImageTintList(ColorStateList.valueOf(active ? accent : muted));
+            label.setVisibility(View.VISIBLE);
+            label.setTextColor(active ? accent : muted);
+        }
     }
 
     private boolean handleBackNavigation() {

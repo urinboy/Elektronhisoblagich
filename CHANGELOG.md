@@ -10,6 +10,7 @@ Loyiha [Semantic Versioning (SemVer)](https://semver.org/) tamoyili asosida vers
 
 ### Yangilandi
 - **Soddalashtirilgan yuqori panel (Top Bar):** `MainActivity` yuqori o'ng burchagidan bayroq (`btnLanguage`), mavzu (`btnTheme`) va sozlamalar (`btnSettings`) tugmalari olib tashlandi; ular `SettingsFragment` ichida jamlandi.
+- **Faol bo'limda ikonka-faqat pill (`bottomNavBar`):** telefon pastki navigatsiya panelida tanlangan (faol) bo'lim yozuvi yashirilib, to'liq aksent rangli tabletka ichida markazlashtirilgan kattaroq ikonka ko'rinishiga o'tkazildi.
 - **Tarif ekrani tartibi:** `Tajriba rejimi (A/B)` va `Namuna ma'lumotni tiklash` amallari `TarifFragment` dan `SettingsFragment` ga ko'chirildi.
 
 ## [1.3.0] — 2026-12-09 (`versionCode = 4`)
