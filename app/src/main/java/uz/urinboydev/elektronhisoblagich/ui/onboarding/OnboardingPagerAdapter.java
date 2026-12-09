@@ -19,6 +19,8 @@ import uz.urinboydev.elektronhisoblagich.ui.common.DrumCounterView;
 
 public class OnboardingPagerAdapter extends RecyclerView.Adapter<OnboardingPagerAdapter.SlideVH> {
 
+    static final int SLIDE_COUNT = 4;
+
     @NonNull
     @Override
     public SlideVH onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
@@ -33,16 +35,22 @@ public class OnboardingPagerAdapter extends RecyclerView.Adapter<OnboardingPager
         holder.stopAnimations();
 
         holder.artScan.setVisibility(position == 0 ? View.VISIBLE : View.GONE);
-        holder.artBill.setVisibility(position == 1 ? View.VISIBLE : View.GONE);
-        holder.artOffline.setVisibility(position == 2 ? View.VISIBLE : View.GONE);
+        holder.artGroups.setVisibility(position == 1 ? View.VISIBLE : View.GONE);
+        holder.artBill.setVisibility(position == 2 ? View.VISIBLE : View.GONE);
+        holder.artOffline.setVisibility(position == 3 ? View.VISIBLE : View.GONE);
 
         if (position == 0) {
             holder.drumSlideScan.setShowContainerBackground(false);
-            holder.drumSlideScan.setDigits("03410", true);
+            holder.drumSlideScan.setUnitText(ctx.getString(R.string.unit_kwh));
+            holder.drumSlideScan.setDigits("12655", true);
             holder.startLaserSweep();
             holder.tvTitle.setText(R.string.slide1_title);
             holder.tvDesc.setText(R.string.slide1_desc);
         } else if (position == 1) {
+            holder.animateGroupPreview();
+            holder.tvTitle.setText(R.string.slide_groups_title);
+            holder.tvDesc.setText(R.string.slide_groups_desc);
+        } else if (position == 2) {
             holder.tvBillAmount.setText(
                     TariffCalculator.formatMoney(87500L, ctx.getString(R.string.currency_som)));
             holder.animateBillBars();
@@ -63,15 +71,18 @@ public class OnboardingPagerAdapter extends RecyclerView.Adapter<OnboardingPager
 
     @Override
     public int getItemCount() {
-        return 3;
+        return SLIDE_COUNT;
     }
 
     static final class SlideVH extends RecyclerView.ViewHolder {
+        final View slideArtBox;
         final View artScan;
         final View laserSweepLine;
+        final View artGroups;
         final View artBill;
         final View[] billBars;
         final View artOffline;
+        final View ivOfflinePhone;
         final DrumCounterView drumSlideScan;
         final TextView tvBillAmount;
         final TextView tvTitle;
@@ -82,8 +93,12 @@ public class OnboardingPagerAdapter extends RecyclerView.Adapter<OnboardingPager
 
         SlideVH(@NonNull View itemView) {
             super(itemView);
+            slideArtBox = itemView.findViewById(R.id.slideArtBox);
+            slideArtBox.setClipToOutline(true);
+
             artScan = itemView.findViewById(R.id.artScan);
             laserSweepLine = itemView.findViewById(R.id.laserSweepLine);
+            artGroups = itemView.findViewById(R.id.artGroups);
             artBill = itemView.findViewById(R.id.artBill);
             billBars = new View[]{
                     itemView.findViewById(R.id.billBar0),
@@ -92,6 +107,7 @@ public class OnboardingPagerAdapter extends RecyclerView.Adapter<OnboardingPager
                     itemView.findViewById(R.id.billBar3)
             };
             artOffline = itemView.findViewById(R.id.artOffline);
+            ivOfflinePhone = itemView.findViewById(R.id.ivOfflinePhone);
             drumSlideScan = itemView.findViewById(R.id.drumSlideScan);
             tvBillAmount = itemView.findViewById(R.id.tvSlideBillAmount);
             tvTitle = itemView.findViewById(R.id.tvSlideTitle);
@@ -99,25 +115,40 @@ public class OnboardingPagerAdapter extends RecyclerView.Adapter<OnboardingPager
         }
 
         void startLaserSweep() {
-            float travelPx = 50f * itemView.getResources().getDisplayMetrics().density;
+            float travelPx = 56f * itemView.getResources().getDisplayMetrics().density;
             laserSweepLine.setTranslationY(0f);
             laserAnimator = ObjectAnimator.ofFloat(laserSweepLine, View.TRANSLATION_Y, 0f, travelPx);
-            laserAnimator.setDuration(1600L);
+            laserAnimator.setDuration(1500L);
             laserAnimator.setRepeatCount(ValueAnimator.INFINITE);
             laserAnimator.setRepeatMode(ValueAnimator.REVERSE);
             laserAnimator.setInterpolator(new AccelerateDecelerateInterpolator());
             laserAnimator.start();
         }
 
+        void animateGroupPreview() {
+            artGroups.setAlpha(0f);
+            artGroups.setScaleX(0.94f);
+            artGroups.setScaleY(0.94f);
+            artGroups.animate()
+                    .alpha(1f)
+                    .scaleX(1f)
+                    .scaleY(1f)
+                    .setDuration(380L)
+                    .setInterpolator(new DecelerateInterpolator(2f))
+                    .start();
+        }
+
         void animateBillBars() {
             for (int i = 0; i < billBars.length; i++) {
                 View bar = billBars[i];
+                final long delay = i * 70L;
                 bar.post(() -> {
                     bar.setPivotY(bar.getHeight());
                     bar.setScaleY(0.05f);
                     bar.animate()
                             .scaleY(1f)
-                            .setDuration(550L)
+                            .setStartDelay(delay)
+                            .setDuration(520L)
                             .setInterpolator(new DecelerateInterpolator(2f))
                             .start();
                 });
@@ -126,8 +157,8 @@ public class OnboardingPagerAdapter extends RecyclerView.Adapter<OnboardingPager
 
         void startPhoneFloat() {
             float shift = 7f * itemView.getResources().getDisplayMetrics().density;
-            artOffline.setTranslationY(-shift);
-            floatAnimator = ObjectAnimator.ofFloat(artOffline, View.TRANSLATION_Y, -shift, shift);
+            ivOfflinePhone.setTranslationY(-shift);
+            floatAnimator = ObjectAnimator.ofFloat(ivOfflinePhone, View.TRANSLATION_Y, -shift, shift);
             floatAnimator.setDuration(1900L);
             floatAnimator.setRepeatCount(ValueAnimator.INFINITE);
             floatAnimator.setRepeatMode(ValueAnimator.REVERSE);
@@ -144,6 +175,7 @@ public class OnboardingPagerAdapter extends RecyclerView.Adapter<OnboardingPager
                 floatAnimator.cancel();
                 floatAnimator = null;
             }
+            artGroups.animate().cancel();
         }
     }
 }

@@ -25,6 +25,8 @@
     <string name="splash_sample_digits" translatable="false">2027</string>
     <string name="splash_subtitle">Bir surat bilan to\'lovni biling</string>
     <string name="choose_language_title">Tilni tanlang</string>
+    <string name="choose_language_subtitle">Interfeys tilini va mavzuni tanlang</string>
+    <string name="onboarding_step_counter">%1$d / %2$d</string>
     <string name="btn_continue">Davom etish</string>
     <string name="btn_next">Keyingi</string>
     <string name="btn_skip">O\'tkazib yuborish</string>
@@ -32,15 +34,27 @@
     <string name="btn_start">Boshlash</string>
 
     <string name="slide1_title">Suratga oling</string>
-    <string name="slide1_desc">Hisoblagich raqamini ramkaga joylang. Ilova uni o\'zi o\'qiydi, xato bo\'lsa tuzatasiz.</string>
+    <string name="slide1_desc">Hisoblagichning butun raqamlarini ramkaga joylang. Qizil kasr qismini tashqarida qoldiring.</string>
+    <string name="slide1_badge">Butun qism ramkada · qizil kasr tashqarida</string>
+    <string name="slide_groups_title">Uylar bo\'yicha tartiblang</string>
+    <string name="slide_groups_desc">Elektr, gaz va suv hisoblagichlarini uylarga ajrating, hisob raqamini yashirib qo\'ying.</string>
+    <string name="slide_groups_badge_rent">Ijaradagi uy</string>
+    <string name="slide_groups_preview_count">3 ta hisoblagich</string>
+    <string name="slide_groups_account_sample" translatable="false">•••• 1034</string>
     <string name="slide2_title">To\'lovni biling</string>
-    <string name="slide2_desc">Tarifingizni kiriting. Sarf va to\'lov summasi darhol hisoblanadi.</string>
+    <string name="slide2_desc">2-bosqichli tarifingizni kiriting. Oylik sarf va to\'lov summasi darhol hisoblanadi.</string>
     <string name="slide2_sample_label">Namuna summa</string>
+    <string name="slide2_usage_sample">175 kVt·soat sarf</string>
     <string name="slide3_title">Internetsiz ishlaydi</string>
-    <string name="slide3_desc">Suratlar va ma\'lumotlar telefoningizda qoladi. Ro\'yxatdan o\'tish shart emas.</string>
+    <string name="slide3_desc">Barcha hisob-kitob, suratlar va raqamni tanish qurilma ichida oflayn bajariladi.</string>
+    <string name="slide3_pill_no_net">Internet shart emas</string>
+    <string name="slide3_pill_on_device">Qurilma ichida</string>
 
     <string name="onboarding_done_title">Siz tayyorsiz</string>
-    <string name="onboarding_done_desc">Birinchi hisoblagichingizni qo\'shing.</string>
+    <string name="onboarding_done_desc">Endi hisoblagichlaringizni oson boshqaring.</string>
+    <string name="onboarding_done_tip_1">Namuna hisoblagichlar va tarix tayyor</string>
+    <string name="onboarding_done_tip_2">Tariflar bo\'limida narxlarni o\'zingizga moslang</string>
+    <string name="onboarding_done_tip_3">Skaner bilan soniyalar ichida ko\'rsatkich oling</string>
     <string name="btn_open_app">Ilovani ochish</string>
     <string name="btn_watch_again">Qayta ko\'rish</string>
 

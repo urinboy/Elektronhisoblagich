@@ -24,6 +24,8 @@
     <!-- Splash & Onboarding -->
     <string name="splash_subtitle">Узнайте сумму по одному фото</string>
     <string name="choose_language_title">Выберите язык</string>
+    <string name="choose_language_subtitle">Выберите язык интерфейса и тему</string>
+    <string name="onboarding_step_counter">%1$d / %2$d</string>
     <string name="btn_continue">Продолжить</string>
     <string name="btn_next">Далее</string>
     <string name="btn_skip">Пропустить</string>
@@ -31,15 +33,26 @@
     <string name="btn_start">Начать</string>
 
     <string name="slide1_title">Сфотографируйте</string>
-    <string name="slide1_desc">Поместите цифры счётчика в рамку. Приложение прочитает их само, ошибку можно исправить.</string>
+    <string name="slide1_desc">Поместите целые цифры счётчика в рамку. Красную дробную часть оставьте снаружи.</string>
+    <string name="slide1_badge">Целая часть в рамке · дробная снаружи</string>
+    <string name="slide_groups_title">Группируйте по домам</string>
+    <string name="slide_groups_desc">Объединяйте счётчики света, газа и воды по домам и скрывайте лицевой счёт.</string>
+    <string name="slide_groups_badge_rent">Съёмная</string>
+    <string name="slide_groups_preview_count">3 счётчика</string>
     <string name="slide2_title">Узнайте сумму</string>
-    <string name="slide2_desc">Введите свой тариф. Расход и сумма к оплате считаются сразу.</string>
+    <string name="slide2_desc">Настройте 2-ступенчатый тариф. Расход за месяц и сумма к оплате считаются сразу.</string>
     <string name="slide2_sample_label">Пример суммы</string>
+    <string name="slide2_usage_sample">175 кВт·ч расход</string>
     <string name="slide3_title">Работает без интернета</string>
-    <string name="slide3_desc">Фото и данные остаются в телефоне. Регистрация не нужна.</string>
+    <string name="slide3_desc">Все расчёты, фото и распознавание цифр выполняются офлайн на устройстве.</string>
+    <string name="slide3_pill_no_net">Без интернета</string>
+    <string name="slide3_pill_on_device">На устройстве</string>
 
     <string name="onboarding_done_title">Всё готово</string>
-    <string name="onboarding_done_desc">Добавьте первый счётчик.</string>
+    <string name="onboarding_done_desc">Теперь легко управляйте своими счётчиками.</string>
+    <string name="onboarding_done_tip_1">Демо-счётчики и история уже готовы</string>
+    <string name="onboarding_done_tip_2">Настройте тарифы под свои расценки</string>
+    <string name="onboarding_done_tip_3">Снимайте показания камерой за секунды</string>
     <string name="btn_open_app">Открыть приложение</string>
     <string name="btn_watch_again">Посмотреть заново</string>
 

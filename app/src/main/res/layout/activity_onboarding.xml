@@ -26,172 +26,360 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:orientation="vertical"
-                android:padding="24dp">
+                android:paddingHorizontal="24dp"
+                android:paddingTop="14dp"
+                android:paddingBottom="24dp">
 
+                <!-- Top Row: Offline Pill + Theme Toggle -->
                 <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_chip"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="7dp">
+
+                        <View
+                            android:layout_width="7dp"
+                            android:layout_height="7dp"
+                            android:layout_marginEnd="7dp"
+                            android:background="@drawable/bg_hero_dot"
+                            android:backgroundTint="@color/hero_status_ok" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/onest_semibold"
+                            android:text="@string/offline_badge"
+                            android:textColor="@color/app_muted"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+
+                    <ImageButton
+                        android:id="@+id/btnOnboardingTheme"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:background="@drawable/bg_icon_button"
+                        android:contentDescription="@string/cd_theme"
+                        android:padding="11dp"
+                        android:src="@drawable/ic_theme"
+                        app:tint="@color/app_ink" />
+                </LinearLayout>
+
+                <ScrollView
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
                     android:layout_weight="1"
-                    android:gravity="center_vertical"
-                    android:orientation="vertical">
+                    android:fillViewport="true"
+                    android:scrollbars="none">
 
-                    <TextView
-                        android:id="@+id/tvChooseLanguage"
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="18dp"
-                        android:fontFamily="@font/onest_bold"
-                        android:text="@string/choose_language_title"
-                        android:textColor="@color/app_ink"
-                        android:textSize="26sp" />
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingVertical="16dp">
 
-                    <com.google.android.material.card.MaterialCardView
-                        android:id="@+id/cardLangUz"
-                        android:layout_width="match_parent"
-                        android:layout_height="64dp"
-                        android:layout_marginBottom="12dp"
-                        android:clickable="true"
-                        android:focusable="true"
-                        app:cardBackgroundColor="@color/nav_pill_active"
-                        app:cardCornerRadius="18dp"
-                        app:cardElevation="0dp"
-                        app:strokeColor="@color/app_accent"
-                        app:strokeWidth="2dp">
+                        <!-- Compact Concept 2 Brand Emblem -->
+                        <FrameLayout
+                            android:layout_width="96dp"
+                            android:layout_height="96dp"
+                            android:clipChildren="false"
+                            android:clipToPadding="false">
 
-                        <LinearLayout
+                            <ImageView
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:contentDescription="@null"
+                                android:src="@drawable/bg_splash_scanner_brackets" />
+
+                            <LinearLayout
+                                android:layout_width="80dp"
+                                android:layout_height="80dp"
+                                android:layout_gravity="center"
+                                android:background="@drawable/bg_splash_meter_card"
+                                android:elevation="6dp"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:paddingHorizontal="8dp">
+
+                                <FrameLayout
+                                    android:layout_width="64dp"
+                                    android:layout_height="28dp"
+                                    android:background="@drawable/bg_splash_display_window">
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_gravity="center"
+                                        android:fontFamily="@font/martian_mono_bold"
+                                        android:includeFontPadding="false"
+                                        android:letterSpacing="0.06"
+                                        android:text="@string/splash_sample_digits"
+                                        android:textColor="@color/white"
+                                        android:textSize="14sp" />
+                                </FrameLayout>
+
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="8dp"
+                                    android:gravity="center"
+                                    android:orientation="horizontal">
+
+                                    <FrameLayout
+                                        android:layout_width="16dp"
+                                        android:layout_height="16dp"
+                                        android:background="@drawable/bg_circle_solid"
+                                        android:backgroundTint="#F59E0B">
+
+                                        <ImageView
+                                            android:layout_width="9dp"
+                                            android:layout_height="9dp"
+                                            android:layout_gravity="center"
+                                            android:contentDescription="@null"
+                                            android:src="@drawable/ic_splash_bolt" />
+                                    </FrameLayout>
+
+                                    <FrameLayout
+                                        android:layout_width="16dp"
+                                        android:layout_height="16dp"
+                                        android:layout_marginHorizontal="6dp"
+                                        android:background="@drawable/bg_circle_solid"
+                                        android:backgroundTint="#A855F7">
+
+                                        <ImageView
+                                            android:layout_width="9dp"
+                                            android:layout_height="9dp"
+                                            android:layout_gravity="center"
+                                            android:contentDescription="@null"
+                                            android:src="@drawable/ic_splash_flame" />
+                                    </FrameLayout>
+
+                                    <FrameLayout
+                                        android:layout_width="16dp"
+                                        android:layout_height="16dp"
+                                        android:background="@drawable/bg_circle_solid"
+                                        android:backgroundTint="#22D3EE">
+
+                                        <ImageView
+                                            android:layout_width="9dp"
+                                            android:layout_height="9dp"
+                                            android:layout_gravity="center"
+                                            android:contentDescription="@null"
+                                            android:src="@drawable/ic_splash_water" />
+                                    </FrameLayout>
+                                </LinearLayout>
+                            </LinearLayout>
+                        </FrameLayout>
+
+                        <TextView
+                            android:id="@+id/tvChooseLanguage"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal"
-                            android:paddingHorizontal="18dp">
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="18dp"
+                            android:fontFamily="@font/onest_bold"
+                            android:gravity="center"
+                            android:text="@string/choose_language_title"
+                            android:textColor="@color/app_ink"
+                            android:textSize="25sp" />
 
-                            <ImageView
-                                android:layout_width="42dp"
-                                android:layout_height="27dp"
-                                android:contentDescription="@null"
-                                android:scaleType="centerCrop"
-                                android:src="@drawable/flag_uz" />
-
-                            <TextView
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_marginHorizontal="14dp"
-                                android:layout_weight="1"
-                                android:fontFamily="@font/onest_semibold"
-                                android:text="O'zbekcha"
-                                android:textColor="@color/app_ink"
-                                android:textSize="16sp" />
-
-                            <ImageView
-                                android:id="@+id/ivLangCheckUz"
-                                android:layout_width="22dp"
-                                android:layout_height="22dp"
-                                android:contentDescription="@null"
-                                android:src="@drawable/ic_check"
-                                app:tint="@color/app_accent" />
-                        </LinearLayout>
-                    </com.google.android.material.card.MaterialCardView>
-
-                    <com.google.android.material.card.MaterialCardView
-                        android:id="@+id/cardLangKaa"
-                        android:layout_width="match_parent"
-                        android:layout_height="64dp"
-                        android:layout_marginBottom="12dp"
-                        android:clickable="true"
-                        android:focusable="true"
-                        app:cardBackgroundColor="@color/app_soft"
-                        app:cardCornerRadius="18dp"
-                        app:cardElevation="0dp"
-                        app:strokeColor="@color/app_line"
-                        app:strokeWidth="1dp">
-
-                        <LinearLayout
+                        <TextView
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal"
-                            android:paddingHorizontal="18dp">
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:layout_marginBottom="20dp"
+                            android:fontFamily="@font/onest_regular"
+                            android:gravity="center"
+                            android:text="@string/choose_language_subtitle"
+                            android:textColor="@color/app_muted"
+                            android:textSize="14sp" />
 
-                            <ImageView
-                                android:layout_width="42dp"
-                                android:layout_height="27dp"
-                                android:contentDescription="@null"
-                                android:scaleType="centerCrop"
-                                android:src="@drawable/flag_kaa" />
-
-                            <TextView
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_marginHorizontal="14dp"
-                                android:layout_weight="1"
-                                android:fontFamily="@font/onest_semibold"
-                                android:text="Qaraqalpaqsha"
-                                android:textColor="@color/app_ink"
-                                android:textSize="16sp" />
-
-                            <ImageView
-                                android:id="@+id/ivLangCheckKaa"
-                                android:layout_width="22dp"
-                                android:layout_height="22dp"
-                                android:contentDescription="@null"
-                                android:src="@drawable/ic_check"
-                                android:visibility="gone"
-                                app:tint="@color/app_accent" />
-                        </LinearLayout>
-                    </com.google.android.material.card.MaterialCardView>
-
-                    <com.google.android.material.card.MaterialCardView
-                        android:id="@+id/cardLangRu"
-                        android:layout_width="match_parent"
-                        android:layout_height="64dp"
-                        android:clickable="true"
-                        android:focusable="true"
-                        app:cardBackgroundColor="@color/app_soft"
-                        app:cardCornerRadius="18dp"
-                        app:cardElevation="0dp"
-                        app:strokeColor="@color/app_line"
-                        app:strokeWidth="1dp">
-
-                        <LinearLayout
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/cardLangUz"
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal"
-                            android:paddingHorizontal="18dp">
+                            android:layout_height="64dp"
+                            android:layout_marginBottom="12dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            app:cardBackgroundColor="@color/nav_pill_active"
+                            app:cardCornerRadius="18dp"
+                            app:cardElevation="0dp"
+                            app:strokeColor="@color/app_accent"
+                            app:strokeWidth="2dp">
 
-                            <ImageView
-                                android:layout_width="42dp"
-                                android:layout_height="27dp"
-                                android:contentDescription="@null"
-                                android:scaleType="centerCrop"
-                                android:src="@drawable/flag_ru" />
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal"
+                                android:paddingHorizontal="18dp">
 
-                            <TextView
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_marginHorizontal="14dp"
-                                android:layout_weight="1"
-                                android:fontFamily="@font/onest_semibold"
-                                android:text="Русский"
-                                android:textColor="@color/app_ink"
-                                android:textSize="16sp" />
+                                <ImageView
+                                    android:layout_width="42dp"
+                                    android:layout_height="27dp"
+                                    android:contentDescription="@null"
+                                    android:scaleType="centerCrop"
+                                    android:src="@drawable/flag_uz" />
 
-                            <ImageView
-                                android:id="@+id/ivLangCheckRu"
-                                android:layout_width="22dp"
-                                android:layout_height="22dp"
-                                android:contentDescription="@null"
-                                android:src="@drawable/ic_check"
-                                android:visibility="gone"
-                                app:tint="@color/app_accent" />
-                        </LinearLayout>
-                    </com.google.android.material.card.MaterialCardView>
-                </LinearLayout>
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginHorizontal="14dp"
+                                    android:layout_weight="1"
+                                    android:fontFamily="@font/onest_semibold"
+                                    android:text="O'zbekcha"
+                                    android:textColor="@color/app_ink"
+                                    android:textSize="16sp" />
+
+                                <FrameLayout
+                                    android:id="@+id/ivLangCheckUz"
+                                    android:layout_width="26dp"
+                                    android:layout_height="26dp"
+                                    android:background="@drawable/bg_circle_solid"
+                                    android:backgroundTint="@color/app_accent">
+
+                                    <ImageView
+                                        android:layout_width="14dp"
+                                        android:layout_height="14dp"
+                                        android:layout_gravity="center"
+                                        android:contentDescription="@null"
+                                        android:src="@drawable/ic_check"
+                                        app:tint="@color/app_on_accent" />
+                                </FrameLayout>
+                            </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/cardLangKaa"
+                            android:layout_width="match_parent"
+                            android:layout_height="64dp"
+                            android:layout_marginBottom="12dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            app:cardBackgroundColor="@color/app_soft"
+                            app:cardCornerRadius="18dp"
+                            app:cardElevation="0dp"
+                            app:strokeColor="@color/app_line"
+                            app:strokeWidth="1dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal"
+                                android:paddingHorizontal="18dp">
+
+                                <ImageView
+                                    android:layout_width="42dp"
+                                    android:layout_height="27dp"
+                                    android:contentDescription="@null"
+                                    android:scaleType="centerCrop"
+                                    android:src="@drawable/flag_kaa" />
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginHorizontal="14dp"
+                                    android:layout_weight="1"
+                                    android:fontFamily="@font/onest_semibold"
+                                    android:text="Qaraqalpaqsha"
+                                    android:textColor="@color/app_ink"
+                                    android:textSize="16sp" />
+
+                                <FrameLayout
+                                    android:id="@+id/ivLangCheckKaa"
+                                    android:layout_width="26dp"
+                                    android:layout_height="26dp"
+                                    android:background="@drawable/bg_circle_solid"
+                                    android:backgroundTint="@color/app_accent"
+                                    android:visibility="gone">
+
+                                    <ImageView
+                                        android:layout_width="14dp"
+                                        android:layout_height="14dp"
+                                        android:layout_gravity="center"
+                                        android:contentDescription="@null"
+                                        android:src="@drawable/ic_check"
+                                        app:tint="@color/app_on_accent" />
+                                </FrameLayout>
+                            </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/cardLangRu"
+                            android:layout_width="match_parent"
+                            android:layout_height="64dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            app:cardBackgroundColor="@color/app_soft"
+                            app:cardCornerRadius="18dp"
+                            app:cardElevation="0dp"
+                            app:strokeColor="@color/app_line"
+                            app:strokeWidth="1dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal"
+                                android:paddingHorizontal="18dp">
+
+                                <ImageView
+                                    android:layout_width="42dp"
+                                    android:layout_height="27dp"
+                                    android:contentDescription="@null"
+                                    android:scaleType="centerCrop"
+                                    android:src="@drawable/flag_ru" />
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginHorizontal="14dp"
+                                    android:layout_weight="1"
+                                    android:fontFamily="@font/onest_semibold"
+                                    android:text="Русский"
+                                    android:textColor="@color/app_ink"
+                                    android:textSize="16sp" />
+
+                                <FrameLayout
+                                    android:id="@+id/ivLangCheckRu"
+                                    android:layout_width="26dp"
+                                    android:layout_height="26dp"
+                                    android:background="@drawable/bg_circle_solid"
+                                    android:backgroundTint="@color/app_accent"
+                                    android:visibility="gone">
+
+                                    <ImageView
+                                        android:layout_width="14dp"
+                                        android:layout_height="14dp"
+                                        android:layout_gravity="center"
+                                        android:contentDescription="@null"
+                                        android:src="@drawable/ic_check"
+                                        app:tint="@color/app_on_accent" />
+                                </FrameLayout>
+                            </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+                    </LinearLayout>
+                </ScrollView>
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnLangContinue"
                     android:layout_width="match_parent"
                     android:layout_height="54dp"
+                    android:layout_marginTop="12dp"
                     android:fontFamily="@font/onest_semibold"
                     android:text="@string/btn_continue"
                     android:textSize="16sp"
@@ -203,7 +391,7 @@
                     app:iconTint="@color/app_on_accent" />
             </LinearLayout>
 
-            <!-- Step 2: 3 Onboarding Slides -->
+            <!-- Step 2: 4 Onboarding Slides -->
             <LinearLayout
                 android:id="@+id/stepSlides"
                 android:layout_width="match_parent"
@@ -211,19 +399,18 @@
                 android:orientation="vertical"
                 android:visibility="gone">
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="12dp"
-                    android:paddingTop="10dp">
+                    android:paddingHorizontal="14dp"
+                    android:paddingTop="12dp">
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnSlidePrev"
                         style="@style/Widget.Material3.Button.TextButton"
                         android:layout_width="wrap_content"
                         android:layout_height="44dp"
+                        android:layout_gravity="start|center_vertical"
                         android:fontFamily="@font/onest_semibold"
                         android:text="@string/btn_back"
                         android:textColor="@color/app_muted"
@@ -233,20 +420,28 @@
                         app:iconSize="16dp"
                         app:iconTint="@color/app_muted" />
 
-                    <View
-                        android:layout_width="0dp"
-                        android:layout_height="0dp"
-                        android:layout_weight="1" />
+                    <TextView
+                        android:id="@+id/tvSlideCounter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:background="@drawable/bg_chip"
+                        android:fontFamily="@font/onest_semibold"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="5dp"
+                        android:textColor="@color/app_muted"
+                        android:textSize="12sp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnSlideSkip"
                         style="@style/Widget.Material3.Button.TextButton"
                         android:layout_width="wrap_content"
                         android:layout_height="44dp"
+                        android:layout_gravity="end|center_vertical"
                         android:fontFamily="@font/onest_semibold"
                         android:text="@string/btn_skip"
                         android:textColor="@color/app_muted" />
-                </LinearLayout>
+                </FrameLayout>
 
                 <androidx.viewpager2.widget.ViewPager2
                     android:id="@+id/viewPagerSlides"
@@ -283,13 +478,22 @@
                         android:layout_height="8dp"
                         android:layout_marginHorizontal="4dp"
                         android:background="@drawable/bg_dot_pill" />
+
+                    <View
+                        android:id="@+id/dot3"
+                        android:layout_width="8dp"
+                        android:layout_height="8dp"
+                        android:layout_marginHorizontal="4dp"
+                        android:background="@drawable/bg_dot_pill" />
                 </LinearLayout>
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnSlideNext"
                     android:layout_width="match_parent"
                     android:layout_height="54dp"
-                    android:layout_margin="24dp"
+                    android:layout_marginHorizontal="24dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="24dp"
                     android:fontFamily="@font/onest_semibold"
                     android:text="@string/btn_next"
                     android:textSize="16sp"
@@ -310,56 +514,250 @@
                 android:padding="24dp"
                 android:visibility="gone">
 
-                <LinearLayout
+                <ScrollView
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
                     android:layout_weight="1"
-                    android:gravity="center"
-                    android:orientation="vertical">
+                    android:fillViewport="true"
+                    android:scrollbars="none">
 
-                    <FrameLayout
-                        android:id="@+id/doneCheckCircle"
-                        android:layout_width="92dp"
-                        android:layout_height="92dp"
-                        android:background="@drawable/bg_dot_pill"
-                        android:backgroundTint="@color/app_soft">
-
-                        <ImageView
-                            android:layout_width="44dp"
-                            android:layout_height="44dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:src="@drawable/ic_check"
-                            app:tint="@color/app_accent" />
-                    </FrameLayout>
-
-                    <TextView
-                        android:id="@+id/tvDoneTitle"
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="20dp"
-                        android:fontFamily="@font/onest_bold"
                         android:gravity="center"
-                        android:text="@string/onboarding_done_title"
-                        android:textColor="@color/app_ink"
-                        android:textSize="26sp" />
+                        android:orientation="vertical"
+                        android:paddingVertical="12dp">
 
-                    <TextView
-                        android:id="@+id/tvDoneDesc"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:fontFamily="@font/onest_regular"
-                        android:gravity="center"
-                        android:text="@string/onboarding_done_desc"
-                        android:textColor="@color/app_muted"
-                        android:textSize="16sp" />
-                </LinearLayout>
+                        <FrameLayout
+                            android:layout_width="124dp"
+                            android:layout_height="124dp">
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/bg_hero_orb_indigo" />
+
+                            <FrameLayout
+                                android:id="@+id/doneCheckCircle"
+                                android:layout_width="88dp"
+                                android:layout_height="88dp"
+                                android:layout_gravity="center"
+                                android:background="@drawable/bg_circle_solid"
+                                android:backgroundTint="@color/nav_pill_active">
+
+                                <ImageView
+                                    android:layout_width="40dp"
+                                    android:layout_height="40dp"
+                                    android:layout_gravity="center"
+                                    android:contentDescription="@null"
+                                    android:src="@drawable/ic_check"
+                                    app:tint="@color/app_accent" />
+                            </FrameLayout>
+                        </FrameLayout>
+
+                        <!-- Utility Badges Row -->
+                        <LinearLayout
+                            android:id="@+id/doneUtilityRow"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:gravity="center"
+                            android:orientation="horizontal">
+
+                            <FrameLayout
+                                android:layout_width="34dp"
+                                android:layout_height="34dp"
+                                android:background="@drawable/bg_badge_rounded"
+                                android:backgroundTint="@color/meter_el_bg">
+
+                                <ImageView
+                                    android:layout_width="18dp"
+                                    android:layout_height="18dp"
+                                    android:layout_gravity="center"
+                                    android:contentDescription="@null"
+                                    android:src="@drawable/ic_meter_el"
+                                    app:tint="@color/meter_el" />
+                            </FrameLayout>
+
+                            <FrameLayout
+                                android:layout_width="34dp"
+                                android:layout_height="34dp"
+                                android:layout_marginHorizontal="10dp"
+                                android:background="@drawable/bg_badge_rounded"
+                                android:backgroundTint="@color/meter_gas_bg">
+
+                                <ImageView
+                                    android:layout_width="18dp"
+                                    android:layout_height="18dp"
+                                    android:layout_gravity="center"
+                                    android:contentDescription="@null"
+                                    android:src="@drawable/ic_meter_gas"
+                                    app:tint="@color/meter_gas" />
+                            </FrameLayout>
+
+                            <FrameLayout
+                                android:layout_width="34dp"
+                                android:layout_height="34dp"
+                                android:background="@drawable/bg_badge_rounded"
+                                android:backgroundTint="@color/meter_water_bg">
+
+                                <ImageView
+                                    android:layout_width="18dp"
+                                    android:layout_height="18dp"
+                                    android:layout_gravity="center"
+                                    android:contentDescription="@null"
+                                    android:src="@drawable/ic_meter_water"
+                                    app:tint="@color/meter_water" />
+                            </FrameLayout>
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvDoneTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:fontFamily="@font/onest_bold"
+                            android:gravity="center"
+                            android:text="@string/onboarding_done_title"
+                            android:textColor="@color/app_ink"
+                            android:textSize="26sp" />
+
+                        <TextView
+                            android:id="@+id/tvDoneDesc"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:fontFamily="@font/onest_regular"
+                            android:gravity="center"
+                            android:text="@string/onboarding_done_desc"
+                            android:textColor="@color/app_muted"
+                            android:textSize="15sp" />
+
+                        <!-- Quick-Start Checklist Card -->
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/doneChecklistCard"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="22dp"
+                            app:cardBackgroundColor="@color/app_soft"
+                            app:cardCornerRadius="18dp"
+                            app:cardElevation="0dp"
+                            app:strokeColor="@color/app_line"
+                            app:strokeWidth="1dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:padding="16dp">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal">
+
+                                    <FrameLayout
+                                        android:layout_width="24dp"
+                                        android:layout_height="24dp"
+                                        android:background="@drawable/bg_circle_solid"
+                                        android:backgroundTint="@color/nav_pill_active">
+
+                                        <ImageView
+                                            android:layout_width="13dp"
+                                            android:layout_height="13dp"
+                                            android:layout_gravity="center"
+                                            android:contentDescription="@null"
+                                            android:src="@drawable/ic_check"
+                                            app:tint="@color/app_accent" />
+                                    </FrameLayout>
+
+                                    <TextView
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="12dp"
+                                        android:layout_weight="1"
+                                        android:fontFamily="@font/onest_medium"
+                                        android:text="@string/onboarding_done_tip_1"
+                                        android:textColor="@color/app_ink"
+                                        android:textSize="13.5sp" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="12dp"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal">
+
+                                    <FrameLayout
+                                        android:layout_width="24dp"
+                                        android:layout_height="24dp"
+                                        android:background="@drawable/bg_circle_solid"
+                                        android:backgroundTint="@color/nav_pill_active">
+
+                                        <ImageView
+                                            android:layout_width="13dp"
+                                            android:layout_height="13dp"
+                                            android:layout_gravity="center"
+                                            android:contentDescription="@null"
+                                            android:src="@drawable/ic_check"
+                                            app:tint="@color/app_accent" />
+                                    </FrameLayout>
+
+                                    <TextView
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="12dp"
+                                        android:layout_weight="1"
+                                        android:fontFamily="@font/onest_medium"
+                                        android:text="@string/onboarding_done_tip_2"
+                                        android:textColor="@color/app_ink"
+                                        android:textSize="13.5sp" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="12dp"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal">
+
+                                    <FrameLayout
+                                        android:layout_width="24dp"
+                                        android:layout_height="24dp"
+                                        android:background="@drawable/bg_circle_solid"
+                                        android:backgroundTint="@color/nav_pill_active">
+
+                                        <ImageView
+                                            android:layout_width="13dp"
+                                            android:layout_height="13dp"
+                                            android:layout_gravity="center"
+                                            android:contentDescription="@null"
+                                            android:src="@drawable/ic_check"
+                                            app:tint="@color/app_accent" />
+                                    </FrameLayout>
+
+                                    <TextView
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="12dp"
+                                        android:layout_weight="1"
+                                        android:fontFamily="@font/onest_medium"
+                                        android:text="@string/onboarding_done_tip_3"
+                                        android:textColor="@color/app_ink"
+                                        android:textSize="13.5sp" />
+                                </LinearLayout>
+                            </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+                    </LinearLayout>
+                </ScrollView>
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnOpenApp"
                     android:layout_width="match_parent"
                     android:layout_height="54dp"
+                    android:layout_marginTop="12dp"
                     android:fontFamily="@font/onest_semibold"
                     android:text="@string/btn_open_app"
                     android:textSize="16sp"
@@ -375,7 +773,7 @@
                     style="@style/Widget.Material3.Button.TextButton"
                     android:layout_width="match_parent"
                     android:layout_height="46dp"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="6dp"
                     android:fontFamily="@font/onest_semibold"
                     android:text="@string/btn_watch_again"
                     android:textColor="@color/app_muted"

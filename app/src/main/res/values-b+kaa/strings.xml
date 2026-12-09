@@ -24,6 +24,8 @@
     <!-- Splash & Onboarding -->
     <string name="splash_subtitle">Bir súwret penen tólemdi biliń</string>
     <string name="choose_language_title">Tildi tańlań</string>
+    <string name="choose_language_subtitle">Interfeys tilin hám temanı tańlań</string>
+    <string name="onboarding_step_counter">%1$d / %2$d</string>
     <string name="btn_continue">Dawam etiw</string>
     <string name="btn_next">Keyingi</string>
     <string name="btn_skip">Ótkerip jiberiw</string>
@@ -31,15 +33,26 @@
     <string name="btn_start">Baslaw</string>
 
     <string name="slide1_title">Súwretke alıń</string>
-    <string name="slide1_desc">Esaplaǵısh sanların ramkaǵa jaylastırıń. Qosımsha onı ózi oqıydı, qáte bolsa dúzetesiz.</string>
+    <string name="slide1_desc">Esaplaǵıshtıń pútin sanların ramkaǵa jaylastırıń. Qızıl bólshek bólimin tısqarıda qaldırıń.</string>
+    <string name="slide1_badge">Pútin bólim ramkada · qızıl bólshek tısqarıda</string>
+    <string name="slide_groups_title">Úyler boyınsha tártipleń</string>
+    <string name="slide_groups_desc">Elektr, gaz hám suw esaplaǵıshların úylerge ajıratıń, esap nomerin jasırıp qoyıń.</string>
+    <string name="slide_groups_badge_rent">Ijaradaǵı úy</string>
+    <string name="slide_groups_preview_count">3 esaplaǵısh</string>
     <string name="slide2_title">Tólemdi biliń</string>
-    <string name="slide2_desc">Tarifińizdi kirgiziń. Sarp hám tólem summası dárhal esaplanadı.</string>
+    <string name="slide2_desc">2-basqıshlı tarifińizdi kirgiziń. Aylıq sarp hám tólem summası dárhal esaplanadı.</string>
     <string name="slide2_sample_label">Úlgi summa</string>
+    <string name="slide2_usage_sample">175 kVt·saat sarp</string>
     <string name="slide3_title">Internetsiz isleydi</string>
-    <string name="slide3_desc">Súwretler hám maǵlıwmatlar telefonıńızda qaladı. Dizimnen ótiw shárt emes.</string>
+    <string name="slide3_desc">Barlıq esap-kitap, súwretler hám sandı tanıw qurılma ishinde oflayn orınlanadı.</string>
+    <string name="slide3_pill_no_net">Internet shárt emes</string>
+    <string name="slide3_pill_on_device">Qurılma ishinde</string>
 
     <string name="onboarding_done_title">Siz tayarsız</string>
-    <string name="onboarding_done_desc">Birinshi esaplaǵıshıńızdı qosıń.</string>
+    <string name="onboarding_done_desc">Endi esaplaǵıshlarıńızdı ańsat basqarıń.</string>
+    <string name="onboarding_done_tip_1">Úlgi esaplaǵıshlar hám tariyx tayar</string>
+    <string name="onboarding_done_tip_2">Tarifler bóliminde bahalardı ózińizge maslań</string>
+    <string name="onboarding_done_tip_3">Skaner menen sekundlar ishinde kórsetkish alıń</string>
     <string name="btn_open_app">Qosımshanı ashıw</string>
     <string name="btn_watch_again">Qayta kóriw</string>
 

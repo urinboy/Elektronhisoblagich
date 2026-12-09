@@ -6,7 +6,7 @@
     android:gravity="center_horizontal"
     android:orientation="vertical"
     android:paddingHorizontal="24dp"
-    android:paddingVertical="12dp">
+    android:paddingVertical="10dp">
 
     <FrameLayout
         android:id="@+id/slideArtBox"
@@ -14,39 +14,238 @@
         android:layout_height="0dp"
         android:layout_weight="1"
         android:background="@drawable/bg_onboarding_art"
-        android:padding="18dp">
+        android:elevation="4dp">
 
-        <!-- Visual 1: Scanner Drum Frame + Sweeping Laser -->
-        <FrameLayout
+        <View
+            android:layout_width="180dp"
+            android:layout_height="180dp"
+            android:layout_gravity="top|end"
+            android:background="@drawable/bg_hero_orb_indigo"
+            android:translationX="44dp"
+            android:translationY="-48dp" />
+
+        <View
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:layout_gravity="bottom|start"
+            android:background="@drawable/bg_hero_orb_cyan"
+            android:translationX="-36dp"
+            android:translationY="42dp" />
+
+        <!-- Visual 0: Scanner Split-Flap Drum + Red Fraction + Laser -->
+        <LinearLayout
             android:id="@+id/artScan"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:background="@drawable/bg_scanner_frame_cyan"
-            android:padding="12dp"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
             android:visibility="gone">
 
-            <uz.urinboydev.elektronhisoblagich.ui.common.DrumCounterView
-                android:id="@+id/drumSlideScan"
-                android:layout_width="190dp"
-                android:layout_height="56dp" />
+            <FrameLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_scanner_frame_cyan"
+                android:padding="12dp">
 
-            <View
-                android:id="@+id/laserSweepLine"
-                android:layout_width="190dp"
-                android:layout_height="2.5dp"
-                android:layout_gravity="top|center_horizontal"
-                android:background="@color/scanner_cyan" />
-        </FrameLayout>
+                <uz.urinboydev.elektronhisoblagich.ui.common.DrumCounterView
+                    android:id="@+id/drumSlideScan"
+                    android:layout_width="244dp"
+                    android:layout_height="60dp" />
 
-        <!-- Visual 2: Sample Bill Card with Animated Bars -->
+                <View
+                    android:id="@+id/laserSweepLine"
+                    android:layout_width="244dp"
+                    android:layout_height="2.5dp"
+                    android:layout_gravity="top|center_horizontal"
+                    android:background="@color/scanner_cyan" />
+            </FrameLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_hero_pill"
+                android:fontFamily="@font/onest_medium"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="7dp"
+                android:text="@string/slide1_badge"
+                android:textColor="#EEF2FF"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Visual 1: Home Groups + Account Privacy -->
         <LinearLayout
-            android:id="@+id/artBill"
-            android:layout_width="224dp"
+            android:id="@+id/artGroups"
+            android:layout_width="264dp"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:background="@drawable/bg_card"
-            android:backgroundTint="#FFFFFF"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_hero_pill"
+                    android:backgroundTint="#38FFFFFF"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="6dp">
+
+                    <ImageView
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:layout_marginEnd="6dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_home_group"
+                        app:tint="@color/white" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/onest_semibold"
+                        android:text="@string/sample_group_home"
+                        android:textColor="@color/white"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_hero_pill"
+                    android:fontFamily="@font/onest_medium"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="6dp"
+                    android:text="@string/slide_groups_badge_rent"
+                    android:textColor="#D7DEF8"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_hero_tile"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <FrameLayout
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:background="@drawable/bg_circle_solid"
+                        android:backgroundTint="#F59E0B">
+
+                        <ImageView
+                            android:layout_width="17dp"
+                            android:layout_height="17dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_splash_bolt" />
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/bg_circle_solid"
+                        android:backgroundTint="#A855F7">
+
+                        <ImageView
+                            android:layout_width="17dp"
+                            android:layout_height="17dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_splash_flame" />
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/bg_circle_solid"
+                        android:backgroundTint="#22D3EE">
+
+                        <ImageView
+                            android:layout_width="17dp"
+                            android:layout_height="17dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_splash_water" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/onest_semibold"
+                        android:gravity="end"
+                        android:text="@string/slide_groups_preview_count"
+                        android:textColor="@color/white"
+                        android:textSize="12.5sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/bg_hero_pill"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="8dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/onest_regular"
+                        android:text="@string/account_number_prefix"
+                        android:textColor="#B8C3EB"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/martian_mono_bold"
+                        android:text="@string/slide_groups_account_sample"
+                        android:textColor="@color/white"
+                        android:textSize="12.5sp" />
+
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_eye"
+                        app:tint="#DCE3FF" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Visual 2: Sample Bill Glass Tile with Animated Bars -->
+        <LinearLayout
+            android:id="@+id/artBill"
+            android:layout_width="252dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_hero_tile"
             android:gravity="center_horizontal"
             android:orientation="vertical"
             android:padding="18dp"
@@ -57,8 +256,8 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/onest_regular"
                 android:text="@string/slide2_sample_label"
-                android:textColor="#5D6779"
-                android:textSize="13sp" />
+                android:textColor="#B8C3EB"
+                android:textSize="12.5sp" />
 
             <TextView
                 android:id="@+id/tvSlideBillAmount"
@@ -66,63 +265,133 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:fontFamily="@font/martian_mono_bold"
-                android:textColor="#101828"
+                android:textColor="@color/white"
                 android:textSize="22sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="@font/onest_semibold"
+                android:text="@string/slide2_usage_sample"
+                android:textColor="@color/hero_status_ok"
+                android:textSize="12sp" />
 
             <LinearLayout
                 android:layout_width="wrap_content"
-                android:layout_height="64dp"
-                android:layout_marginTop="12dp"
+                android:layout_height="68dp"
+                android:layout_marginTop="14dp"
                 android:gravity="bottom|center_horizontal"
                 android:orientation="horizontal">
 
                 <View
                     android:id="@+id/billBar0"
-                    android:layout_width="22dp"
-                    android:layout_height="32dp"
-                    android:layout_marginHorizontal="4dp"
-                    android:background="#3B48E0" />
+                    android:layout_width="26dp"
+                    android:layout_height="34dp"
+                    android:layout_marginHorizontal="5dp"
+                    android:background="@drawable/bg_slide_bar"
+                    android:backgroundTint="@color/hero_meter_water" />
 
                 <View
                     android:id="@+id/billBar1"
-                    android:layout_width="22dp"
-                    android:layout_height="48dp"
-                    android:layout_marginHorizontal="4dp"
-                    android:background="#3B48E0" />
+                    android:layout_width="26dp"
+                    android:layout_height="50dp"
+                    android:layout_marginHorizontal="5dp"
+                    android:background="@drawable/bg_slide_bar"
+                    android:backgroundTint="#8B96FF" />
 
                 <View
                     android:id="@+id/billBar2"
-                    android:layout_width="22dp"
-                    android:layout_height="58dp"
-                    android:layout_marginHorizontal="4dp"
-                    android:background="#3B48E0" />
+                    android:layout_width="26dp"
+                    android:layout_height="62dp"
+                    android:layout_marginHorizontal="5dp"
+                    android:background="@drawable/bg_slide_bar"
+                    android:backgroundTint="@color/hero_meter_gas" />
 
                 <View
                     android:id="@+id/billBar3"
-                    android:layout_width="22dp"
-                    android:layout_height="40dp"
-                    android:layout_marginHorizontal="4dp"
-                    android:background="#3B48E0" />
+                    android:layout_width="26dp"
+                    android:layout_height="44dp"
+                    android:layout_marginHorizontal="5dp"
+                    android:background="@drawable/bg_slide_bar"
+                    android:backgroundTint="@color/hero_meter_el" />
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Visual 3: Floating Offline Phone -->
-        <ImageView
+        <!-- Visual 3: Floating Offline Phone + Badges -->
+        <LinearLayout
             android:id="@+id/artOffline"
-            android:layout_width="130dp"
-            android:layout_height="130dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:contentDescription="@null"
-            android:src="@drawable/ic_phone_offline"
-            android:visibility="gone"
-            app:tint="@color/white" />
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:visibility="gone">
+
+            <FrameLayout
+                android:layout_width="136dp"
+                android:layout_height="136dp">
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_splash_ring" />
+
+                <View
+                    android:layout_width="104dp"
+                    android:layout_height="104dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_hero_orb_cyan" />
+
+                <ImageView
+                    android:id="@+id/ivOfflinePhone"
+                    android:layout_width="76dp"
+                    android:layout_height="76dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_phone_offline"
+                    app:tint="@color/white" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_hero_pill"
+                    android:fontFamily="@font/onest_medium"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="6dp"
+                    android:text="@string/slide3_pill_no_net"
+                    android:textColor="#EEF2FF"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_hero_pill"
+                    android:fontFamily="@font/onest_medium"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="6dp"
+                    android:text="@string/slide3_pill_on_device"
+                    android:textColor="#EEF2FF"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
     </FrameLayout>
 
     <TextView
         android:id="@+id/tvSlideTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="18dp"
+        android:layout_marginTop="20dp"
         android:fontFamily="@font/onest_bold"
         android:gravity="center"
         android:textColor="@color/app_ink"
@@ -135,6 +404,7 @@
         android:layout_marginTop="8dp"
         android:fontFamily="@font/onest_regular"
         android:gravity="center"
+        android:lineSpacingMultiplier="1.15"
         android:textColor="@color/app_muted"
         android:textSize="15sp" />
 

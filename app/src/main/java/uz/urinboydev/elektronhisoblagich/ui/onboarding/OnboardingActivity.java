@@ -3,13 +3,14 @@ package uz.urinboydev.elektronhisoblagich.ui.onboarding;
 import android.animation.ValueAnimator;
 import android.content.Intent;
 import android.content.res.ColorStateList;
+import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.animation.DecelerateInterpolator;
 import android.view.animation.OvershootInterpolator;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -37,19 +38,22 @@ public class OnboardingActivity extends BaseActivity {
     private View stepSlides;
     private View stepDone;
     private View doneCheckCircle;
+    private View doneUtilityRow;
     private View tvDoneTitle;
     private View tvDoneDesc;
+    private View doneChecklistCard;
 
     private MaterialCardView cardUz;
     private MaterialCardView cardKaa;
     private MaterialCardView cardRu;
-    private ImageView checkUz;
-    private ImageView checkKaa;
-    private ImageView checkRu;
+    private View checkUz;
+    private View checkKaa;
+    private View checkRu;
 
     private ViewPager2 viewPager;
     private MaterialButton btnPrev;
     private MaterialButton btnNext;
+    private TextView tvSlideCounter;
     private View[] dots;
 
     @Override
@@ -75,8 +79,8 @@ public class OnboardingActivity extends BaseActivity {
         }
         MaterialCardView card = findViewById(R.id.onboardingCard);
         float density = getResources().getDisplayMetrics().density;
-        int w = Math.round(420f * density);
-        int h = Math.round(760f * density);
+        int w = Math.round(440f * density);
+        int h = Math.round(780f * density);
         FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(w, h);
         params.gravity = android.view.Gravity.CENTER;
         card.setLayoutParams(params);
@@ -91,8 +95,19 @@ public class OnboardingActivity extends BaseActivity {
         stepSlides = findViewById(R.id.stepSlides);
         stepDone = findViewById(R.id.stepDone);
         doneCheckCircle = findViewById(R.id.doneCheckCircle);
+        doneUtilityRow = findViewById(R.id.doneUtilityRow);
         tvDoneTitle = findViewById(R.id.tvDoneTitle);
         tvDoneDesc = findViewById(R.id.tvDoneDesc);
+        doneChecklistCard = findViewById(R.id.doneChecklistCard);
+
+        findViewById(R.id.btnOnboardingTheme).setOnClickListener(v -> {
+            int nightMode = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
+            boolean currentlyDark = nightMode == Configuration.UI_MODE_NIGHT_YES;
+            appPreferences.setThemeMode(currentlyDark
+                    ? AppPreferences.THEME_LIGHT
+                    : AppPreferences.THEME_DARK);
+            appPreferences.applyThemeMode();
+        });
 
         cardUz = findViewById(R.id.cardLangUz);
         cardKaa = findViewById(R.id.cardLangKaa);
@@ -124,10 +139,12 @@ public class OnboardingActivity extends BaseActivity {
 
         btnPrev = findViewById(R.id.btnSlidePrev);
         btnNext = findViewById(R.id.btnSlideNext);
+        tvSlideCounter = findViewById(R.id.tvSlideCounter);
         dots = new View[]{
                 findViewById(R.id.dot0),
                 findViewById(R.id.dot1),
-                findViewById(R.id.dot2)
+                findViewById(R.id.dot2),
+                findViewById(R.id.dot3)
         };
 
         viewPager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
@@ -141,11 +158,13 @@ public class OnboardingActivity extends BaseActivity {
             int pos = viewPager.getCurrentItem();
             if (pos > 0) {
                 viewPager.setCurrentItem(pos - 1, true);
+            } else {
+                showStep(STEP_LANGUAGE, true);
             }
         });
         btnNext.setOnClickListener(v -> {
             int pos = viewPager.getCurrentItem();
-            if (pos < 2) {
+            if (pos < OnboardingPagerAdapter.SLIDE_COUNT - 1) {
                 viewPager.setCurrentItem(pos + 1, true);
             } else {
                 showStep(STEP_DONE, true);
@@ -190,7 +209,7 @@ public class OnboardingActivity extends BaseActivity {
     }
 
     private void styleLanguageCard(MaterialCardView card,
-                                   ImageView checkIcon,
+                                   View checkIcon,
                                    boolean selected) {
         float density = getResources().getDisplayMetrics().density;
         int accent = ContextCompat.getColor(this, R.color.app_accent);
@@ -238,34 +257,60 @@ public class OnboardingActivity extends BaseActivity {
                 .scaleX(1f)
                 .scaleY(1f)
                 .alpha(1f)
-                .setDuration(480L)
+                .setDuration(460L)
                 .setInterpolator(new OvershootInterpolator(1.7f))
                 .start();
 
+        doneUtilityRow.setAlpha(0f);
+        doneUtilityRow.setTranslationY(12f);
+        doneUtilityRow.animate()
+                .alpha(1f)
+                .translationY(0f)
+                .setStartDelay(100L)
+                .setDuration(340L)
+                .setInterpolator(new DecelerateInterpolator(2f))
+                .start();
+
         tvDoneTitle.setAlpha(0f);
-        tvDoneTitle.setTranslationY(18f);
+        tvDoneTitle.setTranslationY(16f);
         tvDoneTitle.animate()
                 .alpha(1f)
                 .translationY(0f)
                 .setStartDelay(160L)
-                .setDuration(380L)
+                .setDuration(360L)
                 .setInterpolator(new DecelerateInterpolator(2f))
                 .start();
 
         tvDoneDesc.setAlpha(0f);
-        tvDoneDesc.setTranslationY(18f);
+        tvDoneDesc.setTranslationY(16f);
         tvDoneDesc.animate()
                 .alpha(1f)
                 .translationY(0f)
-                .setStartDelay(250L)
+                .setStartDelay(220L)
+                .setDuration(360L)
+                .setInterpolator(new DecelerateInterpolator(2f))
+                .start();
+
+        doneChecklistCard.setAlpha(0f);
+        doneChecklistCard.setTranslationY(20f);
+        doneChecklistCard.animate()
+                .alpha(1f)
+                .translationY(0f)
+                .setStartDelay(280L)
                 .setDuration(380L)
                 .setInterpolator(new DecelerateInterpolator(2f))
                 .start();
     }
 
     private void updateSlideControls(int position, boolean animateDots) {
-        btnPrev.setVisibility(position > 0 ? View.VISIBLE : View.INVISIBLE);
-        btnNext.setText(position == 2 ? R.string.btn_start : R.string.btn_next);
+        btnPrev.setVisibility(View.VISIBLE);
+        btnNext.setText(position == OnboardingPagerAdapter.SLIDE_COUNT - 1
+                ? R.string.btn_start
+                : R.string.btn_next);
+        tvSlideCounter.setText(getString(
+                R.string.onboarding_step_counter,
+                position + 1,
+                OnboardingPagerAdapter.SLIDE_COUNT));
 
         float density = getResources().getDisplayMetrics().density;
         int activeColor = ContextCompat.getColor(this, R.color.app_accent);
