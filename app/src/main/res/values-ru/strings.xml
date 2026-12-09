@@ -6,6 +6,7 @@
     <string name="nav_home">Главная</string>
     <string name="nav_scan">Сканер</string>
     <string name="nav_tariff">Тариф</string>
+    <string name="nav_author">Автор</string>
     <string name="offline_badge">Офлайн</string>
     <string name="cd_back">Назад</string>
     <string name="cd_theme">Светлая и тёмная тема</string>
@@ -14,6 +15,7 @@
     <!-- Titles -->
     <string name="title_meters">Счётчики</string>
     <string name="title_tariff">Тариф</string>
+    <string name="title_author">Автор</string>
     <string name="title_add_meter">Новый счётчик</string>
     <string name="title_choose_meter">Какой счётчик?</string>
     <string name="title_scanner">Сканер</string>
@@ -188,4 +190,22 @@
     <string name="reset_confirm_title">Восстановить пример</string>
     <string name="reset_confirm_message">Все текущие счётчики, показания и фото будут удалены, а демонстрационные данные восстановлены.</string>
     <string name="btn_confirm_reset">Да, восстановить</string>
+
+    <!-- Author -->
+    <string name="author_role">Full-stack разработчик · UrinboyDev</string>
+    <string name="author_badge_student">Магистрант</string>
+    <string name="author_assignment_title">Задание</string>
+    <string name="author_label_subject">Дисциплина</string>
+    <string name="author_value_subject">Создание мобильных приложений</string>
+    <string name="author_label_topic">Тема</string>
+    <string name="author_value_topic">Тема 91. Мобильное приложение электронного счётчика</string>
+    <string name="author_label_group">Группа</string>
+    <string name="author_label_deadline">Срок сдачи</string>
+    <string name="author_about_title">О приложении</string>
+    <string name="author_version_badge">Версия 1.0 (прототип)</string>
+    <string name="author_bullet_1">Работает без интернета</string>
+    <string name="author_bullet_2">Данные и фото хранятся только в телефоне</string>
+    <string name="author_bullet_3">Распознавание цифр выполняется на устройстве</string>
+    <string name="author_tech_title">Технологии</string>
+    <string name="author_tech_offline">Офлайн-архитектура</string>
 </resources>

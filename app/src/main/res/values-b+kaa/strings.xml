@@ -6,6 +6,7 @@
     <string name="nav_home">Bas bet</string>
     <string name="nav_scan">Skaner</string>
     <string name="nav_tariff">Tarif</string>
+    <string name="nav_author">Avtor</string>
     <string name="offline_badge">Oflayn</string>
     <string name="cd_back">Artqa</string>
     <string name="cd_theme">Jaqtı hám qarańǵı rejim</string>
@@ -14,6 +15,7 @@
     <!-- Titles -->
     <string name="title_meters">Esaplaǵıshlar</string>
     <string name="title_tariff">Tarif</string>
+    <string name="title_author">Avtor</string>
     <string name="title_add_meter">Jańa esaplaǵısh</string>
     <string name="title_choose_meter">Qaysı esaplaǵısh?</string>
     <string name="title_scanner">Skaner</string>
@@ -188,4 +190,22 @@
     <string name="reset_confirm_title">Úlgi maǵlıwmattı tiklew</string>
     <string name="reset_confirm_message">Házirgi barlıq esaplaǵıshlar, kórsetkishler hám súwretler óshiriledi hám úlgi maǵlıwmatlar tiklenedi.</string>
     <string name="btn_confirm_reset">Awa, tiklew</string>
+
+    <!-- Author -->
+    <string name="author_role">Full-stack baǵdarlamashı · UrinboyDev</string>
+    <string name="author_badge_student">Magistrant</string>
+    <string name="author_assignment_title">Tapsırma</string>
+    <string name="author_label_subject">Pán</string>
+    <string name="author_value_subject">Mobil qosımshalar jaratıw</string>
+    <string name="author_label_topic">Tema</string>
+    <string name="author_value_topic">91-tema. Elektron esaplaǵısh mobil qosımshası</string>
+    <string name="author_label_group">Topar</string>
+    <string name="author_label_deadline">Tapsırıw múddeti</string>
+    <string name="author_about_title">Qosımsha haqqında</string>
+    <string name="author_version_badge">Versiya 1.0 (prototip)</string>
+    <string name="author_bullet_1">Internetsiz isleydi</string>
+    <string name="author_bullet_2">Maǵlıwmat hám súwretler tek telefonda saqlanadı</string>
+    <string name="author_bullet_3">Sandı tanıw qurılma ishinde orınlanadı</string>
+    <string name="author_tech_title">Texnologiyalar</string>
+    <string name="author_tech_offline">Oflayn arxitektura</string>
 </resources>

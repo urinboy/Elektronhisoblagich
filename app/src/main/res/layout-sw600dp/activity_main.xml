@@ -91,6 +91,7 @@
             android:id="@+id/navItemTariff"
             android:layout_width="match_parent"
             android:layout_height="52dp"
+            android:layout_marginBottom="6dp"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center_vertical"
@@ -112,6 +113,35 @@
                 android:layout_marginStart="12dp"
                 android:fontFamily="@font/onest_semibold"
                 android:text="@string/nav_tariff"
+                android:textColor="@color/app_muted"
+                android:textSize="14.5sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navItemAuthor"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="14dp">
+
+            <ImageView
+                android:id="@+id/ivNavAuthor"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_nav_author"
+                app:tint="@color/app_muted" />
+
+            <TextView
+                android:id="@+id/tvNavAuthor"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:fontFamily="@font/onest_semibold"
+                android:text="@string/nav_author"
                 android:textColor="@color/app_muted"
                 android:textSize="14.5sp" />
         </LinearLayout>

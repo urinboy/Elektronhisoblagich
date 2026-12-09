@@ -41,6 +41,7 @@ public class MainActivity extends BaseActivity implements MainNavigator {
     private View navItemHome;
     private View navItemScan;
     private View navItemTariff;
+    private View navItemAuthor;
     private View fragmentContainer;
     private ImageView ivNavHome;
     private TextView tvNavHome;
@@ -48,6 +49,8 @@ public class MainActivity extends BaseActivity implements MainNavigator {
     private TextView tvNavScan;
     private ImageView ivNavTariff;
     private TextView tvNavTariff;
+    private ImageView ivNavAuthor;
+    private TextView tvNavAuthor;
 
     private final ActivityResultLauncher<Intent> scannerLauncher =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
@@ -79,12 +82,15 @@ public class MainActivity extends BaseActivity implements MainNavigator {
         navItemHome = findViewById(R.id.navItemHome);
         navItemScan = findViewById(R.id.navItemScan);
         navItemTariff = findViewById(R.id.navItemTariff);
+        navItemAuthor = findViewById(R.id.navItemAuthor);
         ivNavHome = findViewById(R.id.ivNavHome);
         tvNavHome = findViewById(R.id.tvNavHome);
         ivNavScan = findViewById(R.id.ivNavScan);
         tvNavScan = findViewById(R.id.tvNavScan);
         ivNavTariff = findViewById(R.id.ivNavTariff);
         tvNavTariff = findViewById(R.id.tvNavTariff);
+        ivNavAuthor = findViewById(R.id.ivNavAuthor);
+        tvNavAuthor = findViewById(R.id.tvNavAuthor);
 
         btnTopBack.setOnClickListener(v -> handleBackNavigation());
         setupLanguageButton();
@@ -168,6 +174,10 @@ public class MainActivity extends BaseActivity implements MainNavigator {
             animateNavTap(v);
             openTariff();
         });
+        navItemAuthor.setOnClickListener(v -> {
+            animateNavTap(v);
+            openAuthor();
+        });
     }
 
     private void animateNavTap(@NonNull View view) {
@@ -191,6 +201,7 @@ public class MainActivity extends BaseActivity implements MainNavigator {
         boolean homeActive = menuId == R.id.nav_home;
         boolean scanActive = menuId == R.id.nav_scan;
         boolean tariffActive = menuId == R.id.nav_tariff;
+        boolean authorActive = menuId == R.id.nav_author;
 
         navItemHome.setBackgroundResource(homeActive ? R.drawable.bg_nav_pill_active : 0);
         ivNavHome.setImageResource(homeActive ? R.drawable.ic_nav_home_filled : R.drawable.ic_nav_home);
@@ -206,6 +217,11 @@ public class MainActivity extends BaseActivity implements MainNavigator {
         ivNavTariff.setImageResource(tariffActive ? R.drawable.ic_nav_tariff_filled : R.drawable.ic_nav_tariff);
         ivNavTariff.setImageTintList(ColorStateList.valueOf(tariffActive ? accent : muted));
         tvNavTariff.setTextColor(tariffActive ? accent : muted);
+
+        navItemAuthor.setBackgroundResource(authorActive ? R.drawable.bg_nav_pill_active : 0);
+        ivNavAuthor.setImageResource(authorActive ? R.drawable.ic_nav_author_filled : R.drawable.ic_nav_author);
+        ivNavAuthor.setImageTintList(ColorStateList.valueOf(authorActive ? accent : muted));
+        tvNavAuthor.setTextColor(authorActive ? accent : muted);
     }
 
     private boolean handleBackNavigation() {
@@ -231,6 +247,8 @@ public class MainActivity extends BaseActivity implements MainNavigator {
             selectNavItem(R.id.nav_tariff);
         } else if (current instanceof ChooseMeterFragment) {
             selectNavItem(R.id.nav_scan);
+        } else if (current instanceof AuthorFragment) {
+            selectNavItem(R.id.nav_author);
         } else {
             selectNavItem(R.id.nav_home);
         }
@@ -271,6 +289,15 @@ public class MainActivity extends BaseActivity implements MainNavigator {
         fm.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
         beginAnimatedTransaction()
                 .replace(R.id.fragmentContainer, new TariffFragment())
+                .commit();
+    }
+
+    private void openAuthor() {
+        selectNavItem(R.id.nav_author);
+        FragmentManager fm = getSupportFragmentManager();
+        fm.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
+        beginAnimatedTransaction()
+                .replace(R.id.fragmentContainer, new AuthorFragment())
                 .commit();
     }
 

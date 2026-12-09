@@ -6,6 +6,7 @@
     <string name="nav_home">Bosh sahifa</string>
     <string name="nav_scan">Skaner</string>
     <string name="nav_tariff">Tarif</string>
+    <string name="nav_author">Muallif</string>
     <string name="offline_badge">Oflayn</string>
     <string name="cd_back">Orqaga</string>
     <string name="cd_theme">Yorug\' va qorong\'i rejim</string>
@@ -14,6 +15,7 @@
     <!-- Titles -->
     <string name="title_meters">Hisoblagichlar</string>
     <string name="title_tariff">Tarif</string>
+    <string name="title_author">Muallif</string>
     <string name="title_add_meter">Yangi hisoblagich</string>
     <string name="title_choose_meter">Qaysi hisoblagich?</string>
     <string name="title_scanner">Skaner</string>
@@ -189,4 +191,31 @@
     <string name="reset_confirm_title">Namuna ma\'lumotni tiklash</string>
     <string name="reset_confirm_message">Hozirgi barcha hisoblagichlar, ko\'rsatkichlar va suratlar o\'chiriladi hamda namuna ma\'lumotlar tiklanadi.</string>
     <string name="btn_confirm_reset">Ha, tiklash</string>
+
+    <!-- Author -->
+    <string name="author_initials" translatable="false">UO</string>
+    <string name="author_name" translatable="false">Tursunboyev O\'rinboy</string>
+    <string name="author_role">Full-stack dasturchi · UrinboyDev</string>
+    <string name="author_badge_student">Magistrant</string>
+    <string name="author_group_code" translatable="false">MM103-TAT-26</string>
+    <string name="author_assignment_title">Topshiriq</string>
+    <string name="author_label_subject">Fan</string>
+    <string name="author_value_subject">Mobil ilovalar yaratish</string>
+    <string name="author_label_topic">Mavzu</string>
+    <string name="author_value_topic">91-mavzu. Elektron hisoblagich mobil ilovasi</string>
+    <string name="author_label_group">Guruh</string>
+    <string name="author_label_deadline">Topshirish muddati</string>
+    <string name="author_value_deadline" translatable="false">20.12.2026</string>
+    <string name="author_about_title">Ilova haqida</string>
+    <string name="author_version_badge">Versiya 1.0 (prototip)</string>
+    <string name="author_bullet_1">Internetsiz ishlaydi</string>
+    <string name="author_bullet_2">Ma\'lumot va suratlar faqat telefonda saqlanadi</string>
+    <string name="author_bullet_3">Raqamni tanish qurilma ichida bajariladi</string>
+    <string name="author_tech_title">Texnologiyalar</string>
+    <string name="author_tech_android" translatable="false">Android · Java</string>
+    <string name="author_tech_material" translatable="false">Material 3</string>
+    <string name="author_tech_camerax" translatable="false">CameraX</string>
+    <string name="author_tech_mlkit" translatable="false">ML Kit OCR</string>
+    <string name="author_tech_room" translatable="false">Room SQLite</string>
+    <string name="author_tech_offline">Oflayn arxitektura</string>
 </resources>
