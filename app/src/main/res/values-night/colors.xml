@@ -11,7 +11,20 @@
     <color name="app_on_accent">#0B0F2E</color>
     <color name="app_hero">#1C2450</color>
     <color name="app_hero_ring">#14FFFFFF</color>
-    <color name="app_hero_pill">#24FFFFFF</color>
+    <color name="app_hero_pill">#22FFFFFF</color>
+    <color name="hero_grad_start">#131B42</color>
+    <color name="hero_grad_center">#1E285E</color>
+    <color name="hero_grad_end">#2C3A86</color>
+    <color name="hero_stroke">#2EFFFFFF</color>
+    <color name="hero_tile_bg">#1AFFFFFF</color>
+    <color name="hero_tile_stroke">#26FFFFFF</color>
+    <color name="hero_glow_primary">#426E7CFF</color>
+    <color name="hero_glow_secondary">#294FD0F5</color>
+    <color name="hero_status_ok">#34D399</color>
+    <color name="hero_status_warn">#FFB547</color>
+    <color name="hero_meter_el">#FFB547</color>
+    <color name="hero_meter_gas">#C09BFF</color>
+    <color name="hero_meter_water">#4FD0F5</color>
 
     <color name="drum_bg">#05070D</color>
     <color name="drum_cell_edge">#000000</color>

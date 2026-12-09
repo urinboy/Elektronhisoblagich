@@ -15,6 +15,7 @@ import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.transition.TransitionManager;
 
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
@@ -22,6 +23,7 @@ import java.util.List;
 
 import uz.urinboydev.elektronhisoblagich.R;
 import uz.urinboydev.elektronhisoblagich.data.MeterRepository;
+import uz.urinboydev.elektronhisoblagich.model.MeterType;
 import uz.urinboydev.elektronhisoblagich.model.MeterWithLastReading;
 import uz.urinboydev.elektronhisoblagich.model.TariffCalculator;
 import uz.urinboydev.elektronhisoblagich.ui.common.LocaleHelper;
@@ -33,14 +35,30 @@ public class HomeFragment extends Fragment implements MetersAdapter.Listener {
 
     private MeterRepository repository;
     private MetersAdapter adapter;
+    private ViewGroup heroCardContainer;
+    private TextView tvHeroScope;
+    private View viewHeroProgressDot;
+    private TextView tvHeroMonthProgress;
     private TextView tvHeroTotal;
+    private View layoutHeroBreakdown;
+    private View barSegmentEl;
+    private View barSegmentGas;
+    private View barSegmentWater;
+    private View legendEl;
+    private View legendGas;
+    private View legendWater;
+    private TextView tvHeroElAmount;
+    private TextView tvHeroGasAmount;
+    private TextView tvHeroWaterAmount;
     private TextView tvHeroMeterCount;
+    private View viewHeroStatusDot;
     private TextView tvHeroPendingCount;
     private View hsvGroupFilter;
     private LinearLayout llGroupChips;
 
     private List<MeterWithLastReading> allMeters = new ArrayList<>();
     private String selectedFilter = FILTER_ALL;
+    private boolean heroHasRendered = false;
 
     @Nullable
     private MainNavigator navigator;
@@ -66,11 +84,31 @@ public class HomeFragment extends Fragment implements MetersAdapter.Listener {
         super.onViewCreated(view, savedInstanceState);
         repository = new MeterRepository(requireContext());
 
+        heroCardContainer = view.findViewById(R.id.heroCardContainer);
+        tvHeroScope = view.findViewById(R.id.tvHeroScope);
+        viewHeroProgressDot = view.findViewById(R.id.viewHeroProgressDot);
+        tvHeroMonthProgress = view.findViewById(R.id.tvHeroMonthProgress);
         tvHeroTotal = view.findViewById(R.id.tvHeroTotal);
+        layoutHeroBreakdown = view.findViewById(R.id.layoutHeroBreakdown);
+        View barHeroBreakdown = view.findViewById(R.id.barHeroBreakdown);
+        barSegmentEl = view.findViewById(R.id.barSegmentEl);
+        barSegmentGas = view.findViewById(R.id.barSegmentGas);
+        barSegmentWater = view.findViewById(R.id.barSegmentWater);
+        legendEl = view.findViewById(R.id.legendEl);
+        legendGas = view.findViewById(R.id.legendGas);
+        legendWater = view.findViewById(R.id.legendWater);
+        tvHeroElAmount = view.findViewById(R.id.tvHeroElAmount);
+        tvHeroGasAmount = view.findViewById(R.id.tvHeroGasAmount);
+        tvHeroWaterAmount = view.findViewById(R.id.tvHeroWaterAmount);
         tvHeroMeterCount = view.findViewById(R.id.tvHeroMeterCount);
+        viewHeroStatusDot = view.findViewById(R.id.viewHeroStatusDot);
         tvHeroPendingCount = view.findViewById(R.id.tvHeroPendingCount);
         hsvGroupFilter = view.findViewById(R.id.hsvGroupFilter);
         llGroupChips = view.findViewById(R.id.llGroupChips);
+
+        heroCardContainer.setClipToOutline(true);
+        barHeroBreakdown.setClipToOutline(true);
+        heroHasRendered = false;
 
         RecyclerView rv = view.findViewById(R.id.rvMeters);
         int spanCount = computeSpanCount();
@@ -181,6 +219,12 @@ public class HomeFragment extends Fragment implements MetersAdapter.Listener {
     }
 
     private void applyFilter() {
+        Context ctx = requireContext();
+        if (heroHasRendered) {
+            TransitionManager.beginDelayedTransition(heroCardContainer);
+        }
+        heroHasRendered = true;
+
         List<MeterWithLastReading> filtered = new ArrayList<>();
         boolean hasAnyGroup = false;
         for (MeterWithLastReading item : allMeters) {
@@ -196,26 +240,94 @@ public class HomeFragment extends Fragment implements MetersAdapter.Listener {
         }
 
         long total = 0L;
+        long elTotal = 0L;
+        long gasTotal = 0L;
+        long waterTotal = 0L;
         int pending = 0;
         for (MeterWithLastReading item : filtered) {
             if (!item.isTakenThisMonth) {
                 pending++;
             }
             if (item.lastReading != null && item.lastReading.paymentAmount != null) {
-                total += item.lastReading.paymentAmount;
+                long payment = Math.max(0L, item.lastReading.paymentAmount);
+                total += payment;
+                MeterType type = MeterType.fromCode(item.meter.type);
+                if (type == MeterType.ELECTRICITY) {
+                    elTotal += payment;
+                } else if (type == MeterType.GAS) {
+                    gasTotal += payment;
+                } else if (type == MeterType.WATER) {
+                    waterTotal += payment;
+                }
             }
         }
 
-        tvHeroTotal.setText(TariffCalculator.formatMoney(total, getString(R.string.currency_som)));
-        tvHeroMeterCount.setText(getString(R.string.hero_meter_count, filtered.size()));
-        if (pending > 0) {
-            tvHeroPendingCount.setText(getString(R.string.hero_pending_count, pending));
+        int count = filtered.size();
+        int taken = count - pending;
+        String scopeLabel;
+        if (FILTER_ALL.equals(selectedFilter)) {
+            scopeLabel = getString(R.string.group_filter_all);
+        } else if (FILTER_UNGROUPED.equals(selectedFilter)) {
+            scopeLabel = getString(R.string.group_ungrouped);
         } else {
-            tvHeroPendingCount.setText(R.string.hero_all_taken);
+            scopeLabel = LocaleHelper.getDisplayGroupName(ctx, selectedFilter);
+        }
+        tvHeroScope.setText(scopeLabel);
+        tvHeroMonthProgress.setText(getString(R.string.hero_month_progress, taken, count));
+
+        int statusColor = ContextCompat.getColor(ctx,
+                (count > 0 && pending == 0) ? R.color.hero_status_ok : R.color.hero_status_warn);
+        viewHeroProgressDot.setBackgroundTintList(ColorStateList.valueOf(statusColor));
+        viewHeroStatusDot.setBackgroundTintList(ColorStateList.valueOf(statusColor));
+
+        tvHeroTotal.setText(TariffCalculator.formatMoney(total, getString(R.string.currency_som)));
+        tvHeroMeterCount.setText(getString(R.string.hero_stat_meters_value, count));
+        if (count == 0) {
+            viewHeroStatusDot.setVisibility(View.GONE);
+            tvHeroPendingCount.setText("—");
+        } else if (pending > 0) {
+            viewHeroStatusDot.setVisibility(View.VISIBLE);
+            tvHeroPendingCount.setText(getString(R.string.hero_stat_pending_short, pending));
+        } else {
+            viewHeroStatusDot.setVisibility(View.VISIBLE);
+            tvHeroPendingCount.setText(R.string.hero_stat_all_done_short);
         }
 
+        bindUtilityBreakdown(elTotal, gasTotal, waterTotal);
+
         boolean showHeaders = FILTER_ALL.equals(selectedFilter) && hasAnyGroup;
-        adapter.submitGroupedList(requireContext(), filtered, showHeaders);
+        adapter.submitGroupedList(ctx, filtered, showHeaders);
+    }
+
+    private void bindUtilityBreakdown(long elTotal, long gasTotal, long waterTotal) {
+        long sum = elTotal + gasTotal + waterTotal;
+        if (sum <= 0L) {
+            layoutHeroBreakdown.setVisibility(View.GONE);
+            return;
+        }
+        layoutHeroBreakdown.setVisibility(View.VISIBLE);
+        String suffix = getString(R.string.currency_som);
+        updateBreakdownSegment(barSegmentEl, legendEl, tvHeroElAmount, elTotal, suffix);
+        updateBreakdownSegment(barSegmentGas, legendGas, tvHeroGasAmount, gasTotal, suffix);
+        updateBreakdownSegment(barSegmentWater, legendWater, tvHeroWaterAmount, waterTotal, suffix);
+    }
+
+    private void updateBreakdownSegment(@NonNull View segment,
+                                        @NonNull View legendItem,
+                                        @NonNull TextView tvAmount,
+                                        long amount,
+                                        @NonNull String suffix) {
+        if (amount <= 0L) {
+            segment.setVisibility(View.GONE);
+            legendItem.setVisibility(View.GONE);
+            return;
+        }
+        segment.setVisibility(View.VISIBLE);
+        legendItem.setVisibility(View.VISIBLE);
+        LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) segment.getLayoutParams();
+        lp.weight = Math.max(1f, amount);
+        segment.setLayoutParams(lp);
+        tvAmount.setText(TariffCalculator.formatMoney(amount, suffix));
     }
 
     @Override

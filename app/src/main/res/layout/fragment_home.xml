@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:clipToPadding="false"
@@ -11,64 +12,424 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- Hero Summary Card -->
-        <LinearLayout
+        <!-- Modern Hero Summary Card -->
+        <FrameLayout
+            android:id="@+id/heroCardContainer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
             android:background="@drawable/bg_hero_card"
-            android:orientation="vertical"
-            android:padding="20dp">
+            android:elevation="4dp">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:alpha="0.78"
-                android:fontFamily="@font/onest_regular"
-                android:text="@string/hero_total_label"
-                android:textColor="@color/white"
-                android:textSize="13sp" />
+            <!-- Subtle Ambient Glow Orbs (clipped to outline) -->
+            <View
+                android:layout_width="180dp"
+                android:layout_height="180dp"
+                android:layout_gravity="top|end"
+                android:background="@drawable/bg_hero_orb_indigo"
+                android:translationX="44dp"
+                android:translationY="-56dp" />
 
-            <TextView
-                android:id="@+id/tvHeroTotal"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:fontFamily="@font/martian_mono_bold"
-                android:letterSpacing="-0.03"
-                android:textColor="@color/white"
-                android:textSize="@dimen/hero_total_size" />
+            <View
+                android:layout_width="140dp"
+                android:layout_height="140dp"
+                android:layout_gravity="bottom|start"
+                android:background="@drawable/bg_hero_orb_cyan"
+                android:translationX="-36dp"
+                android:translationY="48dp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:orientation="horizontal">
+                android:orientation="vertical"
+                android:padding="20dp">
 
+                <!-- Top Badge Row: Active Group + Monthly Progress -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_hero_pill"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="10dp"
+                        android:paddingTop="5dp"
+                        android:paddingEnd="11dp"
+                        android:paddingBottom="5dp">
+
+                        <ImageView
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:layout_marginEnd="6dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_home_group"
+                            app:tint="#DCE3FF" />
+
+                        <TextView
+                            android:id="@+id/tvHeroScope"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/onest_medium"
+                            android:maxLines="1"
+                            android:textColor="#EEF2FF"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_hero_pill"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="10dp"
+                        android:paddingTop="5dp"
+                        android:paddingEnd="11dp"
+                        android:paddingBottom="5dp">
+
+                        <View
+                            android:id="@+id/viewHeroProgressDot"
+                            android:layout_width="7dp"
+                            android:layout_height="7dp"
+                            android:layout_marginEnd="6dp"
+                            android:background="@drawable/bg_hero_dot" />
+
+                        <TextView
+                            android:id="@+id/tvHeroMonthProgress"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/onest_medium"
+                            android:maxLines="1"
+                            android:textColor="#EEF2FF"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Total Label & Amount -->
                 <TextView
-                    android:id="@+id/tvHeroMeterCount"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="8dp"
-                    android:background="@drawable/bg_hero_pill"
-                    android:fontFamily="@font/onest_medium"
-                    android:paddingHorizontal="12dp"
-                    android:paddingVertical="5dp"
-                    android:textColor="@color/white"
+                    android:layout_marginTop="14dp"
+                    android:fontFamily="@font/onest_regular"
+                    android:text="@string/hero_total_label"
+                    android:textColor="#B8C3EB"
                     android:textSize="12.5sp" />
 
-                <TextView
-                    android:id="@+id/tvHeroPendingCount"
-                    android:layout_width="wrap_content"
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvHeroTotal"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_hero_pill"
-                    android:fontFamily="@font/onest_medium"
-                    android:paddingHorizontal="12dp"
-                    android:paddingVertical="5dp"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="@font/martian_mono_bold"
+                    android:letterSpacing="-0.03"
+                    android:maxLines="1"
                     android:textColor="@color/white"
-                    android:textSize="12.5sp" />
+                    android:textSize="@dimen/hero_total_size"
+                    app:autoSizeMaxTextSize="@dimen/hero_total_size"
+                    app:autoSizeMinTextSize="20sp"
+                    app:autoSizeStepGranularity="1sp"
+                    app:autoSizeTextType="uniform" />
+
+                <!-- Segmented Utility Breakdown -->
+                <LinearLayout
+                    android:id="@+id/layoutHeroBreakdown"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:id="@+id/barHeroBreakdown"
+                        android:layout_width="match_parent"
+                        android:layout_height="6dp"
+                        android:background="@drawable/bg_hero_bar_track"
+                        android:orientation="horizontal">
+
+                        <View
+                            android:id="@+id/barSegmentEl"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:background="@color/hero_meter_el" />
+
+                        <View
+                            android:id="@+id/barSegmentGas"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:background="@color/hero_meter_gas" />
+
+                        <View
+                            android:id="@+id/barSegmentWater"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:background="@color/hero_meter_water" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:id="@+id/legendEl"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <View
+                                    android:layout_width="6dp"
+                                    android:layout_height="6dp"
+                                    android:layout_marginEnd="5dp"
+                                    android:background="@drawable/bg_hero_dot"
+                                    android:backgroundTint="@color/hero_meter_el" />
+
+                                <androidx.appcompat.widget.AppCompatTextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/onest_regular"
+                                    android:maxLines="1"
+                                    android:text="@string/type_electricity"
+                                    android:textColor="#B8C3EB"
+                                    android:textSize="11sp"
+                                    app:autoSizeMaxTextSize="11sp"
+                                    app:autoSizeMinTextSize="9sp"
+                                    app:autoSizeStepGranularity="0.5sp"
+                                    app:autoSizeTextType="uniform" />
+                            </LinearLayout>
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/tvHeroElAmount"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="1dp"
+                                android:fontFamily="@font/onest_bold"
+                                android:maxLines="1"
+                                android:textColor="@color/white"
+                                android:textSize="12.5sp"
+                                app:autoSizeMaxTextSize="12.5sp"
+                                app:autoSizeMinTextSize="9.5sp"
+                                app:autoSizeStepGranularity="0.5sp"
+                                app:autoSizeTextType="uniform" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/legendGas"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <View
+                                    android:layout_width="6dp"
+                                    android:layout_height="6dp"
+                                    android:layout_marginEnd="5dp"
+                                    android:background="@drawable/bg_hero_dot"
+                                    android:backgroundTint="@color/hero_meter_gas" />
+
+                                <androidx.appcompat.widget.AppCompatTextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/onest_regular"
+                                    android:maxLines="1"
+                                    android:text="@string/type_gas"
+                                    android:textColor="#B8C3EB"
+                                    android:textSize="11sp"
+                                    app:autoSizeMaxTextSize="11sp"
+                                    app:autoSizeMinTextSize="9sp"
+                                    app:autoSizeStepGranularity="0.5sp"
+                                    app:autoSizeTextType="uniform" />
+                            </LinearLayout>
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/tvHeroGasAmount"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="1dp"
+                                android:fontFamily="@font/onest_bold"
+                                android:maxLines="1"
+                                android:textColor="@color/white"
+                                android:textSize="12.5sp"
+                                app:autoSizeMaxTextSize="12.5sp"
+                                app:autoSizeMinTextSize="9.5sp"
+                                app:autoSizeStepGranularity="0.5sp"
+                                app:autoSizeTextType="uniform" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/legendWater"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <View
+                                    android:layout_width="6dp"
+                                    android:layout_height="6dp"
+                                    android:layout_marginEnd="5dp"
+                                    android:background="@drawable/bg_hero_dot"
+                                    android:backgroundTint="@color/hero_meter_water" />
+
+                                <androidx.appcompat.widget.AppCompatTextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/onest_regular"
+                                    android:maxLines="1"
+                                    android:text="@string/type_water"
+                                    android:textColor="#B8C3EB"
+                                    android:textSize="11sp"
+                                    app:autoSizeMaxTextSize="11sp"
+                                    app:autoSizeMinTextSize="9sp"
+                                    app:autoSizeStepGranularity="0.5sp"
+                                    app:autoSizeTextType="uniform" />
+                            </LinearLayout>
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/tvHeroWaterAmount"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="1dp"
+                                android:fontFamily="@font/onest_bold"
+                                android:maxLines="1"
+                                android:textColor="@color/white"
+                                android:textSize="12.5sp"
+                                app:autoSizeMaxTextSize="12.5sp"
+                                app:autoSizeMinTextSize="9.5sp"
+                                app:autoSizeStepGranularity="0.5sp"
+                                app:autoSizeTextType="uniform" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- 2-Column Equal Stat Tiles -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_hero_tile"
+                        android:orientation="vertical"
+                        android:paddingStart="14dp"
+                        android:paddingTop="11dp"
+                        android:paddingEnd="14dp"
+                        android:paddingBottom="11dp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/onest_regular"
+                            android:maxLines="1"
+                            android:text="@string/hero_stat_meters_label"
+                            android:textColor="#B8C3EB"
+                            android:textSize="11.5sp" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/tvHeroMeterCount"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:fontFamily="@font/onest_bold"
+                            android:maxLines="1"
+                            android:textColor="@color/white"
+                            android:textSize="15.5sp"
+                            app:autoSizeMaxTextSize="15.5sp"
+                            app:autoSizeMinTextSize="11sp"
+                            app:autoSizeStepGranularity="0.5sp"
+                            app:autoSizeTextType="uniform" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_hero_tile"
+                        android:orientation="vertical"
+                        android:paddingStart="14dp"
+                        android:paddingTop="11dp"
+                        android:paddingEnd="14dp"
+                        android:paddingBottom="11dp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/onest_regular"
+                            android:maxLines="1"
+                            android:text="@string/hero_stat_month_label"
+                            android:textColor="#B8C3EB"
+                            android:textSize="11.5sp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <View
+                                android:id="@+id/viewHeroStatusDot"
+                                android:layout_width="7dp"
+                                android:layout_height="7dp"
+                                android:layout_marginEnd="6dp"
+                                android:background="@drawable/bg_hero_dot" />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/tvHeroPendingCount"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/onest_bold"
+                                android:maxLines="1"
+                                android:textColor="@color/white"
+                                android:textSize="15.5sp"
+                                app:autoSizeMaxTextSize="15.5sp"
+                                app:autoSizeMinTextSize="11sp"
+                                app:autoSizeStepGranularity="0.5sp"
+                                app:autoSizeTextType="uniform" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
             </LinearLayout>
-        </LinearLayout>
+        </FrameLayout>
 
         <!-- Group Filter Chips -->
         <HorizontalScrollView

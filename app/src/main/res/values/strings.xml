@@ -59,6 +59,12 @@
     <string name="hero_meter_count">Hisoblagichlar soni: %d</string>
     <string name="hero_pending_count">Bu oy ko\'rsatkich olinmagan: %d</string>
     <string name="hero_all_taken">Bu oy hammasi olingan</string>
+    <string name="hero_stat_meters_label">Hisoblagichlar</string>
+    <string name="hero_stat_meters_value">%d ta</string>
+    <string name="hero_stat_month_label">Bu oy holati</string>
+    <string name="hero_stat_pending_short">%d ta kutilmoqda</string>
+    <string name="hero_stat_all_done_short">Hammasi olindi</string>
+    <string name="hero_month_progress">%1$d / %2$d olingan</string>
     <string name="status_pending">Kutilmoqda</string>
     <string name="status_taken">Olingan</string>
     <string name="status_not_taken_month">Bu oy olinmagan</string>

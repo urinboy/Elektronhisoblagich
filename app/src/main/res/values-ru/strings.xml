@@ -59,6 +59,12 @@
     <string name="hero_meter_count">Счётчиков: %d</string>
     <string name="hero_pending_count">Без показаний в этом месяце: %d</string>
     <string name="hero_all_taken">Показания за этот месяц сняты</string>
+    <string name="hero_stat_meters_label">Счётчики</string>
+    <string name="hero_stat_meters_value">%d шт.</string>
+    <string name="hero_stat_month_label">За этот месяц</string>
+    <string name="hero_stat_pending_short">Ждут: %d</string>
+    <string name="hero_stat_all_done_short">Всё снято</string>
+    <string name="hero_month_progress">Снято %1$d из %2$d</string>
     <string name="status_pending">Ожидается</string>
     <string name="status_taken">Снято</string>
     <string name="status_not_taken_month">В этом месяце не снято</string>

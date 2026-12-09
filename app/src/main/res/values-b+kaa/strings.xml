@@ -59,6 +59,12 @@
     <string name="hero_meter_count">Esaplaǵıshlar sanı: %d</string>
     <string name="hero_pending_count">Bul ayda kórsetkish alınbaǵan: %d</string>
     <string name="hero_all_taken">Bul ayda hámmesi alınǵan</string>
+    <string name="hero_stat_meters_label">Esaplaǵıshlar</string>
+    <string name="hero_stat_meters_value">%d dana</string>
+    <string name="hero_stat_month_label">Bul ay jaǵdayı</string>
+    <string name="hero_stat_pending_short">%d kútilmekte</string>
+    <string name="hero_stat_all_done_short">Hámmesi alındı</string>
+    <string name="hero_month_progress">%1$d / %2$d alınǵan</string>
     <string name="status_pending">Kútilmekte</string>
     <string name="status_taken">Alınǵan</string>
     <string name="status_not_taken_month">Bul ayda alınbaǵan</string>
