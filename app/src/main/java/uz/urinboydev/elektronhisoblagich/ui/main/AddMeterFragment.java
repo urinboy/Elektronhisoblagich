@@ -100,6 +100,9 @@ public class AddMeterFragment extends Fragment {
         int accent = ContextCompat.getColor(requireContext(), R.color.app_accent);
         int line = ContextCompat.getColor(requireContext(), R.color.app_line);
         int ink = ContextCompat.getColor(requireContext(), R.color.app_ink);
+        int soft = ContextCompat.getColor(requireContext(), R.color.app_soft);
+        int activeBg = ContextCompat.getColor(requireContext(), R.color.nav_pill_active);
+        card.setCardBackgroundColor(selected ? activeBg : soft);
         card.setStrokeColor(selected ? accent : line);
         card.setStrokeWidth(Math.round((selected ? 2f : 1f) * density));
         label.setTextColor(selected ? accent : ink);

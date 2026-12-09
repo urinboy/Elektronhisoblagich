@@ -164,17 +164,24 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
+                    android:baselineAligned="false"
                     android:orientation="horizontal">
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnTorch"
                         style="@style/Widget.Material3.Button.OutlinedButton"
                         android:layout_width="0dp"
-                        android:layout_height="48dp"
+                        android:layout_height="match_parent"
                         android:layout_marginEnd="6dp"
                         android:layout_weight="1"
                         android:backgroundTint="@color/app_soft"
                         android:fontFamily="@font/onest_semibold"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:maxLines="2"
+                        android:minHeight="48dp"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="8dp"
                         android:text="@string/btn_torch_on"
                         android:textColor="@color/app_ink"
                         app:cornerRadius="14dp"
@@ -183,10 +190,16 @@
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnCapture"
                         android:layout_width="0dp"
-                        android:layout_height="48dp"
+                        android:layout_height="match_parent"
                         android:layout_marginStart="6dp"
                         android:layout_weight="1"
                         android:fontFamily="@font/onest_semibold"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:maxLines="2"
+                        android:minHeight="48dp"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="8dp"
                         android:text="@string/btn_take_photo"
                         app:cornerRadius="14dp" />
                 </LinearLayout>

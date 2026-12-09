@@ -32,37 +32,69 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:baselineAligned="false"
                     android:orientation="horizontal">
 
                     <com.google.android.material.card.MaterialCardView
                         android:id="@+id/segEl"
                         android:layout_width="0dp"
-                        android:layout_height="76dp"
+                        android:layout_height="wrap_content"
                         android:layout_marginEnd="6dp"
                         android:layout_weight="1"
                         android:clickable="true"
                         android:focusable="true"
-                        app:cardBackgroundColor="@color/app_soft"
+                        app:cardBackgroundColor="@color/nav_pill_active"
                         app:cardCornerRadius="16dp"
                         app:cardElevation="0dp"
                         app:strokeColor="@color/app_accent"
                         app:strokeWidth="2dp">
 
-                        <TextView
-                            android:id="@+id/tvSegEl"
+                        <LinearLayout
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:fontFamily="@font/onest_semibold"
+                            android:layout_height="wrap_content"
                             android:gravity="center"
-                            android:text="@string/type_electricity"
-                            android:textColor="@color/app_accent"
-                            android:textSize="14sp" />
+                            android:minHeight="94dp"
+                            android:orientation="vertical"
+                            android:paddingHorizontal="6dp"
+                            android:paddingVertical="12dp">
+
+                            <FrameLayout
+                                android:layout_width="38dp"
+                                android:layout_height="38dp"
+                                android:background="@drawable/bg_badge_rounded"
+                                android:backgroundTint="@color/meter_el_bg">
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:layout_gravity="center"
+                                    android:contentDescription="@null"
+                                    android:src="@drawable/ic_meter_el"
+                                    app:tint="@color/meter_el" />
+                            </FrameLayout>
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/tvSegEl"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:fontFamily="@font/onest_semibold"
+                                android:gravity="center"
+                                android:maxLines="1"
+                                android:text="@string/type_electricity"
+                                android:textColor="@color/app_accent"
+                                android:textSize="13.5sp"
+                                app:autoSizeMaxTextSize="13.5sp"
+                                app:autoSizeMinTextSize="10sp"
+                                app:autoSizeStepGranularity="0.5sp"
+                                app:autoSizeTextType="uniform" />
+                        </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
                     <com.google.android.material.card.MaterialCardView
                         android:id="@+id/segGas"
                         android:layout_width="0dp"
-                        android:layout_height="76dp"
+                        android:layout_height="wrap_content"
                         android:layout_marginHorizontal="3dp"
                         android:layout_weight="1"
                         android:clickable="true"
@@ -73,21 +105,52 @@
                         app:strokeColor="@color/app_line"
                         app:strokeWidth="1dp">
 
-                        <TextView
-                            android:id="@+id/tvSegGas"
+                        <LinearLayout
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:fontFamily="@font/onest_semibold"
+                            android:layout_height="wrap_content"
                             android:gravity="center"
-                            android:text="@string/type_gas"
-                            android:textColor="@color/app_ink"
-                            android:textSize="14sp" />
+                            android:minHeight="94dp"
+                            android:orientation="vertical"
+                            android:paddingHorizontal="6dp"
+                            android:paddingVertical="12dp">
+
+                            <FrameLayout
+                                android:layout_width="38dp"
+                                android:layout_height="38dp"
+                                android:background="@drawable/bg_badge_rounded"
+                                android:backgroundTint="@color/meter_gas_bg">
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:layout_gravity="center"
+                                    android:contentDescription="@null"
+                                    android:src="@drawable/ic_meter_gas"
+                                    app:tint="@color/meter_gas" />
+                            </FrameLayout>
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/tvSegGas"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:fontFamily="@font/onest_semibold"
+                                android:gravity="center"
+                                android:maxLines="1"
+                                android:text="@string/type_gas"
+                                android:textColor="@color/app_ink"
+                                android:textSize="13.5sp"
+                                app:autoSizeMaxTextSize="13.5sp"
+                                app:autoSizeMinTextSize="10sp"
+                                app:autoSizeStepGranularity="0.5sp"
+                                app:autoSizeTextType="uniform" />
+                        </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
                     <com.google.android.material.card.MaterialCardView
                         android:id="@+id/segWater"
                         android:layout_width="0dp"
-                        android:layout_height="76dp"
+                        android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
                         android:layout_weight="1"
                         android:clickable="true"
@@ -98,15 +161,46 @@
                         app:strokeColor="@color/app_line"
                         app:strokeWidth="1dp">
 
-                        <TextView
-                            android:id="@+id/tvSegWater"
+                        <LinearLayout
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:fontFamily="@font/onest_semibold"
+                            android:layout_height="wrap_content"
                             android:gravity="center"
-                            android:text="@string/type_water"
-                            android:textColor="@color/app_ink"
-                            android:textSize="14sp" />
+                            android:minHeight="94dp"
+                            android:orientation="vertical"
+                            android:paddingHorizontal="6dp"
+                            android:paddingVertical="12dp">
+
+                            <FrameLayout
+                                android:layout_width="38dp"
+                                android:layout_height="38dp"
+                                android:background="@drawable/bg_badge_rounded"
+                                android:backgroundTint="@color/meter_water_bg">
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:layout_gravity="center"
+                                    android:contentDescription="@null"
+                                    android:src="@drawable/ic_meter_water"
+                                    app:tint="@color/meter_water" />
+                            </FrameLayout>
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/tvSegWater"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:fontFamily="@font/onest_semibold"
+                                android:gravity="center"
+                                android:maxLines="1"
+                                android:text="@string/type_water"
+                                android:textColor="@color/app_ink"
+                                android:textSize="13.5sp"
+                                app:autoSizeMaxTextSize="13.5sp"
+                                app:autoSizeMinTextSize="10sp"
+                                app:autoSizeStepGranularity="0.5sp"
+                                app:autoSizeTextType="uniform" />
+                        </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
                 </LinearLayout>
 
