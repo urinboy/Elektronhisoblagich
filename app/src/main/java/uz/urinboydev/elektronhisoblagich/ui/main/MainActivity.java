@@ -37,6 +37,7 @@ public class MainActivity extends BaseActivity implements MainNavigator {
     private TextView tvTopTitle;
     private View btnLanguage;
     private ImageView ivTopLanguageFlag;
+    private ImageButton btnSettings;
 
     private View navItemHome;
     private View navItemScan;
@@ -78,6 +79,11 @@ public class MainActivity extends BaseActivity implements MainNavigator {
         tvTopTitle = findViewById(R.id.tvTopTitle);
         btnLanguage = findViewById(R.id.btnLanguage);
         ivTopLanguageFlag = findViewById(R.id.ivTopLanguageFlag);
+        btnSettings = findViewById(R.id.btnSettings);
+
+        if (savedInstanceState == null && appPreferences.isAutoMaskAccounts()) {
+            appPreferences.clearRevealedAccounts();
+        }
 
         navItemHome = findViewById(R.id.navItemHome);
         navItemScan = findViewById(R.id.navItemScan);
@@ -93,6 +99,7 @@ public class MainActivity extends BaseActivity implements MainNavigator {
         tvNavAuthor = findViewById(R.id.tvNavAuthor);
 
         btnTopBack.setOnClickListener(v -> handleBackNavigation());
+        btnSettings.setOnClickListener(v -> openSettings());
         setupLanguageButton();
         setupThemeButton();
         setupNavigation();
@@ -243,12 +250,15 @@ public class MainActivity extends BaseActivity implements MainNavigator {
         tvTopTitle.setText(title);
         btnTopBack.setVisibility(showBack ? View.VISIBLE : View.GONE);
         Fragment current = getSupportFragmentManager().findFragmentById(R.id.fragmentContainer);
+        btnSettings.setVisibility(current instanceof SettingsFragment ? View.GONE : View.VISIBLE);
         if (current instanceof TariffFragment) {
             selectNavItem(R.id.nav_tariff);
         } else if (current instanceof ChooseMeterFragment) {
             selectNavItem(R.id.nav_scan);
         } else if (current instanceof AuthorFragment) {
             selectNavItem(R.id.nav_author);
+        } else if (current instanceof SettingsFragment) {
+            selectNavItem(0);
         } else {
             selectNavItem(R.id.nav_home);
         }
@@ -292,12 +302,25 @@ public class MainActivity extends BaseActivity implements MainNavigator {
                 .commit();
     }
 
-    private void openAuthor() {
+    @Override
+    public void openAuthor() {
         selectNavItem(R.id.nav_author);
         FragmentManager fm = getSupportFragmentManager();
         fm.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
         beginAnimatedTransaction()
                 .replace(R.id.fragmentContainer, new AuthorFragment())
+                .commit();
+    }
+
+    @Override
+    public void openSettings() {
+        Fragment current = getSupportFragmentManager().findFragmentById(R.id.fragmentContainer);
+        if (current instanceof SettingsFragment) {
+            return;
+        }
+        beginAnimatedTransaction()
+                .replace(R.id.fragmentContainer, new SettingsFragment())
+                .addToBackStack("settings")
                 .commit();
     }
 

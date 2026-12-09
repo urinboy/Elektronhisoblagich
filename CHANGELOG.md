@@ -2,6 +2,15 @@
 
 Loyiha [Semantic Versioning (SemVer)](https://semver.org/) tamoyili asosida versiyalanadi.
 
+## [Kutilmoqda / Unreleased]
+
+### Qo'shildi
+- **Sozlamalar (`SettingsFragment`) bo'limi:** `MainActivity` yuqori paneliga tishli g'ildirak (`btnSettings`) tugmasi qo'shildi.
+- **Ko'rinish, skaner va ma'lumotlar boshqaruvi:** til tanlash, 3 bosqichli mavzu (`Tizim` / `Yorug'` / `Qorong'i`), sukut bo'yicha OCR usuli (`Usul B` / `Usul A`), hisob raqamlarini avtomatik yashirish tugmasi, oflayn JSON zaxira eksport/import (`MeterBackupHelper`), saqlangan ko'rsatkich suratlarini tozalash va tanishtiruvni (`OnboardingActivity`) qayta ko'rish qo'shildi.
+
+### Yangilandi
+- **Tarif ekrani tartibi:** `Tajriba rejimi (A/B)` va `Namuna ma'lumotni tiklash` amallari `TarifFragment` dan `SettingsFragment` ga ko'chirildi.
+
 ## [1.3.0] — 2026-12-09 (`versionCode = 4`)
 
 ### Qo'shildi

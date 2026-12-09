@@ -11,11 +11,13 @@
     <string name="cd_back">Назад</string>
     <string name="cd_theme">Светлая и тёмная тема</string>
     <string name="cd_language">Язык</string>
+    <string name="cd_settings">Настройки</string>
 
     <!-- Titles -->
     <string name="title_meters">Счётчики</string>
     <string name="title_tariff">Тариф</string>
     <string name="title_author">Автор</string>
+    <string name="title_settings">Настройки</string>
     <string name="title_add_meter">Новый счётчик</string>
     <string name="title_choose_meter">Какой счётчик?</string>
     <string name="title_scanner">Сканер</string>
@@ -221,4 +223,42 @@
     <string name="author_bullet_3">Распознавание цифр выполняется на устройстве</string>
     <string name="author_tech_title">Технологии</string>
     <string name="author_tech_offline">Офлайн-архитектура</string>
+
+    <!-- Settings -->
+    <string name="settings_section_appearance">Внешний вид и язык</string>
+    <string name="settings_section_scanner">Сканер и OCR</string>
+    <string name="settings_section_data">Конфиденциальность и данные</string>
+    <string name="settings_section_about">Руководство и приложение</string>
+    <string name="settings_language_title">Язык приложения</string>
+    <string name="settings_theme_title">Тема</string>
+    <string name="settings_theme_subtitle">Светлое, тёмное или системное оформление</string>
+    <string name="settings_theme_system">Система</string>
+    <string name="settings_theme_light">Светлая</string>
+    <string name="settings_theme_dark">Тёмная</string>
+    <string name="settings_ocr_title">Метод распознавания по умолчанию</string>
+    <string name="settings_ocr_subtitle">Метод B обрезает область рамки и усиливает контраст</string>
+    <string name="settings_auto_mask_title">Скрывать лицевые счета</string>
+    <string name="settings_auto_mask_subtitle">Маскировать номера счетов при каждом открытии</string>
+    <string name="settings_backup_title">Офлайн-резервная копия (JSON)</string>
+    <string name="settings_backup_subtitle">Сохранение или восстановление счётчиков, истории и тарифов</string>
+    <string name="settings_backup_sheet_title">Резервная копия данных</string>
+    <string name="settings_backup_export">Сохранить резервную копию (Экспорт)</string>
+    <string name="settings_backup_import">Восстановить из файла (Импорт)</string>
+    <string name="settings_backup_import_confirm_title">Восстановление из копии</string>
+    <string name="settings_backup_import_confirm_msg">Текущие счётчики, показания и тарифы будут заменены данными из выбранного файла.</string>
+    <string name="btn_confirm_import">Да, восстановить</string>
+    <string name="toast_backup_exported">Резервная копия сохранена</string>
+    <string name="toast_backup_export_failed">Не удалось сохранить резервную копию</string>
+    <string name="toast_backup_imported">Данные восстановлены из копии</string>
+    <string name="toast_backup_import_failed">Файл копии повреждён или неверного формата</string>
+    <string name="settings_clear_photos_title">Очистить сохранённые фото</string>
+    <string name="settings_clear_photos_empty">Сохранённых фото показаний нет</string>
+    <string name="settings_clear_photos_stats">%1$d фото · %2$s (цифры сохранятся)</string>
+    <string name="settings_clear_photos_confirm_msg">Все сохранённые фото счётчиков (%1$s) будут удалены. Цифровые показания и история сохранятся.</string>
+    <string name="btn_confirm_clear">Да, очистить</string>
+    <string name="toast_photos_cleared">Фото очищены</string>
+    <string name="settings_replay_onboarding_title">Посмотреть обучение заново</string>
+    <string name="settings_replay_onboarding_subtitle">Краткий обзор возможностей приложения</string>
+    <string name="settings_about_title">О приложении и авторе</string>
+    <string name="settings_about_subtitle">%1$s · 100%% офлайн</string>
 </resources>

@@ -11,11 +11,13 @@
     <string name="cd_back">Orqaga</string>
     <string name="cd_theme">Yorug\' va qorong\'i rejim</string>
     <string name="cd_language">Til</string>
+    <string name="cd_settings">Sozlamalar</string>
 
     <!-- Titles -->
     <string name="title_meters">Hisoblagichlar</string>
     <string name="title_tariff">Tarif</string>
     <string name="title_author">Muallif</string>
+    <string name="title_settings">Sozlamalar</string>
     <string name="title_add_meter">Yangi hisoblagich</string>
     <string name="title_choose_meter">Qaysi hisoblagich?</string>
     <string name="title_scanner">Skaner</string>
@@ -231,4 +233,45 @@
     <string name="author_tech_mlkit" translatable="false">ML Kit OCR</string>
     <string name="author_tech_room" translatable="false">Room SQLite</string>
     <string name="author_tech_offline">Oflayn arxitektura</string>
+
+    <!-- Settings -->
+    <string name="settings_section_appearance">Ko\'rinish va til</string>
+    <string name="settings_section_scanner">Skaner va OCR</string>
+    <string name="settings_section_data">Maxfiylik va ma\'lumotlar</string>
+    <string name="settings_section_about">Qo\'llanma va ilova</string>
+    <string name="settings_language_title">Ilova tili</string>
+    <string name="settings_lang_uz" translatable="false">O\'zbekcha</string>
+    <string name="settings_lang_kaa" translatable="false">Qaraqalpaqsha</string>
+    <string name="settings_lang_ru" translatable="false">Русский</string>
+    <string name="settings_theme_title">Mavzu</string>
+    <string name="settings_theme_subtitle">Yorug\', qorong\'i yoki tizimga mos ko\'rinish</string>
+    <string name="settings_theme_system">Tizim</string>
+    <string name="settings_theme_light">Yorug\'</string>
+    <string name="settings_theme_dark">Qorong\'i</string>
+    <string name="settings_ocr_title">Sukut bo\'yicha tanish usuli</string>
+    <string name="settings_ocr_subtitle">B usul ramka ichini kesib va kontrastlab aniqroq o\'qiydi</string>
+    <string name="settings_auto_mask_title">Hisob raqamlarini yashirish</string>
+    <string name="settings_auto_mask_subtitle">Ilova ochilganda barcha hisob raqamlarini maskalash</string>
+    <string name="settings_backup_title">Oflayn zaxira (JSON)</string>
+    <string name="settings_backup_subtitle">Hisoblagichlar, tarix va tariflarni saqlash yoki tiklash</string>
+    <string name="settings_backup_sheet_title">Ma\'lumotlar zaxirasi</string>
+    <string name="settings_backup_export">Zaxira faylini saqlash (Eksport)</string>
+    <string name="settings_backup_import">Zaxiradan tiklash (Import)</string>
+    <string name="settings_backup_import_confirm_title">Zaxiradan tiklash</string>
+    <string name="settings_backup_import_confirm_msg">Joriy hisoblagichlar, ko\'rsatkichlar va tariflar tanlangan zaxira fayli bilan almashtiriladi.</string>
+    <string name="btn_confirm_import">Ha, tiklash</string>
+    <string name="toast_backup_exported">Zaxira fayli saqlandi</string>
+    <string name="toast_backup_export_failed">Zaxira faylini saqlab bo\'lmadi</string>
+    <string name="toast_backup_imported">Ma\'lumotlar zaxiradan tiklandi</string>
+    <string name="toast_backup_import_failed">Zaxira fayli noto\'g\'ri yoki buzilgan</string>
+    <string name="settings_clear_photos_title">Saqlangan suratlarni tozalash</string>
+    <string name="settings_clear_photos_empty">Saqlangan ko\'rsatkich suratlari yo\'q</string>
+    <string name="settings_clear_photos_stats">%1$d ta surat · %2$s (raqamlar saqlanadi)</string>
+    <string name="settings_clear_photos_confirm_msg">Barcha saqlangan hisoblagich suratlari (%1$s) o\'chiriladi. Raqamli ko\'rsatkichlar va tarix saqlanib qoladi.</string>
+    <string name="btn_confirm_clear">Ha, tozalash</string>
+    <string name="toast_photos_cleared">Suratlar tozalandi</string>
+    <string name="settings_replay_onboarding_title">Tanishtiruvni qayta ko\'rish</string>
+    <string name="settings_replay_onboarding_subtitle">Ilova imkoniyatlari bo\'yicha qisqa yo\'riqnoma</string>
+    <string name="settings_about_title">Ilova va muallif haqida</string>
+    <string name="settings_about_subtitle">%1$s · 100%% oflayn</string>
 </resources>

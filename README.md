@@ -13,6 +13,7 @@ Elektr, gaz va suv hisoblagichi ko'rsatkichini kamera orqali o'qib, sarf va to'l
 - Split-Flap mexanik tablo + qizil kasr ko'rinishidagi ko'rsatkich kartalari
 - Bir yoki ikki bosqichli tarif bo'yicha sarf va to'lov hisobi
 - Ko'rsatkichlar tarixi, suratlar va oylik sarf grafigi
+- Sozlamalar bo'limi (til, tizim/yorug'/qorong'i mavzu, standart OCR usuli, hisob raqamini avtomatik yashirish, oflayn JSON zaxira/tiklash, surat keshini tozalash)
 - Muallif va topshiriq ma'lumotlari bo'limi
 - Uch til: o'zbek, qoraqalpoq, rus
 - Yorug' va qorong'i rejim
@@ -40,10 +41,10 @@ TZ'da interfeys HTML (WebView) sifatida yozilgan; hozirgi ilovada ekranlar XML'd
 
 ```
 app/src/main/java/uz/urinboydev/elektronhisoblagich/
-├── data/    Room bazasi, repository, sozlamalar
+├── data/    Room bazasi, repository, JSON zaxira, sozlamalar
 ├── model/   hisoblagich turlari va to'lov hisobi
 ├── ocr/     rasmni tayyorlash, ML Kit, raqam filtri, tajriba CSV
-└── ui/      splash, onboarding, main, scanner, experiment, common
+└── ui/      splash, onboarding, main (sozlamalar va muallif bilan), scanner, experiment, common
 docs/        texnik topshiriq va HTML prototiplar
 ```
 
@@ -72,7 +73,7 @@ Tadqiqot savoli: suratni oldindan tayyorlash tanish aniqligini qanchaga oshiradi
 - **A usul:** to'liq surat to'g'ridan-to'g'ri ML Kit'ga beriladi.
 - **B usul:** surat ramka bo'yicha kesiladi, kontrasti oshiriladi va raqam qoidalari bilan saralanadi.
 
-Rejim **Tarif** yoki **Skaner** bo'limidan ochiladi. Har bir surat ikkala usulda sinaladi. Haqiqiy qiymat, hisoblagich turi (mexanik yoki elektron) va yorug'lik qo'lda belgilanadi.
+Rejim **Sozlamalar** (yuqori o'ng burchakdagi tishli g'ildirak) yoki **Skaner** bo'limidan ochiladi. Har bir surat ikkala usulda sinaladi. Haqiqiy qiymat, hisoblagich turi (mexanik yoki elektron) va yorug'lik qo'lda belgilanadi.
 
 Reja: 2 tur × 2 yorug'lik × 10 = 40 ta surat.
 

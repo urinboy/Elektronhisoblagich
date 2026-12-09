@@ -11,11 +11,13 @@
     <string name="cd_back">Artqa</string>
     <string name="cd_theme">Jaqtı hám qarańǵı rejim</string>
     <string name="cd_language">Til</string>
+    <string name="cd_settings">Sazlawlar</string>
 
     <!-- Titles -->
     <string name="title_meters">Esaplaǵıshlar</string>
     <string name="title_tariff">Tarif</string>
     <string name="title_author">Avtor</string>
+    <string name="title_settings">Sazlawlar</string>
     <string name="title_add_meter">Jańa esaplaǵısh</string>
     <string name="title_choose_meter">Qaysı esaplaǵısh?</string>
     <string name="title_scanner">Skaner</string>
@@ -221,4 +223,42 @@
     <string name="author_bullet_3">Sandı tanıw qurılma ishinde orınlanadı</string>
     <string name="author_tech_title">Texnologiyalar</string>
     <string name="author_tech_offline">Oflayn arxitektura</string>
+
+    <!-- Settings -->
+    <string name="settings_section_appearance">Kórinis hám til</string>
+    <string name="settings_section_scanner">Skaner hám OCR</string>
+    <string name="settings_section_data">Qupıyalıq hám maǵlıwmatlar</string>
+    <string name="settings_section_about">Qollanba hám qosımsha</string>
+    <string name="settings_language_title">Qosımsha tili</string>
+    <string name="settings_theme_title">Tema</string>
+    <string name="settings_theme_subtitle">Jaqtı, qarańǵı yamasa sistemaǵa say kórinis</string>
+    <string name="settings_theme_system">Sistema</string>
+    <string name="settings_theme_light">Jaqtı</string>
+    <string name="settings_theme_dark">Qarańǵı</string>
+    <string name="settings_ocr_title">Ádepki tanıw usılı</string>
+    <string name="settings_ocr_subtitle">B usılı ramka ishin kesip hám kontrastlap anıǵıraq oqıydı</string>
+    <string name="settings_auto_mask_title">Esap nomerlerin jasırıw</string>
+    <string name="settings_auto_mask_subtitle">Qosımsha ashılǵanda barlıq esap nomerlerin maskalaw</string>
+    <string name="settings_backup_title">Oflayn rezerv (JSON)</string>
+    <string name="settings_backup_subtitle">Esaplaǵıshlar, tariyx hám tariflerdi saqlaw yamasa tiklew</string>
+    <string name="settings_backup_sheet_title">Maǵlıwmatlar rezervi</string>
+    <string name="settings_backup_export">Rezerv faylın saqlaw (Eksport)</string>
+    <string name="settings_backup_import">Rezervten tiklew (Import)</string>
+    <string name="settings_backup_import_confirm_title">Rezervten tiklew</string>
+    <string name="settings_backup_import_confirm_msg">Házirgi esaplaǵıshlar, kórsetkishler hám tarifler tańlanǵan rezerv faylı menen almastırıladı.</string>
+    <string name="btn_confirm_import">Awa, tiklew</string>
+    <string name="toast_backup_exported">Rezerv faylı saqlandı</string>
+    <string name="toast_backup_export_failed">Rezerv faylın saqlaw múmkin bolmadı</string>
+    <string name="toast_backup_imported">Maǵlıwmatlar rezervten tiklendi</string>
+    <string name="toast_backup_import_failed">Rezerv faylı nadurıs yamasa buzılǵan</string>
+    <string name="settings_clear_photos_title">Saqlanǵan súwretlerdi tazalaw</string>
+    <string name="settings_clear_photos_empty">Saqlanǵan kórsetkish súwretleri joq</string>
+    <string name="settings_clear_photos_stats">%1$d súwret · %2$s (sanlar saqlanadı)</string>
+    <string name="settings_clear_photos_confirm_msg">Barlıq saqlanǵan esaplaǵısh súwretleri (%1$s) óshiriledi. Sanlı kórsetkishler hám tariyx saqlanıp qaladı.</string>
+    <string name="btn_confirm_clear">Awa, tazalaw</string>
+    <string name="toast_photos_cleared">Súwretler tazalandı</string>
+    <string name="settings_replay_onboarding_title">Tanıstırıwdı qayta kóriw</string>
+    <string name="settings_replay_onboarding_subtitle">Qosımsha múmkinshilikleri boyınsha qısqa qollanba</string>
+    <string name="settings_about_title">Qosımsha hám avtor haqqında</string>
+    <string name="settings_about_subtitle">%1$s · 100%% oflayn</string>
 </resources>

@@ -21,11 +21,17 @@ public interface ReadingDao {
     @Insert
     long insert(ReadingEntity reading);
 
+    @Query("SELECT * FROM readings ORDER BY id ASC")
+    List<ReadingEntity> getAllAscSync();
+
     @Query("SELECT photoPath FROM readings WHERE meterId = :meterId AND photoPath IS NOT NULL")
     List<String> getPhotoPathsForMeterSync(long meterId);
 
     @Query("SELECT photoPath FROM readings WHERE photoPath IS NOT NULL")
     List<String> getAllPhotoPathsSync();
+
+    @Query("UPDATE readings SET photoPath = NULL WHERE photoPath IS NOT NULL")
+    void clearAllPhotoPaths();
 
     @Query("DELETE FROM readings WHERE meterId = :meterId")
     void deleteForMeter(long meterId);

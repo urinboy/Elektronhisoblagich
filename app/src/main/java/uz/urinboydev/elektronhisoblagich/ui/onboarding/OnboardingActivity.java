@@ -27,12 +27,15 @@ import uz.urinboydev.elektronhisoblagich.ui.main.MainActivity;
 
 public class OnboardingActivity extends BaseActivity {
 
+    public static final String EXTRA_REPLAY = "extra_replay";
+
     private static final String STATE_STEP = "onboarding_step";
     private static final int STEP_LANGUAGE = 0;
     private static final int STEP_SLIDES = 1;
     private static final int STEP_DONE = 2;
 
     private int currentStep = STEP_LANGUAGE;
+    private boolean replayMode;
 
     private View stepLanguage;
     private View stepSlides;
@@ -62,8 +65,11 @@ public class OnboardingActivity extends BaseActivity {
         setContentView(R.layout.activity_onboarding);
         applySystemBarInsets(findViewById(R.id.onboardingRoot));
 
+        replayMode = getIntent().getBooleanExtra(EXTRA_REPLAY, false);
         if (savedInstanceState != null) {
-            currentStep = savedInstanceState.getInt(STATE_STEP, STEP_LANGUAGE);
+            currentStep = savedInstanceState.getInt(STATE_STEP, replayMode ? STEP_SLIDES : STEP_LANGUAGE);
+        } else if (replayMode) {
+            currentStep = STEP_SLIDES;
         }
 
         configureTabletCard();
@@ -158,6 +164,9 @@ public class OnboardingActivity extends BaseActivity {
             int pos = viewPager.getCurrentItem();
             if (pos > 0) {
                 viewPager.setCurrentItem(pos - 1, true);
+            } else if (replayMode) {
+                finish();
+                overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
             } else {
                 showStep(STEP_LANGUAGE, true);
             }
@@ -175,7 +184,7 @@ public class OnboardingActivity extends BaseActivity {
         findViewById(R.id.btnOpenApp).setOnClickListener(v -> finishOnboarding());
         findViewById(R.id.btnWatchAgain).setOnClickListener(v -> {
             viewPager.setCurrentItem(0, false);
-            showStep(STEP_LANGUAGE, true);
+            showStep(replayMode ? STEP_SLIDES : STEP_LANGUAGE, true);
         });
     }
 
@@ -344,7 +353,9 @@ public class OnboardingActivity extends BaseActivity {
 
     private void finishOnboarding() {
         appPreferences.setOnboardingDone(true);
-        startActivity(new Intent(this, MainActivity.class));
+        if (!replayMode) {
+            startActivity(new Intent(this, MainActivity.class));
+        }
         overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
         finish();
     }

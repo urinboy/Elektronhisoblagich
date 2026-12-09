@@ -8,6 +8,10 @@ public interface MainNavigator {
 
     void openHome();
 
+    void openAuthor();
+
+    void openSettings();
+
     void openAddMeter();
 
     void openAddMeter(@Nullable String preselectedGroup);

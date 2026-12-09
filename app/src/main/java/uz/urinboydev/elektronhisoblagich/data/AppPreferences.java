@@ -15,6 +15,7 @@ public class AppPreferences {
     private static final String KEY_SEEDED = "db_seeded";
     private static final String KEY_OCR_METHOD = "ocr_method";
     private static final String KEY_REVEALED_ACCOUNTS = "revealed_account_meter_ids";
+    private static final String KEY_AUTO_MASK_ACCOUNTS = "auto_mask_accounts";
 
     public static final String LANG_UZ = "uz";
     public static final String LANG_KAA = "kaa";
@@ -109,5 +110,21 @@ public class AppPreferences {
         }
         prefs.edit().putStringSet(KEY_REVEALED_ACCOUNTS, updated).apply();
         return nowRevealed;
+    }
+
+    public boolean isAutoMaskAccounts() {
+        return prefs.getBoolean(KEY_AUTO_MASK_ACCOUNTS, false);
+    }
+
+    public void setAutoMaskAccounts(boolean enabled) {
+        SharedPreferences.Editor editor = prefs.edit().putBoolean(KEY_AUTO_MASK_ACCOUNTS, enabled);
+        if (enabled) {
+            editor.remove(KEY_REVEALED_ACCOUNTS);
+        }
+        editor.apply();
+    }
+
+    public void clearRevealedAccounts() {
+        prefs.edit().remove(KEY_REVEALED_ACCOUNTS).apply();
     }
 }

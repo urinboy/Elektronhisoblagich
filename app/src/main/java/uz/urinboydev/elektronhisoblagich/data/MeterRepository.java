@@ -9,18 +9,23 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.io.BufferedInputStream;
+import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -76,6 +81,16 @@ public class MeterRepository {
             this.readingsDesc = readingsDesc;
             this.readingsAsc = readingsAsc;
             this.tariff = tariff;
+        }
+    }
+
+    public static class PhotoCacheStats {
+        public final int fileCount;
+        public final long totalBytes;
+
+        public PhotoCacheStats(int fileCount, long totalBytes) {
+            this.fileCount = fileCount;
+            this.totalBytes = totalBytes;
         }
     }
 
@@ -369,6 +384,136 @@ public class MeterRepository {
                 file.delete();
             }
         }
+    }
+
+    public void loadPhotoCacheStats(@NonNull Callback<PhotoCacheStats> callback) {
+        executor.execute(() -> {
+            File dir = new File(appContext.getFilesDir(), "meter_photos");
+            int count = 0;
+            long bytes = 0L;
+            if (dir.exists() && dir.isDirectory()) {
+                File[] files = dir.listFiles();
+                if (files != null) {
+                    for (File file : files) {
+                        if (file.isFile()) {
+                            count++;
+                            bytes += file.length();
+                        }
+                    }
+                }
+            }
+            PhotoCacheStats stats = new PhotoCacheStats(count, bytes);
+            mainHandler.post(() -> callback.onResult(stats));
+        });
+    }
+
+    public void clearCachedReadingPhotos(@NonNull Callback<Integer> callback) {
+        executor.execute(() -> {
+            List<String> photoPaths = readingDao.getAllPhotoPathsSync();
+            File dir = new File(appContext.getFilesDir(), "meter_photos");
+            int deleted = 0;
+            if (dir.exists() && dir.isDirectory()) {
+                File[] files = dir.listFiles();
+                if (files != null) {
+                    for (File file : files) {
+                        if (file.isFile() && file.delete()) {
+                            deleted++;
+                        }
+                    }
+                }
+            }
+            if (photoPaths != null) {
+                for (String path : photoPaths) {
+                    if (path == null || path.isEmpty()) {
+                        continue;
+                    }
+                    File f = new File(path);
+                    if (f.exists() && f.delete()) {
+                        deleted++;
+                    }
+                }
+            }
+            readingDao.clearAllPhotoPaths();
+            int finalDeleted = deleted;
+            mainHandler.post(() -> callback.onResult(finalDeleted));
+        });
+    }
+
+    public void exportBackupJson(@NonNull Uri destinationUri, @NonNull Callback<Boolean> callback) {
+        executor.execute(() -> {
+            ensureSeededSync();
+            boolean ok = false;
+            try {
+                List<TariffEntity> tariffs = tariffDao.getAllSync();
+                List<MeterEntity> meters = meterDao.getAllSync();
+                List<ReadingEntity> readings = readingDao.getAllAscSync();
+                String json = MeterBackupHelper.buildBackupJson(tariffs, meters, readings);
+                try (OutputStream out = appContext.getContentResolver().openOutputStream(destinationUri)) {
+                    if (out != null) {
+                        out.write(json.getBytes(StandardCharsets.UTF_8));
+                        out.flush();
+                        ok = true;
+                    }
+                }
+            } catch (Exception ignored) {
+            }
+            boolean finalOk = ok;
+            mainHandler.post(() -> callback.onResult(finalOk));
+        });
+    }
+
+    public void importBackupJson(@NonNull Uri sourceUri, @NonNull Callback<Boolean> callback) {
+        executor.execute(() -> {
+            boolean ok = false;
+            try (InputStream in = appContext.getContentResolver().openInputStream(sourceUri)) {
+                if (in != null) {
+                    StringBuilder sb = new StringBuilder();
+                    try (BufferedReader reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
+                        char[] chunk = new char[4096];
+                        int read;
+                        while ((read = reader.read(chunk)) != -1) {
+                            sb.append(chunk, 0, read);
+                        }
+                    }
+                    String json = sb.toString();
+                    MeterBackupHelper.BackupPayload payload = MeterBackupHelper.parseBackupJson(json);
+                    List<String> oldPhotos = readingDao.getAllPhotoPathsSync();
+                    db.runInTransaction(() -> {
+                        readingDao.deleteAll();
+                        meterDao.deleteAll();
+                        tariffDao.deleteAll();
+                        for (TariffEntity tariff : payload.tariffs) {
+                            tariffDao.upsert(tariff);
+                        }
+                        ensureDefaultTariffsSync();
+                        Map<Long, Long> idMap = new HashMap<>();
+                        for (MeterEntity meter : payload.meters) {
+                            long oldId = meter.id;
+                            meter.id = 0L;
+                            long newId = meterDao.insert(meter);
+                            idMap.put(oldId, newId);
+                        }
+                        for (ReadingEntity reading : payload.readings) {
+                            Long mappedMeterId = idMap.get(reading.meterId);
+                            if (mappedMeterId == null) {
+                                continue;
+                            }
+                            reading.id = 0L;
+                            reading.meterId = mappedMeterId;
+                            reading.photoPath = null;
+                            readingDao.insert(reading);
+                        }
+                        prefs.setDbSeeded(true);
+                    });
+                    deletePhotoFiles(oldPhotos);
+                    clearMeterPhotosDirectory();
+                    ok = true;
+                }
+            } catch (Exception ignored) {
+            }
+            boolean finalOk = ok;
+            mainHandler.post(() -> callback.onResult(finalOk));
+        });
     }
 
     // --- Experiment Mode (Section 5, completely isolated from meters & readings) ---

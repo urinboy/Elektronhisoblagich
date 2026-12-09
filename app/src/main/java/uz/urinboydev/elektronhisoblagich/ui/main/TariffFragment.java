@@ -5,8 +5,6 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -19,20 +17,15 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
-import android.content.Intent;
-
 import uz.urinboydev.elektronhisoblagich.R;
 import uz.urinboydev.elektronhisoblagich.data.MeterRepository;
 import uz.urinboydev.elektronhisoblagich.data.db.TariffEntity;
 import uz.urinboydev.elektronhisoblagich.model.MeterType;
-import uz.urinboydev.elektronhisoblagich.ui.common.AppBottomSheet;
-import uz.urinboydev.elektronhisoblagich.ui.experiment.ExperimentActivity;
 
 public class TariffFragment extends Fragment {
 
     private MeterRepository repository;
     private TariffAdapter adapter;
-    private TextView tvExperimentSubtitle;
 
     @Nullable
     private MainNavigator navigator;
@@ -62,31 +55,6 @@ public class TariffFragment extends Fragment {
         rv.setLayoutManager(new GridLayoutManager(requireContext(), computeSpanCount()));
         adapter = new TariffAdapter(tariff -> repository.updateTariff(tariff));
         rv.setAdapter(adapter);
-
-        tvExperimentSubtitle = view.findViewById(R.id.tvExperimentSubtitle);
-        tvExperimentSubtitle.setText(getString(R.string.experiment_card_subtitle, 0));
-
-        view.findViewById(R.id.btnOpenExperiment).setOnClickListener(v ->
-                startActivity(new Intent(requireContext(), ExperimentActivity.class)));
-
-        view.findViewById(R.id.btnResetSample).setOnClickListener(v ->
-                AppBottomSheet.showConfirm(
-                        requireContext(),
-                        getString(R.string.reset_confirm_title),
-                        getString(R.string.reset_confirm_message),
-                        getString(R.string.btn_confirm_reset),
-                        getString(R.string.btn_cancel),
-                        true,
-                        () -> repository.resetToSampleData(unused -> {
-                            if (!isAdded()) {
-                                return;
-                            }
-                            Toast.makeText(requireContext(), R.string.toast_sample_restored, Toast.LENGTH_SHORT).show();
-                            if (navigator != null) {
-                                navigator.openHome();
-                            }
-                        })
-                ));
     }
 
     private int computeSpanCount() {
@@ -113,12 +81,6 @@ public class TariffFragment extends Fragment {
             List<TariffEntity> sorted = new ArrayList<>(list);
             Collections.sort(sorted, Comparator.comparingInt(t -> MeterType.fromCode(t.meterType).ordinal()));
             adapter.submit(sorted);
-        });
-        repository.loadExperimentCount(count -> {
-            if (!isAdded() || tvExperimentSubtitle == null) {
-                return;
-            }
-            tvExperimentSubtitle.setText(getString(R.string.experiment_card_subtitle, count));
         });
     }
 }
